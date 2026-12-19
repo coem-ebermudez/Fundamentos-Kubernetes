@@ -1,5 +1,7 @@
 # 🤝 Guía de la Comunidad: Cómo Contribuir y Dar tus Primeros Pasos en Fundamentos-Kubernetes
 
+> 🏠 [Inicio](./README.md) · 🎓 [Certificados](./certificados/README.md) · 🏆 [Asistentes](./ASISTENTES.md) · 🧰 [Recursos](./recursos/README.md)
+
 <div align="center">
 
 [![Registrarme en 30 seg](./recursos/insignias/botones/btn-registro.svg)](https://github.com/edwinbermudez91/Fundamentos-Kubernetes/issues/new?template=registro-asistente.yml)
@@ -25,7 +27,7 @@ Si es tu primera vez usando **Git** o haciendo un **Pull Request (PR)** en GitHu
 2. **Solucionar un "Reto Roto" (+10 XP por reto):** En cada semana encontrarás una carpeta `2.reto-roto/` con manifiestos YAML o Dockerfiles que fallan a propósito.
    * ⚠️ **Regla de oro:** ¡Nunca modifiques los archivos originales de `2.reto-roto/`!
    * Crea una carpeta personal: `aportes-comunidad/soluciones-retos/<tu-usuario-github>/semana-XX/` y pega allí tu archivo corregido con comentarios `#` explicando el error y la solución.
-3. **Registrar tu Bitácora Semanal y Construir tu Portafolio (+10 XP Bonus):** Documenta lo que aprendiste cada semana en 1 minuto usando el **[📔 Formulario Visual de Bitácora Semanal](https://github.com/edwinbermudez91/Fundamentos-Kubernetes/issues/new?template=bitacora-semanal.yml)** (o copiando [`PLANTILLA-BITACORA.md`](./aportes-comunidad/soluciones-retos/PLANTILLA-BITACORA.md) como `bitacora.md`). El bot generará tu **Portafolio Profesional** con **Banner SVG**, **insignias hexagonales KubeCafé**, enlace directo `🎓 Portafolio` en el **README principal** (Podio Top 5) y texto listo para **LinkedIn** etiquetando a `@Cloud Native Colombia (Armenia, Bogota, Cali, Medellin)` (ver [`recursos/portafolio-y-badges.md`](./recursos/portafolio-y-badges.md)).
+3. **Registrar tu Bitácora Semanal y Construir tu Portafolio (+10 XP Bonus):** Documenta lo que aprendiste cada semana en 1 minuto usando el **[📔 Formulario Visual de Bitácora Semanal](https://github.com/edwinbermudez91/Fundamentos-Kubernetes/issues/new?template=bitacora-semanal.yml)** (o copiando [`PLANTILLA-BITACORA.md`](./aportes-comunidad/soluciones-retos/PLANTILLA-BITACORA.md) como `bitacora.md`). El bot generará tu **Portafolio Profesional** con **Banner SVG**, **insignias hexagonales KubeCafé**, enlace directo `🎓 Portafolio` en el **README principal** (Podio Top 10) y texto listo para **LinkedIn** etiquetando a `@Cloud Native Colombia (Armenia, Bogota, Cali, Medellin)` (ver [`recursos/portafolio-y-badges.md`](./recursos/portafolio-y-badges.md)).
 4. **Compartir trucos o apuntes:** ¿Descubriste un comando útil o un alias genial? Agrégalo en [`aportes-comunidad/cheatsheets/`](./aportes-comunidad/cheatsheets) y revisa nuestra [**⚡ Guía Shell DX para Kubernetes (`recursos/guia-shell-dx-kubernetes.md`)**](./recursos/guia-shell-dx-kubernetes.md) y la [**🔄 Guía para Mantener tu Fork Sincronizado (`recursos/como-sincronizar-tu-fork.md`)**](./recursos/como-sincronizar-tu-fork.md).
 
 > [!TIP]
@@ -36,7 +38,8 @@ Si es tu primera vez usando **Git** o haciendo un **Pull Request (PR)** en GitHu
 > * ⚓ **Capitán K8s (Oro):** **7 Semanas** completadas al 100%.
 > * 🏆 **Almirante K8s (💎 Élite):** **7 Semanas + `1,000 XP`** (Proyecto Final + Bonus Producción/Comunidad).
 >
-> 💡 *Si vas a entregar el Proyecto Final, valida tu carpeta antes de abrir PR con `./proyecto-final/scripts/verificar-proyecto-final.sh <tu-usuario>`.*
+> * 🎓 **Certificado Verificable (PDF + QR):** Al completar los **32 retos rotos** (semanas `00` a `06`) y estar registrado en `ASISTENTES.md`, obtienes tu certificado oficial previa aprobación del organizador ([ver requisitos y pasos](./certificados/README.md)).
+> * 💡 *Si vas a entregar el Proyecto Final, valida tu carpeta antes de abrir PR con `./proyecto-final/scripts/verificar-proyecto-final.sh <tu-usuario>`.*
 
 ---
 
