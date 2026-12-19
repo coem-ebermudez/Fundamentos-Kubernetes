@@ -1,5 +1,7 @@
 # 💾 Semana 04: Configuración y Datos Persistentes (`ConfigMaps`, `Secrets`, `Volumes` y `PV/PVC`)
 
+> ⬅️ [Anterior: Semana 03](../semana-03-services-gateway/README.md) · 🏠 [Inicio](../README.md) · 🎓 [Certificados](../certificados/README.md) · [Siguiente: Semana 05](../semana-05-operacion-seguridad/README.md) ➡️
+
 > *"En KubeCafé, la receta y los precios del menú (`ConfigMap`) no vienen impresos dentro de la cafetera; y las llaves de la caja fuerte (`Secret`) jamás se dejan a la vista. Además, cuando cerramos el turno y cambiamos de cafetera (se reinicia un Pod), las ventas del día deben guardarse en una **Bodega Externa (`PersistentVolume`)** para no perder ningún dato."*
 >
 > 🧪 **Laboratorio Online (sin instalación):** [**Playground del Workshop en iximiuz**](https://labs.iximiuz.com/trainings/fundamentos-de-docker-y-kubernetes-2ae16ea8/)  

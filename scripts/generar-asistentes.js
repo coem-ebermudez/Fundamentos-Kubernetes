@@ -1471,8 +1471,8 @@ function botonCertificado(user, progreso, dir = path.join(ROOT, 'certificados'))
     if (!fs.existsSync(archivo)) continue;
     const registro = JSON.parse(fs.readFileSync(archivo, 'utf8'));
     if (registro.id !== id || registro.usuario !== user.toLowerCase() ||
-        registro.estado !== 'vigente' || registro.publicarBoton !== true ||
-        !fs.existsSync(path.join(dir, id, 'certificado.pdf'))) continue;
+      registro.estado !== 'vigente' || registro.publicarBoton !== true ||
+      !fs.existsSync(path.join(dir, id, 'certificado.pdf'))) continue;
     const url = `https://edwinbermudez91.github.io/Fundamentos-Kubernetes/certificados/${id}/`;
     const pdf = /^kcf-certificados-[0-9]+$/.test(registro.release)
       ? `${REPO_URL}/releases/download/${registro.release}/${id}.pdf`
@@ -1907,7 +1907,7 @@ function buildReadmeMosaicSection(students, instructorsList = []) {
   const countSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="${tw}" height="32" role="img" aria-label="TRIPULANTES: ${countStr}">\n  <defs><clipPath id="r"><rect width="${tw}" height="32" rx="6" fill="#fff"/></clipPath></defs>\n  <g clip-path="url(#r)"><rect width="${lw}" height="32" fill="#0F172A"/><rect x="${lw}" width="${rw}" height="32" fill="#0D9488"/></g>\n  <g fill="#FFFFFF" text-anchor="middle" font-family="Verdana,Geneva,DejaVu Sans,sans-serif" font-size="10.5" font-weight="700"><text x="${(lw / 2).toFixed(1)}" y="20">TRIPULANTES</text><text x="${(lw + rw / 2).toFixed(1)}" y="20">${countStr}</text></g>\n</svg>\n`;
   try {
     fs.writeFileSync(path.join(__dirname, '..', 'recursos/insignias/botones/btn-tripulantes.svg'), countSvg, 'utf8');
-  } catch (_) {}
+  } catch (_) { }
 
   return `<!-- INICIO_MOSAICO_TRIPULACION -->
 ## 👥 Tripulación a Bordo y Ranking (${students.length} Tripulantes)
@@ -1990,24 +1990,13 @@ function updateReadmeWithMosaic(students, readmeContent, instructorsList = []) {
     updated = updated.replace(podiumRegex, podiumBlock);
   }
 
-  const mosaicBlock = buildReadmeMosaicSection(students, instructorsList);
-  const startMarker = '<!-- INICIO_MOSAICO_TRIPULACION -->';
-  const endMarker = '<!-- FIN_MOSAICO_TRIPULACION -->';
-
-  if (updated.includes(startMarker) && updated.includes(endMarker)) {
-    const regex = new RegExp(`${startMarker}[\\s\\S]*?${endMarker}`);
-    return updated.replace(regex, mosaicBlock);
-  }
-
-  const targetHeading = '## 🏆 Rangos de Navegación (Gamificación)';
-  if (updated.includes(targetHeading)) {
-    return updated.replace(targetHeading, `${mosaicBlock}\n\n---\n\n${targetHeading}`);
-  }
-  return updated + '\n\n' + mosaicBlock + '\n';
+  // El mosaico completo de tripulantes vive ahora en ASISTENTES.md para mantener README.md ligero.
+  return updated;
 }
 
 function renderAsistentesMarkdown(students, instructorsList, officialChallenges) {
   const rows = students.map((s, idx) => buildStudentRow(s, idx + 1)).join('\n');
+  const mosaicBlock = buildReadmeMosaicSection(students, instructorsList);
   const totalPortfolios = students.filter(s => s.hasPortfolioDir).length;
   const almirantesCount = students.filter(s => (s.rango || '').includes('Almirante')).length;
   const capitanesCount = students.filter(s => (s.rango || '').includes('Capitán')).length;
@@ -2111,6 +2100,10 @@ ${instructorCard}
 | :---: | :--- | :--- | :---: |
 ${rows}
 <!-- FIN_TABLA_ASISTENTES -->
+
+---
+
+${mosaicBlock}
 
 > [!TIP]
 > **Impulsa tu Marca Profesional y Haz Networking:**  

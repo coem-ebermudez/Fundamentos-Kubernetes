@@ -141,6 +141,549 @@ A medida que avances semana a semana, nuestro bot de GitHub Actions inspeccionar
 | #59 | <img src="https://github.com/r00td3fault.png?size=80" width="36" height="36" alt="r00td3fault"/> **Rodrigo Hurtado**<br><sub>Developer</sub> | ⛵ Marinero · 💎 **10 XP**<br><sub>Registro inicial</sub> | <a href="https://github.com/r00td3fault"><img src="./recursos/insignias/botones/icon-github.svg" width="15" height="15" alt="GitHub"/> GitHub</a> · <a href="https://www.linkedin.com/in/rodrigohurtadolopez/"><img src="./recursos/insignias/botones/icon-linkedin.svg" width="15" height="15" alt="LinkedIn"/> LinkedIn</a> |
 <!-- FIN_TABLA_ASISTENTES -->
 
+---
+
+<!-- INICIO_MOSAICO_TRIPULACION -->
+## 👥 Tripulación a Bordo y Ranking (59 Tripulantes)
+
+<div align="center">
+
+<p align="center">
+  <a href="./ASISTENTES.md"><img src="./recursos/insignias/botones/btn-tripulantes.svg" height="28" alt="Tripulantes a Bordo: 59" /></a>
+  <a href="https://github.com/edwinbermudez91/Fundamentos-Kubernetes/issues/new?template=registro-asistente.yml"><img src="./recursos/insignias/botones/btn-registro.svg" height="28" alt="Registrarme en 30 seg" /></a>
+  <a href="https://github.com/edwinbermudez91/Fundamentos-Kubernetes/issues/new?template=bitacora-semanal.yml"><img src="./recursos/insignias/botones/btn-bitacora.svg" height="28" alt="Registrar Bitácora Semanal" /></a>
+</p>
+<p align="center">
+  <a href="https://github.com/edwinbermudez91/Fundamentos-Kubernetes/issues/new?template=bonus-comunidad.yml"><img src="./recursos/insignias/botones/btn-bonus.svg" height="28" alt="Bonus Comunidad 250 XP" /></a>
+  <a href="https://github.com/edwinbermudez91/Fundamentos-Kubernetes/issues/new?template=registro-asistente.yml"><img src="./recursos/insignias/botones/btn-actualizar.svg" height="28" alt="Actualizar mis Datos" /></a>
+  <a href="./ASISTENTES.md"><img src="./recursos/insignias/botones/btn-insignias.svg" height="28" alt="Ver Ranking Completo" /></a>
+</p>
+
+### 👨‍🏫 Capitán y Colaboradores de la Nave
+
+<table>
+  <tr>
+    <td align="center" width="150">
+      <a href="https://www.linkedin.com/in/edwin-bermudez-cuervo" title="Edwin Bermúdez (@edwinbermudez91)">
+        <img src="https://github.com/edwinbermudez91.png?size=100" width="68" height="68" style="border-radius: 50%;" alt="edwinbermudez91"/><br/>
+        <sub><b>Edwin Bermúdez</b></sub>
+      </a><br/>
+      <sub>⚓ Capitán • Instructor</sub>
+    </td>
+    <td align="center" width="150">
+      <a href="https://www.linkedin.com/in/santiago-bedoya-diaz/" title="Santiago Bedoya Díaz (@Santiago1023)">
+        <img src="https://github.com/Santiago1023.png?size=100" width="68" height="68" style="border-radius: 50%;" alt="Santiago1023"/><br/>
+        <sub><b>Santiago Bedoya</b></sub>
+      </a><br/>
+      <sub>🤝 Colaborador</sub>
+    </td>
+    <td align="center" width="150">
+      <a href="https://www.linkedin.com/in/valentina-p-86b3b913a/" title="Valentina Pinzón Montoya (@vdevalen)">
+        <img src="https://github.com/vdevalen.png?size=100" width="68" height="68" style="border-radius: 50%;" alt="vdevalen"/><br/>
+        <sub><b>Valentina Pinzón</b></sub>
+      </a><br/>
+      <sub>🤝 Colaboradora</sub>
+    </td>
+    <td align="center" width="150">
+      <a href="https://www.linkedin.com/in/andresqb198/" title="Andrés Quintero Bedoya (@andresqb198)">
+        <img src="https://github.com/andresqb198.png?size=100" width="68" height="68" style="border-radius: 50%;" alt="andresqb198"/><br/>
+        <sub><b>Andrés Quintero</b></sub>
+      </a><br/>
+      <sub>🤝 Colaborador</sub>
+    </td>
+    <td align="center" width="150">
+      <a href="https://www.linkedin.com/in/karengonzalezanalista/" title="Karen González (@Ka1999)">
+        <img src="https://github.com/Ka1999.png?size=100" width="68" height="68" style="border-radius: 50%;" alt="Ka1999"/><br/>
+        <sub><b>Karen González</b></sub>
+      </a><br/>
+      <sub>🤝 Colaboradora</sub>
+    </td>
+  </tr>
+</table>
+
+<details>
+<summary><img src="./recursos/insignias/botones/pill-desplegar.svg" height="20" align="absmiddle" alt="Desplegar" /> &nbsp;<b>👨‍🚀 Ver certificaciones CNCF del Capitán (CertDirectory)</b></summary>
+<br>
+<a href="https://certdirectory.io/profile/edwinbermudez?utm_source=github&utm_medium=readme">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://certdirectory.io/badge/edwinbermudez.svg?style=card&theme=dark">
+    <img alt="Edwin Bermúdez on CertDirectory" src="https://certdirectory.io/badge/edwinbermudez.svg?style=card">
+  </picture>
+</a>
+</details>
+
+<details>
+<summary><img src="./recursos/insignias/botones/pill-desplegar.svg" height="20" align="absmiddle" alt="Desplegar" /> &nbsp;<b>🏆 Ver Mosaico Completo de la Tripulación (59 Tripulantes) — o abre <a href="./ASISTENTES.md">ASISTENTES.md</a></b></summary>
+<br>
+
+<table>
+  <tr>
+    <td align="center" width="140">
+      <a href="./aportes-comunidad/soluciones-retos/criguex/README.md" title="Cristian Guerra (@criguex) — 800 XP">
+        <img src="https://github.com/criguex.png?size=100" width="64" height="64" style="border-radius: 50%;" alt="criguex"/><br/>
+        <sub><b>🥇 Cristian Guerra</b></sub>
+      </a><br/>
+      <sub>⚓ Capitán K8s • 💎 <b>800 XP</b></sub><br/>
+      <sub><a href="./aportes-comunidad/soluciones-retos/criguex/README.md">🎓 Portafolio</a></sub>
+    </td>
+    <td align="center" width="140">
+      <a href="./aportes-comunidad/soluciones-retos/eandreaja/README.md" title="Andrea Jaramillo (@eandreaja) — 400 XP">
+        <img src="https://github.com/eandreaja.png?size=100" width="64" height="64" style="border-radius: 50%;" alt="eandreaja"/><br/>
+        <sub><b>🥈 Andrea Jaramillo</b></sub>
+      </a><br/>
+      <sub>⚓ Capitán K8s • 💎 <b>400 XP</b></sub><br/>
+      <sub><a href="./aportes-comunidad/soluciones-retos/eandreaja/README.md">🎓 Portafolio</a></sub>
+    </td>
+    <td align="center" width="140">
+      <a href="./aportes-comunidad/soluciones-retos/aiops88/README.md" title="Airy Nieves (@aiops88) — 400 XP">
+        <img src="https://github.com/aiops88.png?size=100" width="64" height="64" style="border-radius: 50%;" alt="aiops88"/><br/>
+        <sub><b>🥉 Airy Nieves</b></sub>
+      </a><br/>
+      <sub>⚓ Capitán K8s • 💎 <b>400 XP</b></sub><br/>
+      <sub><a href="./aportes-comunidad/soluciones-retos/aiops88/README.md">🎓 Portafolio</a></sub>
+    </td>
+    <td align="center" width="140">
+      <a href="./aportes-comunidad/soluciones-retos/burbinagomez/README.md" title="Brayan Urbina (@burbinagomez) — 400 XP">
+        <img src="https://github.com/burbinagomez.png?size=100" width="64" height="64" style="border-radius: 50%;" alt="burbinagomez"/><br/>
+        <sub><b>Brayan Urbina</b></sub>
+      </a><br/>
+      <sub>⚓ Capitán K8s • 💎 <b>400 XP</b></sub><br/>
+      <sub><a href="./aportes-comunidad/soluciones-retos/burbinagomez/README.md">🎓 Portafolio</a></sub>
+    </td>
+    <td align="center" width="140">
+      <a href="./aportes-comunidad/soluciones-retos/Arlex0296/README.md" title="Arlex0296 (@Arlex0296) — 400 XP">
+        <img src="https://github.com/Arlex0296.png?size=100" width="64" height="64" style="border-radius: 50%;" alt="Arlex0296"/><br/>
+        <sub><b>Arlex0296</b></sub>
+      </a><br/>
+      <sub>⚓ Capitán K8s • 💎 <b>400 XP</b></sub><br/>
+      <sub><a href="./aportes-comunidad/soluciones-retos/Arlex0296/README.md">🎓 Portafolio</a></sub>
+    </td>
+    <td align="center" width="140">
+      <a href="./aportes-comunidad/soluciones-retos/juanjosegonzalezrosales/README.md" title="Juan José González Rosales (@juanjosegonzalezrosales) — 390 XP">
+        <img src="https://github.com/juanjosegonzalezrosales.png?size=100" width="64" height="64" style="border-radius: 50%;" alt="juanjosegonzalezrosales"/><br/>
+        <sub><b>Juan José</b></sub>
+      </a><br/>
+      <sub>⚓ Capitán K8s • 💎 <b>390 XP</b></sub><br/>
+      <sub><a href="./aportes-comunidad/soluciones-retos/juanjosegonzalezrosales/README.md">🎓 Portafolio</a></sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="140">
+      <a href="./aportes-comunidad/soluciones-retos/RAVILA28/README.md" title="Fernando Avila (@RAVILA28) — 390 XP">
+        <img src="https://github.com/RAVILA28.png?size=100" width="64" height="64" style="border-radius: 50%;" alt="RAVILA28"/><br/>
+        <sub><b>Fernando Avila</b></sub>
+      </a><br/>
+      <sub>⚓ Capitán K8s • 💎 <b>390 XP</b></sub><br/>
+      <sub><a href="./aportes-comunidad/soluciones-retos/RAVILA28/README.md">🎓 Portafolio</a></sub>
+    </td>
+    <td align="center" width="140">
+      <a href="./aportes-comunidad/soluciones-retos/Cuburi/README.md" title="Yorman Agudelo (@Cuburi) — 330 XP">
+        <img src="https://github.com/Cuburi.png?size=100" width="64" height="64" style="border-radius: 50%;" alt="Cuburi"/><br/>
+        <sub><b>Yorman Agudelo</b></sub>
+      </a><br/>
+      <sub>🧭 Timonel K8s • 💎 <b>330 XP</b></sub><br/>
+      <sub><a href="./aportes-comunidad/soluciones-retos/Cuburi/README.md">🎓 Portafolio</a></sub>
+    </td>
+    <td align="center" width="140">
+      <a href="./aportes-comunidad/soluciones-retos/karolrojas68/README.md" title="Karol Rojas (@karolrojas68) — 330 XP">
+        <img src="https://github.com/karolrojas68.png?size=100" width="64" height="64" style="border-radius: 50%;" alt="karolrojas68"/><br/>
+        <sub><b>Karol Rojas</b></sub>
+      </a><br/>
+      <sub>🧭 Timonel K8s • 💎 <b>330 XP</b></sub><br/>
+      <sub><a href="./aportes-comunidad/soluciones-retos/karolrojas68/README.md">🎓 Portafolio</a></sub>
+    </td>
+    <td align="center" width="140">
+      <a href="./aportes-comunidad/soluciones-retos/parte193/README.md" title="Johan Andrés López Zuluaga (@parte193) — 330 XP">
+        <img src="https://github.com/parte193.png?size=100" width="64" height="64" style="border-radius: 50%;" alt="parte193"/><br/>
+        <sub><b>Johan Andrés</b></sub>
+      </a><br/>
+      <sub>⚓ Capitán K8s • 💎 <b>330 XP</b></sub><br/>
+      <sub><a href="./aportes-comunidad/soluciones-retos/parte193/README.md">🎓 Portafolio</a></sub>
+    </td>
+    <td align="center" width="140">
+      <a href="./aportes-comunidad/soluciones-retos/santiagoalex/README.md" title="Santiago Sanchez (@santiagoalex) — 310 XP">
+        <img src="https://github.com/santiagoalex.png?size=100" width="64" height="64" style="border-radius: 50%;" alt="santiagoalex"/><br/>
+        <sub><b>Santiago Sanchez</b></sub>
+      </a><br/>
+      <sub>🧭 Timonel K8s • 💎 <b>310 XP</b></sub><br/>
+      <sub><a href="./aportes-comunidad/soluciones-retos/santiagoalex/README.md">🎓 Portafolio</a></sub>
+    </td>
+    <td align="center" width="140">
+      <a href="./aportes-comunidad/soluciones-retos/calichem26/README.md" title="Carlos Andres Montoya Alzate (@calichem26) — 220 XP">
+        <img src="https://github.com/calichem26.png?size=100" width="64" height="64" style="border-radius: 50%;" alt="calichem26"/><br/>
+        <sub><b>Carlos Andres</b></sub>
+      </a><br/>
+      <sub>🧭 Timonel K8s • 💎 <b>220 XP</b></sub><br/>
+      <sub><a href="./aportes-comunidad/soluciones-retos/calichem26/README.md">🎓 Portafolio</a></sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="140">
+      <a href="./aportes-comunidad/soluciones-retos/marnathali/README.md" title="Nathali Anzola (@marnathali) — 180 XP">
+        <img src="https://github.com/marnathali.png?size=100" width="64" height="64" style="border-radius: 50%;" alt="marnathali"/><br/>
+        <sub><b>Nathali Anzola</b></sub>
+      </a><br/>
+      <sub>🧭 Timonel K8s • 💎 <b>180 XP</b></sub><br/>
+      <sub><a href="./aportes-comunidad/soluciones-retos/marnathali/README.md">🎓 Portafolio</a></sub>
+    </td>
+    <td align="center" width="140">
+      <a href="./aportes-comunidad/soluciones-retos/DrSiker/README.md" title="Didier Alexander Rendón Chaverra (@DrSiker) — 140 XP">
+        <img src="https://github.com/DrSiker.png?size=100" width="64" height="64" style="border-radius: 50%;" alt="DrSiker"/><br/>
+        <sub><b>Didier Alexander</b></sub>
+      </a><br/>
+      <sub>🧭 Timonel K8s • 💎 <b>140 XP</b></sub><br/>
+      <sub><a href="./aportes-comunidad/soluciones-retos/DrSiker/README.md">🎓 Portafolio</a></sub>
+    </td>
+    <td align="center" width="140">
+      <a href="./aportes-comunidad/soluciones-retos/devdavco/README.md" title="David Corrales (@devdavco) — 120 XP">
+        <img src="https://github.com/devdavco.png?size=100" width="64" height="64" style="border-radius: 50%;" alt="devdavco"/><br/>
+        <sub><b>David Corrales</b></sub>
+      </a><br/>
+      <sub>🧭 Timonel K8s • 💎 <b>120 XP</b></sub><br/>
+      <sub><a href="./aportes-comunidad/soluciones-retos/devdavco/README.md">🎓 Portafolio</a></sub>
+    </td>
+    <td align="center" width="140">
+      <a href="./aportes-comunidad/soluciones-retos/StivenMunera/README.md" title="Stiven Munera (@StivenMunera) — 100 XP">
+        <img src="https://github.com/StivenMunera.png?size=100" width="64" height="64" style="border-radius: 50%;" alt="StivenMunera"/><br/>
+        <sub><b>Stiven Munera</b></sub>
+      </a><br/>
+      <sub>🧭 Timonel K8s • 💎 <b>100 XP</b></sub><br/>
+      <sub><a href="./aportes-comunidad/soluciones-retos/StivenMunera/README.md">🎓 Portafolio</a></sub>
+    </td>
+    <td align="center" width="140">
+      <a href="./aportes-comunidad/soluciones-retos/jujo23z/README.md" title="Juan Jose Jaramillo (@jujo23z) — 60 XP">
+        <img src="https://github.com/jujo23z.png?size=100" width="64" height="64" style="border-radius: 50%;" alt="jujo23z"/><br/>
+        <sub><b>Juan Jose</b></sub>
+      </a><br/>
+      <sub>⛵ Marinero • 💎 <b>60 XP</b></sub><br/>
+      <sub><a href="./aportes-comunidad/soluciones-retos/jujo23z/README.md">🎓 Portafolio</a></sub>
+    </td>
+    <td align="center" width="140">
+      <a href="./aportes-comunidad/soluciones-retos/Camilogigom/README.md" title="Camilo Giraldo (@Camilogigom) — 60 XP">
+        <img src="https://github.com/Camilogigom.png?size=100" width="64" height="64" style="border-radius: 50%;" alt="Camilogigom"/><br/>
+        <sub><b>Camilo Giraldo</b></sub>
+      </a><br/>
+      <sub>⛵ Marinero • 💎 <b>60 XP</b></sub><br/>
+      <sub><a href="./aportes-comunidad/soluciones-retos/Camilogigom/README.md">🎓 Portafolio</a></sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="140">
+      <a href="./aportes-comunidad/soluciones-retos/Erica1912/README.md" title="Erica Andrea Ruiz Tabarez (@Erica1912) — 60 XP">
+        <img src="https://github.com/Erica1912.png?size=100" width="64" height="64" style="border-radius: 50%;" alt="Erica1912"/><br/>
+        <sub><b>Erica Andrea</b></sub>
+      </a><br/>
+      <sub>⛵ Marinero • 💎 <b>60 XP</b></sub><br/>
+      <sub><a href="./aportes-comunidad/soluciones-retos/Erica1912/README.md">🎓 Portafolio</a></sub>
+    </td>
+    <td align="center" width="140">
+      <a href="./aportes-comunidad/soluciones-retos/cartapas/README.md" title="Carlos Tapasco (@cartapas) — 60 XP">
+        <img src="https://github.com/cartapas.png?size=100" width="64" height="64" style="border-radius: 50%;" alt="cartapas"/><br/>
+        <sub><b>Carlos Tapasco</b></sub>
+      </a><br/>
+      <sub>⛵ Marinero • 💎 <b>60 XP</b></sub><br/>
+      <sub><a href="./aportes-comunidad/soluciones-retos/cartapas/README.md">🎓 Portafolio</a></sub>
+    </td>
+    <td align="center" width="140">
+      <a href="./aportes-comunidad/soluciones-retos/sergiogarciaj01/README.md" title="Sergio Andres Garcia Jaramillo (@sergiogarciaj01) — 60 XP">
+        <img src="https://github.com/sergiogarciaj01.png?size=100" width="64" height="64" style="border-radius: 50%;" alt="sergiogarciaj01"/><br/>
+        <sub><b>Sergio Andres</b></sub>
+      </a><br/>
+      <sub>⛵ Marinero • 💎 <b>60 XP</b></sub><br/>
+      <sub><a href="./aportes-comunidad/soluciones-retos/sergiogarciaj01/README.md">🎓 Portafolio</a></sub>
+    </td>
+    <td align="center" width="140">
+      <a href="./aportes-comunidad/soluciones-retos/jsanch89/README.md" title="Julian Andres Sanchez Alzate (@jsanch89) — 50 XP">
+        <img src="https://github.com/jsanch89.png?size=100" width="64" height="64" style="border-radius: 50%;" alt="jsanch89"/><br/>
+        <sub><b>Julian Andres</b></sub>
+      </a><br/>
+      <sub>⛵ Marinero • 💎 <b>50 XP</b></sub><br/>
+      <sub><a href="./aportes-comunidad/soluciones-retos/jsanch89/README.md">🎓 Portafolio</a></sub>
+    </td>
+    <td align="center" width="140">
+      <a href="./aportes-comunidad/soluciones-retos/sanjavier88/README.md" title="Jorge Alberto Monsalve Ruiz (@sanjavier88) — 40 XP">
+        <img src="https://github.com/sanjavier88.png?size=100" width="64" height="64" style="border-radius: 50%;" alt="sanjavier88"/><br/>
+        <sub><b>Jorge Alberto</b></sub>
+      </a><br/>
+      <sub>⛵ Marinero • 💎 <b>40 XP</b></sub><br/>
+      <sub><a href="./aportes-comunidad/soluciones-retos/sanjavier88/README.md">🎓 Portafolio</a></sub>
+    </td>
+    <td align="center" width="140">
+      <a href="./aportes-comunidad/soluciones-retos/ing-ehbc/README.md" title="Harley Cuervo (@ing-ehbc) — 40 XP">
+        <img src="https://github.com/ing-ehbc.png?size=100" width="64" height="64" style="border-radius: 50%;" alt="ing-ehbc"/><br/>
+        <sub><b>Harley Cuervo</b></sub>
+      </a><br/>
+      <sub>⛵ Marinero • 💎 <b>40 XP</b></sub><br/>
+      <sub><a href="./aportes-comunidad/soluciones-retos/ing-ehbc/README.md">🎓 Portafolio</a></sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="140">
+      <a href="./aportes-comunidad/soluciones-retos/glgaviria64/README.md" title="Gloria Gaviria (@glgaviria64) — 30 XP">
+        <img src="https://github.com/glgaviria64.png?size=100" width="64" height="64" style="border-radius: 50%;" alt="glgaviria64"/><br/>
+        <sub><b>Gloria Gaviria</b></sub>
+      </a><br/>
+      <sub>⛵ Marinero • 💎 <b>30 XP</b></sub><br/>
+      <sub><a href="./aportes-comunidad/soluciones-retos/glgaviria64/README.md">🎓 Portafolio</a></sub>
+    </td>
+    <td align="center" width="140">
+      <a href="https://www.linkedin.com/in/cristian-camilo-sanchez-bermudez" title="Cristian Sanchez (@ccsanchezb04) — 10 XP">
+        <img src="https://github.com/ccsanchezb04.png?size=100" width="64" height="64" style="border-radius: 50%;" alt="ccsanchezb04"/><br/>
+        <sub><b>Cristian Sanchez</b></sub>
+      </a><br/>
+      <sub>⛵ Marinero • 💎 <b>10 XP</b></sub>
+    </td>
+    <td align="center" width="140">
+      <a href="https://www.linkedin.com/in/luis-tapasco/" title="Luis Tapasco (@Luistapasco) — 10 XP">
+        <img src="https://github.com/Luistapasco.png?size=100" width="64" height="64" style="border-radius: 50%;" alt="Luistapasco"/><br/>
+        <sub><b>Luis Tapasco</b></sub>
+      </a><br/>
+      <sub>⛵ Marinero • 💎 <b>10 XP</b></sub>
+    </td>
+    <td align="center" width="140">
+      <a href="https://www.linkedin.com/in/dlapaz" title="Eduardo D. La paz (@VivaGarp) — 10 XP">
+        <img src="https://github.com/VivaGarp.png?size=100" width="64" height="64" style="border-radius: 50%;" alt="VivaGarp"/><br/>
+        <sub><b>Eduardo D.</b></sub>
+      </a><br/>
+      <sub>⛵ Marinero • 💎 <b>10 XP</b></sub>
+    </td>
+    <td align="center" width="140">
+      <a href="https://www.linkedin.com/in/pvargasrodriguez/" title="Paola Vargas (@ypaolavar) — 10 XP">
+        <img src="https://github.com/ypaolavar.png?size=100" width="64" height="64" style="border-radius: 50%;" alt="ypaolavar"/><br/>
+        <sub><b>Paola Vargas</b></sub>
+      </a><br/>
+      <sub>⛵ Marinero • 💎 <b>10 XP</b></sub>
+    </td>
+    <td align="center" width="140">
+      <a href="https://www.linkedin.com/in/jeraldin-caliz/" title="Jeraldin Caliz (@Jera26) — 10 XP">
+        <img src="https://github.com/Jera26.png?size=100" width="64" height="64" style="border-radius: 50%;" alt="Jera26"/><br/>
+        <sub><b>Jeraldin Caliz</b></sub>
+      </a><br/>
+      <sub>⛵ Marinero • 💎 <b>10 XP</b></sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="140">
+      <a href="https://linkedin.com/in/kevindazar" title="Kevin Daza (@kevindazardev) — 10 XP">
+        <img src="https://github.com/kevindazardev.png?size=100" width="64" height="64" style="border-radius: 50%;" alt="kevindazardev"/><br/>
+        <sub><b>Kevin Daza</b></sub>
+      </a><br/>
+      <sub>⛵ Marinero • 💎 <b>10 XP</b></sub>
+    </td>
+    <td align="center" width="140">
+      <a href="https://www.linkedin.com/in/jcrvillamizar" title="Juan Carlos Rodriguez Villamizar (@jcrvillamizar) — 10 XP">
+        <img src="https://github.com/jcrvillamizar.png?size=100" width="64" height="64" style="border-radius: 50%;" alt="jcrvillamizar"/><br/>
+        <sub><b>Juan Carlos</b></sub>
+      </a><br/>
+      <sub>⛵ Marinero • 💎 <b>10 XP</b></sub>
+    </td>
+    <td align="center" width="140">
+      <a href="https://linkedin.com/in/dupegui" title="David Upegui (@DavidUpegui) — 10 XP">
+        <img src="https://github.com/DavidUpegui.png?size=100" width="64" height="64" style="border-radius: 50%;" alt="DavidUpegui"/><br/>
+        <sub><b>David Upegui</b></sub>
+      </a><br/>
+      <sub>⛵ Marinero • 💎 <b>10 XP</b></sub>
+    </td>
+    <td align="center" width="140">
+      <a href="https://www.linkedin.com/in/ymqc01" title="Yeison Mateo Quintero Carmona (@mateoqc123) — 10 XP">
+        <img src="https://github.com/mateoqc123.png?size=100" width="64" height="64" style="border-radius: 50%;" alt="mateoqc123"/><br/>
+        <sub><b>Yeison Mateo</b></sub>
+      </a><br/>
+      <sub>⛵ Marinero • 💎 <b>10 XP</b></sub>
+    </td>
+    <td align="center" width="140">
+      <a href="https://www.linkedin.com/in/diego-mona/" title="Diego Moná (@Hedache77) — 10 XP">
+        <img src="https://github.com/Hedache77.png?size=100" width="64" height="64" style="border-radius: 50%;" alt="Hedache77"/><br/>
+        <sub><b>Diego Moná</b></sub>
+      </a><br/>
+      <sub>⛵ Marinero • 💎 <b>10 XP</b></sub>
+    </td>
+    <td align="center" width="140">
+      <a href="https://www.linkedin.com/in/JhonnyPong/" title="Jhonnatan Gil (@jthan24) — 10 XP">
+        <img src="https://github.com/jthan24.png?size=100" width="64" height="64" style="border-radius: 50%;" alt="jthan24"/><br/>
+        <sub><b>Jhonnatan Gil</b></sub>
+      </a><br/>
+      <sub>⛵ Marinero • 💎 <b>10 XP</b></sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="140">
+      <a href="https://linkedin.com/in/danielestebanosoriodavid/" title="Daniel Esteban (@da237) — 10 XP">
+        <img src="https://github.com/da237.png?size=100" width="64" height="64" style="border-radius: 50%;" alt="da237"/><br/>
+        <sub><b>Daniel Esteban</b></sub>
+      </a><br/>
+      <sub>⛵ Marinero • 💎 <b>10 XP</b></sub>
+    </td>
+    <td align="center" width="140">
+      <a href="https://www.linkedin.com/in/giovanigonzalogarzonsegura-cloudarchitect" title="Gonzalo Garzon (@ggarzons) — 10 XP">
+        <img src="https://github.com/ggarzons.png?size=100" width="64" height="64" style="border-radius: 50%;" alt="ggarzons"/><br/>
+        <sub><b>Gonzalo Garzon</b></sub>
+      </a><br/>
+      <sub>⛵ Marinero • 💎 <b>10 XP</b></sub>
+    </td>
+    <td align="center" width="140">
+      <a href="https://linkedin.com/in/maria-camila-zapata-arrubla-a594041b1/" title="Maria Camila Zapata Arrubla (@Camilaux) — 10 XP">
+        <img src="https://github.com/Camilaux.png?size=100" width="64" height="64" style="border-radius: 50%;" alt="Camilaux"/><br/>
+        <sub><b>Maria Camila</b></sub>
+      </a><br/>
+      <sub>⛵ Marinero • 💎 <b>10 XP</b></sub>
+    </td>
+    <td align="center" width="140">
+      <a href="https://linkedin.com/in/cristian-gonzalez-9b646a265/" title="Cristian Gonzalez (@CristianCGonzalezO) — 10 XP">
+        <img src="https://github.com/CristianCGonzalezO.png?size=100" width="64" height="64" style="border-radius: 50%;" alt="CristianCGonzalezO"/><br/>
+        <sub><b>Cristian Gonzalez</b></sub>
+      </a><br/>
+      <sub>⛵ Marinero • 💎 <b>10 XP</b></sub>
+    </td>
+    <td align="center" width="140">
+      <a href="https://www.linkedin.com/in/mao-correa/" title="Hector Mauricio Forero Correa (@maocorrea1015) — 10 XP">
+        <img src="https://github.com/maocorrea1015.png?size=100" width="64" height="64" style="border-radius: 50%;" alt="maocorrea1015"/><br/>
+        <sub><b>Hector Mauricio</b></sub>
+      </a><br/>
+      <sub>⛵ Marinero • 💎 <b>10 XP</b></sub>
+    </td>
+    <td align="center" width="140">
+      <a href="https://www.linkedin.com/in/wilfredo-gonzalez-ortiz-5718a2161/" title="Wilfredo Gonzalez (@wilfredogonzalez05) — 10 XP">
+        <img src="https://github.com/wilfredogonzalez05.png?size=100" width="64" height="64" style="border-radius: 50%;" alt="wilfredogonzalez05"/><br/>
+        <sub><b>Wilfredo Gonzalez</b></sub>
+      </a><br/>
+      <sub>⛵ Marinero • 💎 <b>10 XP</b></sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="140">
+      <a href="https://github.com/Danielgiraldo2010" title="Daniel Giraldo (@Danielgiraldo2010) — 10 XP">
+        <img src="https://github.com/Danielgiraldo2010.png?size=100" width="64" height="64" style="border-radius: 50%;" alt="Danielgiraldo2010"/><br/>
+        <sub><b>Daniel Giraldo</b></sub>
+      </a><br/>
+      <sub>⛵ Marinero • 💎 <b>10 XP</b></sub>
+    </td>
+    <td align="center" width="140">
+      <a href="https://linkedin.com/in/emmanuel-uribe-89890525a" title="Emmanuel Uribe (@emmanuel-uribe) — 10 XP">
+        <img src="https://github.com/emmanuel-uribe.png?size=100" width="64" height="64" style="border-radius: 50%;" alt="emmanuel-uribe"/><br/>
+        <sub><b>Emmanuel Uribe</b></sub>
+      </a><br/>
+      <sub>⛵ Marinero • 💎 <b>10 XP</b></sub>
+    </td>
+    <td align="center" width="140">
+      <a href="https://www.linkedin.com/in/david-garcia-51597469/" title="David García (@manuonda) — 10 XP">
+        <img src="https://github.com/manuonda.png?size=100" width="64" height="64" style="border-radius: 50%;" alt="manuonda"/><br/>
+        <sub><b>David García</b></sub>
+      </a><br/>
+      <sub>⛵ Marinero • 💎 <b>10 XP</b></sub>
+    </td>
+    <td align="center" width="140">
+      <a href="https://www.linkedin.com/in/mateo-orozco-cano-21bb90437/" title="Mateo Orozco Cano (@MateoOrozcoCano) — 10 XP">
+        <img src="https://github.com/MateoOrozcoCano.png?size=100" width="64" height="64" style="border-radius: 50%;" alt="MateoOrozcoCano"/><br/>
+        <sub><b>Mateo Orozco</b></sub>
+      </a><br/>
+      <sub>⛵ Marinero • 💎 <b>10 XP</b></sub>
+    </td>
+    <td align="center" width="140">
+      <a href="https://github.com/SirJulianM3003" title="Julián Esteban Madrid (@SirJulianM3003) — 10 XP">
+        <img src="https://github.com/SirJulianM3003.png?size=100" width="64" height="64" style="border-radius: 50%;" alt="SirJulianM3003"/><br/>
+        <sub><b>Julián Esteban</b></sub>
+      </a><br/>
+      <sub>⛵ Marinero • 💎 <b>10 XP</b></sub>
+    </td>
+    <td align="center" width="140">
+      <a href="https://www.linkedin.com/in/edwinalexanderrg" title="Edwin Restrepo (@edwin8855) — 10 XP">
+        <img src="https://github.com/edwin8855.png?size=100" width="64" height="64" style="border-radius: 50%;" alt="edwin8855"/><br/>
+        <sub><b>Edwin Restrepo</b></sub>
+      </a><br/>
+      <sub>⛵ Marinero • 💎 <b>10 XP</b></sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="140">
+      <a href="https://github.com/MiguelCeballos944" title="Miguel ceballos (@MiguelCeballos944) — 10 XP">
+        <img src="https://github.com/MiguelCeballos944.png?size=100" width="64" height="64" style="border-radius: 50%;" alt="MiguelCeballos944"/><br/>
+        <sub><b>Miguel ceballos</b></sub>
+      </a><br/>
+      <sub>⛵ Marinero • 💎 <b>10 XP</b></sub>
+    </td>
+    <td align="center" width="140">
+      <a href="https://www.linkedin.com/in/manuela-orozco-jimenez/" title="Manuela Orozco Jimenez (@ManuelaOJ) — 10 XP">
+        <img src="https://github.com/ManuelaOJ.png?size=100" width="64" height="64" style="border-radius: 50%;" alt="ManuelaOJ"/><br/>
+        <sub><b>Manuela Orozco</b></sub>
+      </a><br/>
+      <sub>⛵ Marinero • 💎 <b>10 XP</b></sub>
+    </td>
+    <td align="center" width="140">
+      <a href="https://www.linkedin.com/in/camilo-rendon-3671a0208/" title="Camilo Rendon (@camilorendon08) — 10 XP">
+        <img src="https://github.com/camilorendon08.png?size=100" width="64" height="64" style="border-radius: 50%;" alt="camilorendon08"/><br/>
+        <sub><b>Camilo Rendon</b></sub>
+      </a><br/>
+      <sub>⛵ Marinero • 💎 <b>10 XP</b></sub>
+    </td>
+    <td align="center" width="140">
+      <a href="https://www.linkedin.com/in/yepesd/" title="Juan D Yepes (@yepesd86) — 10 XP">
+        <img src="https://github.com/yepesd86.png?size=100" width="64" height="64" style="border-radius: 50%;" alt="yepesd86"/><br/>
+        <sub><b>Juan D</b></sub>
+      </a><br/>
+      <sub>⛵ Marinero • 💎 <b>10 XP</b></sub>
+    </td>
+    <td align="center" width="140">
+      <a href="https://www.linkedin.com/in/josedavid9316/" title="Jose David Moncada Arango (@josedavid9316) — 10 XP">
+        <img src="https://github.com/josedavid9316.png?size=100" width="64" height="64" style="border-radius: 50%;" alt="josedavid9316"/><br/>
+        <sub><b>Jose David</b></sub>
+      </a><br/>
+      <sub>⛵ Marinero • 💎 <b>10 XP</b></sub>
+    </td>
+    <td align="center" width="140">
+      <a href="https://www.linkedin.com/in/juan-diego-alvarado-gantiva-7801a816a/" title="Juan Diego Alvarado (@juand-alvarado) — 10 XP">
+        <img src="https://github.com/juand-alvarado.png?size=100" width="64" height="64" style="border-radius: 50%;" alt="juand-alvarado"/><br/>
+        <sub><b>Juan Diego</b></sub>
+      </a><br/>
+      <sub>⛵ Marinero • 💎 <b>10 XP</b></sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="140">
+      <a href="https://github.com/YimmyZuluaga" title="Yimmy Zuluaga (@YimmyZuluaga) — 10 XP">
+        <img src="https://github.com/YimmyZuluaga.png?size=100" width="64" height="64" style="border-radius: 50%;" alt="YimmyZuluaga"/><br/>
+        <sub><b>Yimmy Zuluaga</b></sub>
+      </a><br/>
+      <sub>⛵ Marinero • 💎 <b>10 XP</b></sub>
+    </td>
+    <td align="center" width="140">
+      <a href="https://linkedin.com/in/welinton-suarez/" title="wesgdev1 (@wesgdev1) — 10 XP">
+        <img src="https://github.com/wesgdev1.png?size=100" width="64" height="64" style="border-radius: 50%;" alt="wesgdev1"/><br/>
+        <sub><b>wesgdev1</b></sub>
+      </a><br/>
+      <sub>⛵ Marinero • 💎 <b>10 XP</b></sub>
+    </td>
+    <td align="center" width="140">
+      <a href="https://www.linkedin.com/in/valentinacastrillonaguilar/" title="Valen Castrillon (@valencastrillon) — 10 XP">
+        <img src="https://github.com/valencastrillon.png?size=100" width="64" height="64" style="border-radius: 50%;" alt="valencastrillon"/><br/>
+        <sub><b>Valen Castrillon</b></sub>
+      </a><br/>
+      <sub>⛵ Marinero • 💎 <b>10 XP</b></sub>
+    </td>
+    <td align="center" width="140">
+      <a href="https://www.linkedin.com/in/brayan-acosta-ferraro-06a37022a/" title="Brayan Landa (@BrayanLanda) — 10 XP">
+        <img src="https://github.com/BrayanLanda.png?size=100" width="64" height="64" style="border-radius: 50%;" alt="BrayanLanda"/><br/>
+        <sub><b>Brayan Landa</b></sub>
+      </a><br/>
+      <sub>⛵ Marinero • 💎 <b>10 XP</b></sub>
+    </td>
+    <td align="center" width="140">
+      <a href="https://www.linkedin.com/in/rodrigohurtadolopez/" title="Rodrigo Hurtado (@r00td3fault) — 10 XP">
+        <img src="https://github.com/r00td3fault.png?size=100" width="64" height="64" style="border-radius: 50%;" alt="r00td3fault"/><br/>
+        <sub><b>Rodrigo Hurtado</b></sub>
+      </a><br/>
+      <sub>⛵ Marinero • 💎 <b>10 XP</b></sub>
+    </td>
+  </tr>
+</table>
+
+</details>
+
+<sub>💡 <b>¿Aún no apareces aquí, quieres actualizar tus redes o registrar tu Bitácora Semanal?</b> Haz clic en <a href="https://github.com/edwinbermudez91/Fundamentos-Kubernetes/issues/new?template=registro-asistente.yml"><b>➕ Registrarme / ✏️ Actualizar Datos</b></a> o en <a href="https://github.com/edwinbermudez91/Fundamentos-Kubernetes/issues/new?template=bitacora-semanal.yml"><b>📔 Llenar Bitácora Semanal</b></a> y nuestro bot actualizará tu tarjeta y portafolio automáticamente en 15 segundos.</sub>
+
+</div>
+<!-- FIN_MOSAICO_TRIPULACION -->
+
 > [!TIP]
 > **Impulsa tu Marca Profesional y Haz Networking:**  
 > Haz clic en el botón **`🎓 Portafolio K8s`** de los tripulantes para ver sus laboratorios verificados y bitácoras, y visita la [**🎖️ Guía de Portafolio e Insignias para LinkedIn y GitHub (`recursos/portafolio-y-badges.md`)**](./recursos/portafolio-y-badges.md) para agregar tu insignia oficial a tu perfil. 🤝🚀

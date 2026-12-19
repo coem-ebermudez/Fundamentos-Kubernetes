@@ -1,5 +1,7 @@
 # 🎓 Proyecto Final: KubeCafé Express — *Abre tu Sucursal Cloud Native & Sello Capitán K8s* 🥇
 
+> ⬅️ [Anterior: Semana 06](../semana-06-helm/README.md) · 🏠 [Inicio](../README.md) · 🎓 [Certificados](../certificados/README.md)
+
 <p align="center">
   <img src="../recursos/insignias/proyecto-final.svg" width="180" alt="Insignia Proyecto Final: KubeCafé Express — Arquitecto K8s" />
 </p>
@@ -632,3 +634,11 @@ el verificador en modo entrega aprueba el conjunto, incluidas las dos capturas.
 | `no matches for kind "ServiceMonitor"` | Activaste `monitoring.serviceMonitor.enabled: true` antes de instalar Prometheus | Déjalo comentado en `mi-sucursal.yaml` (o usa `--set monitoring.serviceMonitor.enabled=false`) hasta completar [**`observability/install-monitoring.md`**](./observability/install-monitoring.md) |
 | Argo CD muestra `ComparisonError` | No hiciste `git push` de `mi-sucursal.yaml` a tu Fork o la rama no es `main` | Verifica `repoURL` y `targetRevision` en `argocd-application.yaml` y haz `git push` |
 | Argo CD queda `OutOfSync` tras Misión 3 | Quedaron anotaciones del release manual de Helm | Ejecuta `helm uninstall kubecafe -n kubecafe-express` y vuelve a hacer **Sync** en Argo CD |
+
+---
+
+<div align="center">
+
+⬅️ [Anterior: Semana 06](../semana-06-helm/README.md) · 🏠 [Inicio](../README.md) · 🎓 [Certificados](../certificados/README.md)
+
+</div>

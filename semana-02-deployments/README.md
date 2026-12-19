@@ -1,5 +1,7 @@
 # ☕ Semana 02: Despliegues sin Caídas y Autorreparación
 
+> ⬅️ [Anterior: Semana 01](../semana-01-arquitectura/README.md) · 🏠 [Inicio](../README.md) · 🎓 [Certificados](../certificados/README.md) · [Siguiente: Semana 03](../semana-03-services-gateway/README.md) ➡️
+
 > *"En KubeCafé, si a un barista se le cae una jarra o se enferma a mitad del turno, no cerramos la tienda: hay un supervisor vigilando en todo momento que siempre haya exactamente tres baristas en la barra sirviendo café."*
 >
 > 📊 **Presentación de la Semana 02 (PDF):** [**Descargar `2.KubeCafe-De-un-Pod-al-Deployment.pdf`**](../recursos/diapositivas/2.KubeCafe-De-un-Pod-al-Deployment.pdf)  

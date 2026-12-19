@@ -1,5 +1,7 @@
 # 🛡️ Semana 05: Salud, Límites, Seguridad y RBAC (`Probes`, `Quotas`, `SecurityContext`, `NetworkPolicy`, `RBAC`)
 
+> ⬅️ [Anterior: Semana 04](../semana-04-configuracion-almacenamiento/README.md) · 🏠 [Inicio](../README.md) · 🎓 [Certificados](../certificados/README.md) · [Siguiente: Semana 06](../semana-06-helm/README.md) ➡️
+
 > *"En KubeCafé no basta con servir café: necesitamos termómetros en cada máquina (`Probes`), topes de agua y electricidad para que una mesa no apague toda la sucursal (`Limits` y `ResourceQuotas`), baristas trabajando con guantes sin permisos de administrador (`SecurityContext` y `RBAC`), y puertas internas para que solo el personal autorizado entre a la bodega (`NetworkPolicies`)."*
 >
 > 🧪 **Laboratorio Online (sin instalación):** [**Playground del Workshop en iximiuz**](https://labs.iximiuz.com/trainings/fundamentos-de-docker-y-kubernetes-2ae16ea8/)  

@@ -1,5 +1,7 @@
 # 🌱 Semana 1: El motor por dentro y tu primer Pod
 
+> ⬅️ [Anterior: Semana 00](../semana-00-fundamentos-docker/README.md) · 🏠 [Inicio](../README.md) · 🎓 [Certificados](../certificados/README.md) · [Siguiente: Semana 02](../semana-02-deployments/README.md) ➡️
+
 ¡Bienvenido a la primera semana! Hoy pasaremos de entender qué hace Kubernetes en teoría a levantar nuestro propio clúster local y desplegar nuestra primera aplicación.
 
 > 🧪 **Laboratorio Online (sin instalación):** [**Playground del Workshop en iximiuz**](https://labs.iximiuz.com/trainings/fundamentos-de-docker-y-kubernetes-2ae16ea8/)  

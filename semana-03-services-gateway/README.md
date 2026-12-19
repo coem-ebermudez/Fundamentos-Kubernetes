@@ -1,5 +1,7 @@
 # 🌐 Semana 03: Redes en Kubernetes — Services, CoreDNS y Gateway API
 
+> ⬅️ [Anterior: Semana 02](../semana-02-deployments/README.md) · 🏠 [Inicio](../README.md) · 🎓 [Certificados](../certificados/README.md) · [Siguiente: Semana 04](../semana-04-configuracion-almacenamiento/README.md) ➡️
+
 > *"En KubeCafé, los baristas (Pods) rotan de turno y cambian de puesto todo el tiempo. Para que un cliente o la caja no tengan que perseguirlos por todo el local, existen el **Mesero (`Service`)**, la **Puerta Principal (`Gateway`)** y la **Recepcionista (`HTTPRoute`)**."*
 >
 > 🧪 **Laboratorio Online (sin instalación):** [**Playground del Workshop en iximiuz**](https://labs.iximiuz.com/trainings/fundamentos-de-docker-y-kubernetes-2ae16ea8/)  

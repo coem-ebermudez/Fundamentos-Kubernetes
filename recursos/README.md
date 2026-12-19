@@ -1,5 +1,7 @@
 # 🧰 Recursos, Guías Técnicas y Simulador — KubeCafé
 
+> 🏠 [Inicio](../README.md) · 🎓 [Certificados](../certificados/README.md) · 🏆 [Asistentes](../ASISTENTES.md)
+
 En esta carpeta encontrarás todas las guías complementarias, herramientas visuales y presentaciones oficiales del workshop **De Cero a Capitán en Kubernetes** (**Cloud Native Medellín**).
 
 ---
@@ -32,3 +34,16 @@ En esta carpeta encontrarás todas las guías complementarias, herramientas visu
 | [**🏅 Portafolio y Badges (`portafolio-y-badges.md`)**](./portafolio-y-badges.md) | Cómo funciona el sistema automático de puntos (XP), rangos e insignias para compartir en LinkedIn y GitHub. |
 | [**🐝 Laboratorios Interactivos de Cilium (Isovalent Labs)**](https://labs.isovalent.com/#/overview) | Plataforma oficial gratuita de ejercicios prácticos de **Cilium**, eBPF, Gateway API, Network Policies y Hubble. |
 | [**🎯 Mock Exams para Certificación CKNE (Isovalent Labs)**](https://labs.isovalent.com/#/ckne) | Simulacros de examen y laboratorios gratuitos de preparación para **CKNE** (*Certified Kubernetes Network Engineer*). |
+
+---
+
+## 🎨 Activos Visuales y Compatibilidad
+
+| Carpeta / Archivo | Contenido |
+| :--- | :--- |
+| [`diapositivas/`](./diapositivas/README.md) | Presentaciones en PDF de las semanas `00` a `06`. |
+| [`insignias/`](./insignias) | Medallones hexagonales SVG por semana, rangos y botones reutilizables. |
+| [`img/`](./img) | Banners y gráficos para difusión en comunidad y redes (LinkedIn). |
+| [`COMPATIBILIDAD.md`](../COMPATIBILIDAD.md) | Matriz de versiones compatibles de Kubernetes, Kind, Cilium y Helm. |
+
+> 💡 Los archivos `.html` permanecen en la raíz de `recursos/` para no romper enlaces públicos ya compartidos en GitHub Pages.

@@ -1,5 +1,7 @@
 # 🐳 Semana 0: Fundamentos de Docker — De Código a Contenedor para Kubernetes
 
+> 🏠 [Inicio](../README.md) · 🎓 [Certificados](../certificados/README.md) · [Siguiente: Semana 01](../semana-01-arquitectura/README.md) ➡️
+
 ¡Bienvenido al punto de partida! Antes de que Kubernetes pueda orquestar, balancear y autorreparar aplicaciones, necesitamos lo más elemental: **el contenedor**.
 
 En este módulo aprenderás qué es realmente un contenedor, cómo escribir un `Dockerfile`, cómo construir y correr imágenes con Docker, y el truco fundamental para conectar tus imágenes locales directamente con tu clúster de **Kind**.
