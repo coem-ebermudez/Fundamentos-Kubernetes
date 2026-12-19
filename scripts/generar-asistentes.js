@@ -1996,7 +1996,6 @@ function updateReadmeWithMosaic(students, readmeContent, instructorsList = []) {
 
 function renderAsistentesMarkdown(students, instructorsList, officialChallenges) {
   const rows = students.map((s, idx) => buildStudentRow(s, idx + 1)).join('\n');
-  const mosaicBlock = buildReadmeMosaicSection(students, instructorsList);
   const totalPortfolios = students.filter(s => s.hasPortfolioDir).length;
   const almirantesCount = students.filter(s => (s.rango || '').includes('Almirante')).length;
   const capitanesCount = students.filter(s => (s.rango || '').includes('Capitán')).length;
@@ -2100,10 +2099,6 @@ ${instructorCard}
 | :---: | :--- | :--- | :---: |
 ${rows}
 <!-- FIN_TABLA_ASISTENTES -->
-
----
-
-${mosaicBlock}
 
 > [!TIP]
 > **Impulsa tu Marca Profesional y Haz Networking:**  

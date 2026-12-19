@@ -2,55 +2,32 @@
 
 <img src="./recursos/img/hero-banner-kubecafe.png" width="100%" alt="De Cero a Capitán en Kubernetes — Workshop Práctico de 7 Semanas + Proyecto Final KubeCafé Express — Cloud Native Medellín" />
 
-<br><br>
+<br>
 
-[![KubeCafé en Kind](https://github.com/edwinbermudez91/Fundamentos-Kubernetes/actions/workflows/integration-kind.yml/badge.svg?branch=main)](https://github.com/edwinbermudez91/Fundamentos-Kubernetes/actions/workflows/integration-kind.yml)
-
-<!-- Fila 1: Estado del Repositorio y Estrellas -->
 <p align="center">
-  <a href="https://kubernetes.io/es/"><img src="./recursos/insignias/botones/badge-kubernetes.svg" height="26" alt="Kubernetes Cloud Native" /></a>
-  <a href="./CONTRIBUTING.md"><img src="./recursos/insignias/botones/badge-prs.svg" height="26" alt="PRs Bienvenidos" /></a>
-  <a href="https://opensource.org/licenses/MIT"><img src="./recursos/insignias/botones/badge-mit.svg" height="26" alt="Licencia MIT" /></a>
-  <a href="https://github.com/edwinbermudez91/Fundamentos-Kubernetes/stargazers"><img src="./recursos/insignias/botones/badge-estrella.svg" height="26" alt="Apoya con una Estrella" /></a>
-</p>
-
-<!-- Fila 2: Comunidad Oficial (1 sola fila uniforme) -->
-<p align="center">
-  <a href="https://ocgroups.dev/cncf/group/2majk4r"><img src="./recursos/insignias/botones/soc-cncf.svg" height="26" alt="CNCF Medellín" /></a>
-  <a href="https://www.youtube.com/@CloudNativeColombia"><img src="./recursos/insignias/botones/soc-youtube.svg" height="26" alt="YouTube @CloudNativeColombia" /></a>
-  <a href="https://www.linkedin.com/company/cloud-native-colombia/"><img src="./recursos/insignias/botones/soc-linkedin.svg" height="26" alt="LinkedIn Cloud Native Colombia" /></a>
-  <a href="https://www.instagram.com/colombiacloudnative/"><img src="./recursos/insignias/botones/soc-instagram.svg" height="26" alt="Instagram @colombiacloudnative" /></a>
-</p>
-<p align="center">
+  <a href="https://github.com/edwinbermudez91/Fundamentos-Kubernetes/actions/workflows/integration-kind.yml"><img src="https://github.com/edwinbermudez91/Fundamentos-Kubernetes/actions/workflows/integration-kind.yml/badge.svg?branch=main" alt="KubeCafé en Kind" /></a>
   <a href="https://github.com/edwinbermudez91/Fundamentos-Kubernetes/actions/workflows/lint-yaml.yml"><img src="https://github.com/edwinbermudez91/Fundamentos-Kubernetes/actions/workflows/lint-yaml.yml/badge.svg" alt="Validar YAML" /></a>
   <a href="https://github.com/edwinbermudez91/Fundamentos-Kubernetes/actions/workflows/check-links.yml"><img src="https://github.com/edwinbermudez91/Fundamentos-Kubernetes/actions/workflows/check-links.yml/badge.svg" alt="Validar Enlaces" /></a>
+  <a href="https://opensource.org/licenses/MIT"><img src="./recursos/insignias/botones/badge-mit.svg" height="20" alt="Licencia MIT" /></a>
+</p>
+
+<p align="center">
+  <a href="https://ocgroups.dev/cncf/group/2majk4r"><img src="./recursos/insignias/botones/soc-cncf.svg" height="24" alt="CNCF Medellín" /></a>
+  <a href="https://www.youtube.com/@CloudNativeColombia"><img src="./recursos/insignias/botones/soc-youtube.svg" height="24" alt="YouTube @CloudNativeColombia" /></a>
+  <a href="https://www.linkedin.com/company/cloud-native-colombia/"><img src="./recursos/insignias/botones/soc-linkedin.svg" height="24" alt="LinkedIn Cloud Native Colombia" /></a>
+  <a href="https://www.instagram.com/colombiacloudnative/"><img src="./recursos/insignias/botones/soc-instagram.svg" height="24" alt="Instagram @colombiacloudnative" /></a>
 </p>
 
 <p align="center">
   <b>Aprende Docker y Kubernetes desde cero con laboratorios prácticos en español, retos rotos con validación automática y un proyecto final listo para producción.</b><br>
-  Pensado para quienes quieren dominar Kubernetes haciendo — en su propio clúster Kind o directo en el navegador — sin perderse en teoría dispersa.<br>
-  <sub>⭐ <b>¿Te está sirviendo este workshop? ¡Regálanos una estrella arriba a la derecha!</b> Cada ⭐ ayuda a que más personas descubran este material gratuito en español.</sub>
+  <sub>⭐ <b>¿Te sirve este workshop?</b> ¡Regálanos una estrella arriba a la derecha para que más personas descubran este material gratuito!</sub>
 </p>
 
-<!-- Barra Principal de Acciones (5 CTAs en 1 sola fila) -->
 <p align="center">
   <a href="#paso-0-prepara-tu-laboratorio"><img src="./recursos/insignias/botones/cta-empezar.svg" height="28" alt="Empezar Ahora" /></a>
-  <a href="./proyecto-final"><img src="./recursos/insignias/botones/cta-proyecto-final.svg" height="28" alt="Proyecto Final +250 XP" /></a>
-  <a href="https://labs.iximiuz.com/trainings/fundamentos-de-docker-y-kubernetes-2ae16ea8/"><img src="./recursos/insignias/botones/cta-iximiuz.svg" height="28" alt="Laboratorios iximiuz" /></a>
-  <a href="https://edwinbermudez91.github.io/Fundamentos-Kubernetes/recursos/simulador-interactivo-kubernetes.html"><img src="./recursos/insignias/botones/cta-simulador.svg" height="28" alt="Simulador KubeCafé" /></a>
+  <a href="./certificados/README.md"><img src="./recursos/insignias/botones/btn-insignias.svg" height="28" alt="Certificados Verificables" /></a>
+  <a href="#grabaciones-youtube"><img src="./recursos/insignias/botones/btn-yt-13sesiones.svg" height="28" alt="13 Sesiones en Video" /></a>
   <a href="./ASISTENTES.md"><img src="./recursos/insignias/botones/cta-ranking.svg" height="28" alt="Portafolios y Ranking" /></a>
-</p>
-
-<!-- Barra Limpia de Módulos del Curso (8 módulos en 1 sola fila) -->
-<p align="center">
-  <a href="./semana-00-fundamentos-docker"><img src="./recursos/insignias/botones/mod-00.svg" height="24" alt="Sem 00: Docker" /></a>
-  <a href="./semana-01-arquitectura"><img src="./recursos/insignias/botones/mod-01.svg" height="24" alt="Sem 01: Pods" /></a>
-  <a href="./semana-02-deployments"><img src="./recursos/insignias/botones/mod-02.svg" height="24" alt="Sem 02: Deployments" /></a>
-  <a href="./semana-03-services-gateway"><img src="./recursos/insignias/botones/mod-03.svg" height="24" alt="Sem 03: Redes & Gateway" /></a>
-  <a href="./semana-04-configuracion-almacenamiento"><img src="./recursos/insignias/botones/mod-04.svg" height="24" alt="Sem 04: Config & Storage" /></a>
-  <a href="./semana-05-operacion-seguridad"><img src="./recursos/insignias/botones/mod-05.svg" height="24" alt="Sem 05: Seguridad & RBAC" /></a>
-  <a href="./semana-06-helm"><img src="./recursos/insignias/botones/mod-06.svg" height="24" alt="Sem 06: Helm" /></a>
-  <a href="./proyecto-final"><img src="./recursos/insignias/botones/mod-pf.svg" height="24" alt="Proyecto Final: KubeCafé Express" /></a>
 </p>
 
 </div>
@@ -70,66 +47,21 @@ kubectl apply -f semana-01-arquitectura/1.ejemplos/01-mi-primer-pod.yaml && kube
 ```
 
 > [!TIP]
-> **🎓 ¡Obtén tu Certificado Verificable!** Al estar registrado en el [Muro de Asistentes](./ASISTENTES.md) y **completar los 32 retos rotos** (semanas `00` a `06`), podrás obtener tu **Certificado de Participación en PDF** (con ID único, código QR y duración de **7 semanas** — o **7 semanas + Proyecto Final** si también entregas KubeCafé Express), previa aprobación del organizador. Conoce los detalles en [`certificados/`](./certificados/README.md) o visita el **[Portal de Verificación](https://edwinbermudez91.github.io/Fundamentos-Kubernetes/certificados/)**.
+> **🎓 ¡Obtén tu Certificado Verificable!** Al estar registrado en el [Muro de Asistentes](./ASISTENTES.md) y **completar los 32 retos rotos** (semanas `00` a `06`), podrás obtener tu **Certificado de Participación en PDF** (ID único, código QR y duración de **7 semanas** — o **7 semanas + Proyecto Final** si entregas KubeCafé Express), previa aprobación del organizador. Conoce los pasos en [`certificados/README.md`](./certificados/README.md) o visita el **[Portal de Verificación](https://edwinbermudez91.github.io/Fundamentos-Kubernetes/certificados/)**.
 
-<table align="center">
-  <tr>
-    <th align="left">🏆 Portafolio y Gamificación</th>
-    <th align="left">🛠️ Guías Técnicas y Recursos</th>
-    <th align="left">🧭 Navegación y Ayuda</th>
-  </tr>
-  <tr>
-    <td valign="top">
-      • <a href="./ASISTENTES.md"><b>Muro y Portafolios (<code>ASISTENTES.md</code>)</b></a><br>
-      • <a href="./certificados/README.md"><b>Certificados Verificables (PDF + QR)</b></a><br>
-      • <a href="./aportes-comunidad/soluciones-retos">Carpeta de Portafolios</a><br>
-      • <a href="./recursos/portafolio-y-badges.md">Guía de Portafolio y Badges</a><br>
-      • <a href="https://github.com/edwinbermudez91/Fundamentos-Kubernetes/issues/new?template=bitacora-semanal.yml">Formulario de Bitácora Semanal</a><br>
-      • <a href="https://github.com/edwinbermudez91/Fundamentos-Kubernetes/issues/new?template=bonus-comunidad.yml"><b>Bonus Comunidad (+250 XP)</b></a><br>
-      • <a href="#-rangos-de-navegación-y-puntaje-gamificación">Rangos y Premios (hasta 1,000 XP)</a>
-    </td>
-    <td valign="top">
-      • <a href="./recursos/de-un-tinto-a-kubernetes.md"><b>Analogía KubeCafé (Del Tinto a K8s)</b></a><br>
-      • <a href="./recursos/diapositivas/README.md">Diapositivas de Clases (PDF)</a><br>
-      • <a href="./recursos/guia-harbor-registry.md">Guía de Harbor Registry</a><br>
-      • <a href="./recursos/guia-trivy-seguridad.md">Guía de Seguridad con Trivy</a><br>
-      • <a href="./recursos/guia-ollama-ia-local.md">Guía de IA Local con Ollama</a><br>
-      • <a href="./recursos/guia-shell-dx-kubernetes.md">Guía Shell DX (Terminal Pro)</a>
-    </td>
-    <td valign="top">
-      • <a href="#mapa-de-ruta"><b>Mapa de Ruta del Curso</b></a><br>
-      • <a href="#directorio-visual">Explorador Visual del Repo</a><br>
-      • <a href="#grabaciones-youtube"><b>Grabaciones en YouTube (13 Sesiones)</b></a><br>
-      • <a href="./recursos/como-sincronizar-tu-fork.md">Cómo Sincronizar tu Fork</a><br>
-      • <a href="./recursos/faq.md">Preguntas Frecuentes (FAQ)</a><br>
-      • <a href="https://ocgroups.dev/cncf/group/2majk4r">Únete al Capítulo CNCF Medellín</a>
-    </td>
-  </tr>
-</table>
+<details>
+<summary><img src="./recursos/insignias/botones/pill-desplegar.svg" height="20" align="absmiddle" alt="Desplegar" /> &nbsp;<b>🎬 Ver demo del setup automático en local (<code>setup-lab.sh</code>: Kind + Cilium + Headlamp)</b></summary>
+<br>
 
----
+```bash
+curl -fsSL https://raw.githubusercontent.com/edwinbermudez91/Fundamentos-Kubernetes/main/semana-01-arquitectura/0.prepara-tu-laboratorio/setup-lab.sh -o /tmp/setup-lab.sh && bash /tmp/setup-lab.sh
+```
 
-> [!IMPORTANT]
-> ### 🧭 Recursos Principales del Workshop
-> | 🇨🇴 Comunidad Oficial CNCF | 📺 Grabaciones en Vivo | 🧪 Laboratorios en Navegador | ☕ Simulador KubeCafé |
-> | :--- | :--- | :--- | :--- |
-> | [![Comunidad CNCF](./recursos/insignias/botones/soc-cncf.svg)](https://ocgroups.dev/cncf/group/2majk4r)<br>[**Registro en CNCF Medellín**](https://ocgroups.dev/cncf/group/2majk4r)<br>Únete a la comunidad oficial para próximos eventos y meetups. | [![YouTube Grabaciones](./recursos/insignias/botones/btn-yt-13sesiones.svg)](#grabaciones-youtube)<br>[**Ver las 13 Sesiones Aquí**](#grabaciones-youtube) · [**Canal @CloudNativeColombia**](https://www.youtube.com/@CloudNativeColombia)<br>Revive cada clase y laboratorio en vivo paso a paso. | [![Laboratorios iximiuz](./recursos/insignias/botones/cta-iximiuz.svg)](https://labs.iximiuz.com/trainings/fundamentos-de-docker-y-kubernetes-2ae16ea8/)<br>[**Playgrounds de Docker y Kubernetes**](https://labs.iximiuz.com/trainings/fundamentos-de-docker-y-kubernetes-2ae16ea8/)<br>Entorno de laboratorios online para practicar sin instalar nada. | [![Simulador KubeCafé](./recursos/insignias/botones/cta-simulador.svg)](https://edwinbermudez91.github.io/Fundamentos-Kubernetes/recursos/simulador-interactivo-kubernetes.html)<br>[**Simulador Interactivo K8s**](https://edwinbermudez91.github.io/Fundamentos-Kubernetes/recursos/simulador-interactivo-kubernetes.html)<br>Aprende visualmente cómo opera Kubernetes y la analogía de KubeCafé. |
+<p align="center">
+  <img src="./recursos/img/demo-setup-lab.gif" alt="Demo en vivo de setup-lab.sh creando clúster Kind con Cilium, LoadBalancer y Headlamp" width="820" />
+</p>
 
-> [!TIP]
-> ### ⚡ ¿Practicas en Local? Crea tu Clúster Kind + Cilium + Headlamp en 1 Comando
-> Despliega de forma interactiva tu clúster **Kind** (elige número de nodos), **Cilium CNI**, **Gateway API CRDs**, **LoadBalancer IPPool**, **`metrics-server`** y consola **Headlamp**:
-> ```bash
-> curl -fsSL https://raw.githubusercontent.com/edwinbermudez91/Fundamentos-Kubernetes/main/semana-01-arquitectura/0.prepara-tu-laboratorio/setup-lab.sh -o /tmp/setup-lab.sh && bash /tmp/setup-lab.sh
-> ```
->
-> <p align="center">
->   <img src="./recursos/img/demo-setup-lab.gif" alt="Demo en vivo de setup-lab.sh creando clúster Kind con Cilium, LoadBalancer y Headlamp" width="820" />
-> </p>
->
-> <p align="center">
->   <a href="./semana-01-arquitectura/0.prepara-tu-laboratorio#-opción-1-recomendada-setup-automático-en-1-comando-setup-labsh"><img src="./recursos/insignias/botones/btn-setup-auto.svg" height="28" alt="Setup Automático Kind + Cilium + Headlamp" /></a>
->   <a href="./semana-01-arquitectura/0.prepara-tu-laboratorio#-opción-1-recomendada-setup-automático-en-1-comando-setup-labsh"><img src="./recursos/insignias/botones/btn-setup-guia.svg" height="28" alt="Ver Guía Completa" /></a>
-> </p>
+</details>
 
 <details>
 <summary><img src="./recursos/insignias/botones/pill-desplegar.svg" height="20" align="absmiddle" alt="Desplegar" /> &nbsp;<b>📚 Documentación Oficial de Referencia (Docker, Kubernetes, Cilium, Helm, Argo CD y CNCF)</b></summary>
@@ -145,18 +77,7 @@ kubectl apply -f semana-01-arquitectura/1.ejemplos/01-mi-primer-pod.yaml && kube
 
 </details>
 
-> [!NOTE]
-> ### ☕ Hilo Conductor del Workshop — KubeCafé y Tu Primera Misión
-> - **⛵ ¿Primera vez aquí?** Regístrate en 30 seg en el [**Muro de Asistentes (`ASISTENTES.md`)**](./ASISTENTES.md) con el [**Formulario Visual de Registro**](https://github.com/edwinbermudez91/Fundamentos-Kubernetes/issues/new?template=registro-asistente.yml).
-> - **🎮 Aprende con la Analogía del Café:** todo el workshop conecta con una cafetería de especialidad (**KubeCafé**). Explora el [**Simulador Interactivo en el Navegador**](https://edwinbermudez91.github.io/Fundamentos-Kubernetes/recursos/simulador-interactivo-kubernetes.html) *(o descarga [`simulador-interactivo-kubernetes.html`](./recursos/simulador-interactivo-kubernetes.html))* y lee [**Del Tinto a Kubernetes (`de-un-tinto-a-kubernetes.md`)**](./recursos/de-un-tinto-a-kubernetes.md).
-> - **📊 Diapositivas en PDF:** [Sem 00 · Docker](./recursos/diapositivas/0.Fundamentos-Docker.pdf) • [Sem 01 · Arquitectura & Pods](./recursos/diapositivas/1.KubeCafe-De-Docker-a-Kubernetes.pdf) • [Sem 02 · Deployments](./recursos/diapositivas/2.KubeCafe-De-un-Pod-al-Deployment.pdf) • [Sem 03 · Services & Gateway](./recursos/diapositivas/3.KubeCafe-Services-y-Gateway-API.pdf) • [Sem 04 · Config & Storage](./recursos/diapositivas/4.KubeCafe-Configuracion-y-Almacenamiento.pdf) • [Sem 05 · Salud & Seguridad](./recursos/diapositivas/5.KubeCafe-Operacion-Salud-y-Seguridad.pdf) • [Sem 06 · Helm](./recursos/diapositivas/6.KubeCafe-Helm-Charts-y-Despliegues-Parametrizados.pdf)
-
-<br>
-
-> [!IMPORTANT]
-> 📢 **¿Hiciste Fork de este repositorio antes?**  
-> El repositorio se actualiza cada semana con nuevos retos, bitácoras y mejoras. **Sincroniza tu copia** entrando a tu repositorio en GitHub y haciendo clic en **"Sync fork" ➔ "Update branch"** (o usando `upstream` en tu terminal).  
-> 👉 [**Ver la Guía Visual Paso a Paso: Cómo Sincronizar tu Fork sin Conflictos (`recursos/como-sincronizar-tu-fork.md`)**](./recursos/como-sincronizar-tu-fork.md)
+> 📢 **¿Ya hiciste Fork antes?** Sincroniza tu copia con **"Sync fork" ➔ "Update branch"** ([ver guía paso a paso](./recursos/como-sincronizar-tu-fork.md)).
 
 ---
 
