@@ -425,10 +425,18 @@ Completar estas 7 semanas te da una base práctica sólida sobre contenedores, a
 | **2️⃣** | **[CKAD](https://training.linuxfoundation.org/certification/certified-kubernetes-application-developer-ckad/)** *(Application Developer)* | 100% práctico en terminal: profundiza en Pods multi-contenedor, Deployments, Rollbacks, Services, ConfigMaps, Secrets, Probes y Helm (**Semanas 01–06**). |
 | **3️⃣** | **[CKA](https://training.linuxfoundation.org/certification/certified-kubernetes-administrator-cka/)** *(Kubernetes Administrator)* | Administración de clústeres: networking, troubleshooting profundo, RBAC, almacenamiento y mantenimiento de nodos (**Semanas 01–06** + práctica extra de cluster admin). |
 | **4️⃣** | **[CKNE](https://training.linuxfoundation.org/certification/certified-kubernetes-network-engineer-ckne/)** *(Kubernetes Network Engineer)* | Redes avanzadas en Kubernetes: Services, CoreDNS, Gateway API, CNI con **Cilium**, LoadBalancer IPAM y NetworkPolicies (**Semanas 03 y 05** + Proyecto Final).<br>🎯 **Práctica gratuita:** [**Mock Exams y Laboratorios CKNE en Isovalent Labs**](https://labs.isovalent.com/#/ckne) |
-| **5️⃣** | **[CKS](https://training.linuxfoundation.org/certification/certified-kubernetes-security-specialist-cks/)** *(Kubernetes Security Specialist)* | Seguridad y *hardening* en producción: contenedores `non-root`, `readOnlyRootFilesystem`, `seccomp`, `capabilities`, `RBAC`, `NetworkPolicy` Zero Trust y auditoría (**Semana 05** + Proyecto Final + `blindando-kubernetes`). |
+| **5️⃣** | **[CKS](https://training.linuxfoundation.org/certification/certified-kubernetes-security-specialist-cks/)** *(Kubernetes Security Specialist)* | Seguridad y *hardening* en producción: contenedores `non-root`, `readOnlyRootFilesystem`, `seccomp`, `capabilities`, `RBAC`, `NetworkPolicy` Zero Trust y auditoría (**Semana 05** + Proyecto Final + [**`blindando-kubernetes`**](https://github.com/edwinbermudez91/blindando-kubernetes)). |
 | **6️⃣** | **Comunidad Cloud Native Medellín** | ¿Ya dominaste los retos? Súmate como **colaborador, mentor de nuevos tripulantes o speaker** en los próximos meetups del [**Capítulo CNCF Medellín**](https://ocgroups.dev/cncf/group/2majk4r). |
 
 > 💡 **Consejo práctico:** Antes de presentar **CKAD**, **CKA**, **CKNE** o **CKS**, practica con nuestra [**⚡ Guía Shell DX (`recursos/guia-shell-dx-kubernetes.md`)**](./recursos/guia-shell-dx-kubernetes.md) para ganar velocidad con autocompletado y alias de `kubectl`, y entrena para **CKNE** con los [**🎯 Mock Exams gratuitos de Isovalent Labs**](https://labs.isovalent.com/#/ckne).
+
+### 🚀 Continúa aprendiendo con otros repositorios del ecosistema
+
+| Repositorio | Enfoque | Tecnologías y Objetivo |
+| :--- | :--- | :--- |
+| [**🛡️ `blindando-kubernetes`**](https://github.com/edwinbermudez91/blindando-kubernetes) | **Seguridad (CKS)** | Laboratorios prácticos de *hardening* en español: Gateway API, `kube-bench`, Trivy, RBAC, NetworkPolicies, Falco, Sealed Secrets, OpenBao, cifrado de `etcd` y Prometheus/Grafana. |
+| [**📊 `labs-observabilidad`**](https://github.com/edwinbermudez91/labs-observabilidad) | **Observabilidad** | Laboratorios prácticos con Kubernetes, Prometheus, Grafana, Cilium y Gateway API para monitorear y diagnosticar clústeres. |
+| [**🔄 `argocd`**](https://github.com/edwinbermudez91/argocd) | **GitOps (CAPA)** | Guía de estudio y laboratorios paso a paso en español para la certificación **CNCF CAPA** (Argo CD, Workflows, Rollouts y Events). |
 
 ---
 
