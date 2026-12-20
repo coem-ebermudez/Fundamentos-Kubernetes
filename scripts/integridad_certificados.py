@@ -52,7 +52,7 @@ def verificar_lote(release, fichas, destino, originales=None):
 
 
 def comprobar_registro(destino, pagina):
-    from certificados import insignia, png_insignia
+    from certificados import INSIGNIAS, acreditadas, insignia, png_insignia
     registros = leer_registros(destino)
     etiquetas = subprocess.check_output(["git", "tag", "-l", "kcf-certificados-*"], text=True).splitlines()
     if not etiquetas:
@@ -75,14 +75,14 @@ def comprobar_registro(destino, pagina):
             if ficha["usuario"] in activos:
                 raise ValueError("Dos credenciales vigentes para el mismo usuario")
             activos.add(ficha["usuario"])
-        for nombre, almirante in (("insignia", False), ("almirante", True)):
-            existe = not almirante or bool(ficha.get("almiranteEn"))
+        for nombre in INSIGNIAS:
+            existe = nombre in acreditadas(ficha)
             archivo = destino / codigo / (nombre + ".json")
             png = archivo.with_suffix(".png")
-            if archivo.exists() != existe or (existe and archivo.read_text() != insignia(ficha, almirante)):
+            if archivo.exists() != existe or (existe and archivo.read_text() != insignia(ficha, nombre)):
                 raise ValueError(f"Insignia incoherente · {archivo}")
             vigente = existe and ficha["estado"] == "vigente"
-            if png.exists() != vigente or (vigente and png.read_bytes() != png_insignia(archivo.read_text(), almirante)):
+            if png.exists() != vigente or (vigente and png.read_bytes() != png_insignia(archivo.read_text(), nombre)):
                 raise ValueError(f"PNG incoherente · {png}")
         if (destino / codigo / "index.html").read_text() != pagina(ficha):
             raise ValueError(f"Ficha HTML modificada · {codigo}")

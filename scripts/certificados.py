@@ -119,28 +119,44 @@ def pdf(ruta, ficha, enlace, plantilla=None, muestra=False):
     c.save()
 
 
-def insignia(ficha, almirante=False):
+INSIGNIAS = {
+    "insignia": ("Capitán", "capitan", "rango-capitan", "logro"),
+    "arquitecto": ("Arquitecto", "arquitecto", "proyecto-final", "arquitecto"),
+    "almirante": ("Almirante", "almirante", "rango-almirante", "almirante"),
+}
+
+
+def acreditadas(ficha):
+    nombres = ["insignia"]
+    if ficha.get("proyectoFinal"):
+        nombres.append("arquitecto")
+    if ficha.get("almiranteEn"):
+        nombres.append("almirante")
+    return nombres
+
+
+def insignia(ficha, archivo="insignia"):
     url = PAGES + ficha["id"] + "/"
     datos = {"@context": "https://w3id.org/openbadges/v2", "type": "Assertion",
-             "id": url + ("almirante.json" if almirante else "insignia.json")}
+             "id": url + archivo + ".json"}
     if ficha["estado"] == "revocado":
         datos.update(revoked=True, revocationReason="Revocada por el emisor")
     else:
-        instante = ficha["almiranteEn"] if almirante else ficha.get("emitidoEn")
+        instante = ficha.get(archivo + "En") or ficha.get("emitidoEn")
         if not instante:
             # Los ocho registros inmutables originales solo guardan la fecha.
             horas = Path(__file__).resolve().parents[1] / "certificados" / "horas-iniciales.json"
             instante = json.loads(horas.read_text())[ficha["id"]]
         datos.update(recipient={"type": "url", "hashed": False,
                                 "identity": "https://github.com/" + ficha["usuario"]},
-                     badge=PAGES + ("almirante.json" if almirante else "logro.json"), verification={"type": "HostedBadge"},
+                     badge=PAGES + INSIGNIAS[archivo][3] + ".json", verification={"type": "HostedBadge"},
                      issuedOn=instante, evidence=[{"type": "Evidence", "id": url}])
     return json.dumps(datos, ensure_ascii=False, indent=2) + "\n"
 
 
-def png_insignia(afirmacion, almirante=False):
+def png_insignia(afirmacion, archivo="insignia"):
     """Inserta un único iTXt sin comprimir tras IHDR, sin recodificar los píxeles."""
-    nombre = "almirante.png" if almirante else "capitan.png"
+    nombre = INSIGNIAS[archivo][1] + ".png"
     plantilla = (Path(__file__).resolve().parents[1] / "certificados" / nombre).read_bytes()
     if not plantilla.startswith(b"\x89PNG\r\n\x1a\n\x00\x00\x00\rIHDR") or b"openbadges\0" in plantilla:
         raise ValueError("Plantilla PNG inválida o con metadatos previos")
@@ -150,11 +166,11 @@ def png_insignia(afirmacion, almirante=False):
     return plantilla[:33] + chunk + plantilla[33:]
 
 
-def medalla(codigo, almirante=False):
-    rango, nombre, archivo = ("Almirante", "almirante", "almirante") if almirante else ("Capitán", "capitan", "insignia")
-    identificador = "" if almirante else 'id="badge"'
+def medalla(codigo, archivo):
+    rango, nombre, svg, _ = INSIGNIAS[archivo]
+    identificador = 'id="badge"' if archivo == "insignia" else ""
     return f"""<div class="medalla">
-<img src="../../recursos/insignias/rango-{nombre}.svg" width="204" height="227" alt="{rango} K8s">
+<img src="../../recursos/insignias/{svg}.svg" width="204" height="227" alt="{rango} K8s">
 <strong>{rango} K8s</strong>
 <div class="formatos">
 <a class="descarga" hidden href="./{archivo}.png" download="{codigo}-{nombre}.png" aria-label="Descargar {rango} en PNG">PNG</a>
@@ -184,12 +200,13 @@ def pagina(ficha):
         if ficha["carpeta"]:
             url = REPO + "/tree/main/aportes-comunidad/soluciones-retos/" + ficha["carpeta"]
             acciones += f'<a href="{escape(url)}">Ver portafolio</a>'
-        rango = "Almirante" if ficha.get("almiranteEn") else "Capitán"
-        extra = medalla(codigo, True) if ficha.get("almiranteEn") else ""
+        nombres = acreditadas(ficha)
+        rango = INSIGNIAS[nombres[-1]][0]
+        medallas = "".join(medalla(codigo, nombre) for nombre in reversed(nombres))
         compartir = urlencode({"url": PAGES + codigo + "/"})
         acciones += f"""</div></section>
 <section class="logro" aria-labelledby="compartir">
-<div class="medallas">{extra}{medalla(codigo)}</div>
+<div class="medallas">{medallas}</div>
 <div class="publicacion">
 <h2 id="compartir">Comparte tu logro</h2>
 <p id="mensaje">¡Completé los 32 retos de Docker y Kubernetes con Cloud Native Medellín y obtuve la insignia de {rango} K8s!<br><a href="{PAGES}{codigo}/">Ver mi certificado</a> #Kubernetes #Docker</p>
@@ -359,14 +376,12 @@ def guardar(destino, ficha):
 
 
 def guardar_insignias(destino, ficha):
-    for nombre, almirante in (("insignia", False), ("almirante", True)):
-        if almirante and not ficha.get("almiranteEn"):
-            continue
-        datos = insignia(ficha, almirante)
+    for nombre in acreditadas(ficha):
+        datos = insignia(ficha, nombre)
         (destino / (nombre + ".json")).write_text(datos)
         png = destino / (nombre + ".png")
         if ficha["estado"] == "vigente":
-            png.write_bytes(png_insignia(datos, almirante))
+            png.write_bytes(png_insignia(datos, nombre))
         else:
             png.unlink(missing_ok=True)
 
@@ -405,9 +420,11 @@ def regenerar(permitidos, usuario, revision, plantilla=None, *, proyecto=False, 
         if not datos.get("esAlmirante") or ficha.get("almiranteEn"):
             raise ValueError("El ascenso requiere 1.000 XP y no debe estar emitido")
         ficha["almiranteEn"] = datetime.now(ZoneInfo("America/Bogota")).isoformat(timespec="seconds")
+    if proyecto and not ficha.get("proyectoFinal"):
+        ficha["arquitectoEn"] = datetime.now(ZoneInfo("America/Bogota")).isoformat(timespec="seconds")
     ficha.update(actualizacion=revision, anterior=ficha["release"], release=etiqueta,
                  habilidades=datos["habilidades"], carpeta=datos["carpeta"],
-                 proyectoFinal=bool(datos.get("proyectoFinal")), publicarBoton=True)
+                 proyectoFinal=bool(proyecto or ficha.get("proyectoFinal")), publicarBoton=True)
     destino = DEST / ficha["id"]
     with tempfile.TemporaryDirectory(dir=DEST) as tmp:
         temporal = Path(tmp)

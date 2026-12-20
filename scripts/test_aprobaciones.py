@@ -133,6 +133,7 @@ class Aprobacion(unittest.TestCase):
         app.procesar()
         archivo, = self.raiz.glob("KCF-*/registro.json")
         antes = json.loads(archivo.read_text())
+        self.assertFalse((archivo.parent / "arquitecto.json").exists())
         self.ficha["proyectoFinal"] = True
         self.assertEqual(app.procesar(), [{"usuario":"ana", "tipo":"Proyecto final"}])
         self.runs.append(dict(self.run, id=125, display_title="Proyecto final para @ana"))
@@ -145,6 +146,17 @@ class Aprobacion(unittest.TestCase):
         self.assertTrue(actual["proyectoFinal"])
         self.assertEqual(actual["anterior"], antes["release"])
         self.assertEqual(actual["actualizacion"]["revision"], 125)
+        from PIL import Image
+        with Image.open(archivo.parent / "arquitecto.png") as imagen:
+            badge = json.loads(imagen.text["openbadges"])
+        self.assertEqual(badge, json.loads((archivo.parent / "arquitecto.json").read_text()))
+        self.assertEqual(badge["badge"], app.cert.PAGES + "arquitecto.json")
+        self.assertEqual(badge["issuedOn"], actual["arquitectoEn"])
+        self.assertFalse((archivo.parent / "almirante.json").exists())
+        self.assertIn("proyecto-final.svg", (archivo.parent / "index.html").read_text())
+        app.cert.revocar(actual["id"])
+        self.assertFalse((archivo.parent / "arquitecto.png").exists())
+        self.assertTrue(json.loads((archivo.parent / "arquitecto.json").read_text())["revoked"])
 
     def test_ciclo_con_interrupcion_de_publicacion(self):
         import hashlib

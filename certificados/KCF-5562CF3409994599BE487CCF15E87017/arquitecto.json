@@ -1,0 +1,21 @@
+{
+  "@context": "https://w3id.org/openbadges/v2",
+  "type": "Assertion",
+  "id": "https://edwinbermudez91.github.io/Fundamentos-Kubernetes/certificados/KCF-5562CF3409994599BE487CCF15E87017/arquitecto.json",
+  "recipient": {
+    "type": "url",
+    "hashed": false,
+    "identity": "https://github.com/criguex"
+  },
+  "badge": "https://edwinbermudez91.github.io/Fundamentos-Kubernetes/certificados/arquitecto.json",
+  "verification": {
+    "type": "HostedBadge"
+  },
+  "issuedOn": "2026-12-19T17:50:12Z",
+  "evidence": [
+    {
+      "type": "Evidence",
+      "id": "https://edwinbermudez91.github.io/Fundamentos-Kubernetes/certificados/KCF-5562CF3409994599BE487CCF15E87017/"
+    }
+  ]
+}

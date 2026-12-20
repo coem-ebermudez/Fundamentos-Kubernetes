@@ -28,9 +28,11 @@ Envía tus soluciones vía Pull Request y verifica que los checks automáticos q
 
 > 💡 **Las bitácoras y el XP adicional son opcionales** para obtener el certificado, pero te ayudan a subir de rango y enriquecer tu portafolio.
 
-### Insignias de Capitán y Almirante
+### Insignias de Capitán, Arquitecto y Almirante
 
 Con los 32 retos y la autorización recibes **Capitán K8s**. Si completas las siete semanas y alcanzas 1.000 XP, puedes obtener también **Almirante K8s**. Si ya tienes certificado, el sistema solicita una revisión de ascenso en Actions. Si ya cumples ambos requisitos en tu primera emisión, la aprobación cubre las dos insignias.
+
+Al acreditar el proyecto final KubeCafé Express en tu ficha obtienes **Arquitecto K8s**, independientemente de los XP. Puedes conservar las tres insignias. Consulta la [guía de emisión manual con CertDirectory Free](CertDirectory.md).
 
 Cada insignia tiene su propia descarga Open Badges 2.0 en la ficha. Se conserva el ID del certificado y una revocación invalida ambas insignias.
 

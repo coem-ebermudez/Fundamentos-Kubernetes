@@ -1,0 +1,12 @@
+{
+  "@context": "https://w3id.org/openbadges/v2",
+  "type": "BadgeClass",
+  "id": "https://edwinbermudez91.github.io/Fundamentos-Kubernetes/certificados/arquitecto.json",
+  "name": "Arquitecto K8s · KubeCafé Express",
+  "description": "Proyecto final de despliegue en Kubernetes con Helm y GitOps.",
+  "image": "https://edwinbermudez91.github.io/Fundamentos-Kubernetes/recursos/insignias/proyecto-final.svg",
+  "criteria": {
+    "narrative": "Completar y acreditar el proyecto final KubeCafé Express con Helm y Argo CD."
+  },
+  "issuer": "https://edwinbermudez91.github.io/Fundamentos-Kubernetes/certificados/emisor.json"
+}
