@@ -93,7 +93,7 @@ Cuando el bot detecte tus **32 retos completos**, enviará una solicitud de revi
 - El [panel de auditoría](https://github.com/edwinbermudez91/Fundamentos-Kubernetes/actions/workflows/auditar-certificados.yml) está en el resumen de cada ejecución. Cada seis horas comprueba el registro frente a las publicaciones originales. Los errores aparecen en Actions. Las solicitudes y las decisiones se actualizan al ejecutar la emisión.
 - El portal calcula la tasa de finalización sobre participantes registrados sin instructores, independientemente de la aprobación. La cifra se actualiza al evaluar o revocar.
 - Para probar la recuperación, la auditoría simula una interrupción tras subir el PDF y verifica que al reanudar solo se agrega el acta pendiente.
-- **Uso local de pruebas:** `python -m pip install reportlab==4.4.10` y `python scripts/certificados.py --emitir usuario-ejemplo` (solo en copias temporales; las emisiones oficiales se publican desde GitHub Actions).
+- **Uso local de pruebas:** `python -m pip install reportlab==5.1.3` y `python scripts/certificados.py --emitir usuario-ejemplo` (solo en copias temporales; las emisiones oficiales se publican desde GitHub Actions).
 
 </details>
 

@@ -46,7 +46,7 @@ node scripts/test-validadores.js
 node scripts/test-bonus.js
 
 # Certificados y aprobaciones (requiere reportlab)
-python3 -m pip install reportlab==4.4.10
+python3 -m pip install reportlab==5.1.3
 python3 -m unittest scripts/test_certificados.py scripts/test_aprobaciones.py
 
 # Regenerar ASISTENTES.md, portafolios y podio del README principal
