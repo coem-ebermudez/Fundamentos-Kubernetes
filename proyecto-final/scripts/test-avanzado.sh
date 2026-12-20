@@ -155,8 +155,9 @@ restaurado() {
 }
 gitops() {
   helm repo add argo https://argoproj.github.io/argo-helm
+  # argocd-server inicializa server.secretkey para que el controlador acceda al clúster.
   helm upgrade --install argocd argo/argo-cd --version 9.4.1 -n argocd --create-namespace \
-    --set dex.enabled=false,notifications.enabled=false,applicationSet.replicas=0,server.replicas=0 \
+    --set dex.enabled=false,notifications.enabled=false,applicationSet.replicas=0,server.replicas=1 \
     --wait --timeout 6m
 
   # El repositorio de prueba contiene solo el chart y los valores sintéticos.
