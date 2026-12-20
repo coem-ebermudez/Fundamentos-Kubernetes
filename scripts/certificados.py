@@ -123,10 +123,15 @@ def insignia(ficha):
     if ficha["estado"] == "revocado":
         datos.update(revoked=True, revocationReason="Revocada por el emisor")
     else:
+        instante = ficha.get("emitidoEn")
+        if not instante:
+            # Los ocho registros inmutables originales solo guardan la fecha.
+            horas = Path(__file__).resolve().parents[1] / "certificados" / "horas-iniciales.json"
+            instante = json.loads(horas.read_text())[ficha["id"]]
         datos.update(recipient={"type": "url", "hashed": False,
                                 "identity": "https://github.com/" + ficha["usuario"]},
                      badge=PAGES + "logro.json", verification={"type": "HostedBadge"},
-                     issuedOn=ficha["fecha"], evidence=[{"type": "Evidence", "id": url}])
+                     issuedOn=instante, evidence=[{"type": "Evidence", "id": url}])
     return json.dumps(datos, ensure_ascii=False, indent=2) + "\n"
 
 
@@ -290,7 +295,9 @@ def emitir(ficha, plantilla):
         else:
             ficha["autorizacion"] = os.environ["KCF_AUTORIZACION"]
     ficha["publicarBoton"] = True
-    ficha.update(id="KCF-" + uuid.uuid4().hex.upper(), fecha=fecha_actual(),
+    ahora = datetime.now(ZoneInfo("America/Bogota"))
+    ficha.update(id="KCF-" + uuid.uuid4().hex.upper(), fecha=ahora.date().isoformat(),
+                 emitidoEn=ahora.isoformat(timespec="seconds"),
                  estado="vigente")
     destino = DEST / ficha["id"]
     with tempfile.TemporaryDirectory(dir=DEST) as tmp:

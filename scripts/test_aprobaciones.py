@@ -137,6 +137,8 @@ class Aprobacion(unittest.TestCase):
         ruta = self.raiz / codigo
         self.assertIn("organizationId=96950735", (ruta / "index.html").read_text())
         badge = json.loads((ruta / "insignia.json").read_text())
+        from datetime import datetime
+        self.assertIsNotNone(datetime.fromisoformat(badge["issuedOn"]).utcoffset())
         self.assertEqual(badge["recipient"]["identity"], "https://github.com/ana")
         self.assertEqual(badge["id"], app.cert.PAGES + codigo + "/insignia.json")
         modulo = runpy.run_path(str(Path(__file__).with_name("publicar-certificados.py")))
