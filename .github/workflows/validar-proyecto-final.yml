@@ -50,7 +50,7 @@ jobs:
       - name: Validar seguridad de cada contenedor y políticas de Checkov
         shell: bash
         run: |
-          python3 -m pip install PyYAML==6.0.3
+          python -m pip install --require-hashes --only-binary=':all:' -r scripts/ci/python/requirements.txt
           python3 scripts/ci/test_workloads.py
           source .github/ci-images.env
           chart=proyecto-final/chart/kubecafe-express

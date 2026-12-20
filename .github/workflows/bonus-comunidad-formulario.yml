@@ -4,10 +4,7 @@ on:
   issues:
     types: [opened, labeled]
 
-permissions:
-  contents: write
-  issues: write
-  pull-requests: read
+permissions: {}
 
 concurrency:
   group: bonus-comunidad-${{ github.event.issue.number }}
@@ -15,21 +12,28 @@ concurrency:
 
 jobs:
   procesar-bonus:
+    permissions:
+      contents: read
+      issues: write
+      pull-requests: read
     name: Validar URLs y Actualizar comunidad-bonus.json
     if: contains(github.event.issue.labels.*.name, 'bonus-comunidad')
     runs-on: ubuntu-24.04
     steps:
-      - name: Preparar validación de YAML, capturas y Helm
-        run: |
-          python3 -m pip install Pillow PyYAML jsonschema
-          helm version --short
-
       - name: Checkout del repositorio
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           ref: ${{ github.event.repository.default_branch }}
           fetch-depth: 0
-          token: ${{ secrets.GH_BOT_PAT || github.token }}
+          persist-credentials: false
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
+        with:
+          python-version: '3.12'
+      - name: Preparar validación de YAML, capturas y Helm
+        run: |
+          python -m pip install --require-hashes --only-binary=':all:' -r scripts/ci/python/requirements.txt
+          helm version --short
 
       - name: 🛠️ Validar enlaces, actualizar comunidad-bonus.json y sincronizar ranking
         id: bonus
@@ -131,6 +135,14 @@ jobs:
       - name: 🔄 Regenerar ASISTENTES.md, README.md y Portafolios
         run: node scripts/generar-asistentes.js
 
+      - name: Obtener token temporal de publicación
+        if: vars.BOT_APP_CLIENT_ID != ''
+        id: bot_app
+        uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0
+        with:
+          client-id: ${{ vars.BOT_APP_CLIENT_ID }}
+          private-key: ${{ secrets.BOT_APP_PRIVATE_KEY }}
+          permission-contents: write
       - name: 💾 Guardar cambios en el repositorio
         run: |
           git config user.name "github-actions[bot]"
@@ -138,10 +150,13 @@ jobs:
           git add .github/bonus-verificados.json aportes-comunidad/soluciones-retos/ ASISTENTES.md README.md recursos/insignias/
           if ! git diff --staged --quiet; then
             git commit -m "chore(bonus): actualizar comunidad-bonus.json y XP de @${GH_USER} [skip ci]"
+            : "${GH_TOKEN:?Configura la App o GH_BOT_PAT}"
+            gh auth setup-git
             git pull --rebase origin "${DEFAULT_BRANCH}"
             git push origin "HEAD:${DEFAULT_BRANCH}"
           fi
         env:
+          GH_TOKEN: ${{ steps.bot_app.outputs.token || (vars.BOT_APP_CLIENT_ID == '' && secrets.GH_BOT_PAT) || '' }}
           GH_USER: ${{ steps.bonus.outputs.user }}
           DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
 

@@ -26,7 +26,7 @@ spec:
   containers:
     # Contenedor 1: Servidor web principal que sirve los archivos
     - name: servidor-web
-      image: nginx:alpine
+      image: nginx:alpine@sha256:25a0ee122bb000ec1286aa01f6dd34c8e01fb1a2c730e723398c513093cdc2c8
       ports:
         - containerPort: 80
       volumeMounts:
@@ -35,7 +35,7 @@ spec:
 
     # Contenedor 2: Sidecar que genera y actualiza periódicamente el contenido
     - name: generador-contenido
-      image: busybox:1.36
+      image: busybox:1.36@sha256:73aaf090f3d85aa34ee199857f03fa3a95c8ede2ffd4cc2cdb5b94e566b11662
       command: ["/bin/sh", "-c"]
       args:
         - |

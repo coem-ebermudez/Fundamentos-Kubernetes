@@ -1,5 +1,5 @@
 # 1. Usamos una imagen base oficial con versión fijada (pinned tag) sobre Alpine Linux (~50MB)
-FROM python:3.12-alpine
+FROM python:3.12-alpine@sha256:3ed2b2d6f92e4b4fce1ae0ea0e6759f05799626387ec288962e947565ab7d3dc
 
 # 2. 🛡️ Buenas Prácticas de Seguridad: Crear usuario y grupo sin privilegios (Least Privilege)
 # En Docker y Kubernetes, correr como 'root' (UID 0) es una mala práctica.

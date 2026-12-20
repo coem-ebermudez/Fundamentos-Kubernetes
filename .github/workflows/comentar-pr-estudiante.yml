@@ -5,11 +5,13 @@ on:
     workflows: ["🤖 Validar PR de Estudiante (Feedback y Protección)"]
     types: [completed]
 
-permissions:
-  pull-requests: write
+permissions: {}
 
 jobs:
   comentar-pr:
+    permissions:
+      pull-requests: write
+      actions: read
     name: Publicar reporte en el PR
     if: ${{ github.event.workflow_run.event == 'pull_request' && github.event.workflow_run.actor.login != 'dependabot[bot]' }}
     runs-on: ubuntu-24.04

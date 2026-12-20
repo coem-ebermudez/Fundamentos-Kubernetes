@@ -47,7 +47,7 @@ spec:
     spec:
       containers:
         - name: mysql
-          image: mysql:8.0
+          image: mysql:8.0@sha256:7dcddc01f13bab2f15cde676d44d01f61fc9f99fe7785e86196dfc07d358ae2b
           args:
             - "--default-authentication-plugin=mysql_native_password"
           ports:
@@ -103,7 +103,7 @@ spec:
     spec:
       containers:
         - name: api
-          image: python:3.12-alpine
+          image: python:3.12-alpine@sha256:3ed2b2d6f92e4b4fce1ae0ea0e6759f05799626387ec288962e947565ab7d3dc
           ports:
             - containerPort: 5000
           env:
@@ -284,7 +284,7 @@ spec:
     spec:
       containers:
         - name: nginx
-          image: nginx:alpine
+          image: nginx:alpine@sha256:25a0ee122bb000ec1286aa01f6dd34c8e01fb1a2c730e723398c513093cdc2c8
           ports:
             - containerPort: 80
           volumeMounts:

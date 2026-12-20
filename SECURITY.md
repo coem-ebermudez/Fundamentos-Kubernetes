@@ -86,3 +86,20 @@ en minúsculas. El flujo usa OIDC, publica la firma y comprueba la identidad exa
 del workflow y el emisor de GitHub. Sigstore registra la operación en su log
 público de transparencia. No construye imágenes ni publica automáticamente
 firmas en PR o push.
+
+## Publicación con GitHub App
+
+Los formularios, la gamificación y los certificados usan el token de lectura de Actions para clonar, sin guardar credenciales. Solo el paso que publica recibe el token de escritura. Los comentarios y la solicitud de aprobaciones conservan permisos específicos por trabajo.
+
+1. Crea una GitHub App privada sin webhooks e instálala únicamente en este repositorio. Concede Contents de lectura y escritura y Administration de lectura. La segunda capacidad se solicita solo al publicar certificados para [comprobar las releases inmutables](https://docs.github.com/en/rest/repos/repos#check-if-immutable-releases-are-enabled-for-a-repository).
+2. Autoriza la integración en la lista de excepciones de la regla de main para que pueda publicar los cambios automáticos. Revisa que esté instalada solo en este repositorio. Es un permiso sensible de publicación directa.
+3. Guarda la clave PEM como secreto de Actions `BOT_APP_PRIVATE_KEY`. Nunca la guardes en Git. Activa la App al final creando la variable `BOT_APP_CLIENT_ID` con su Client ID.
+4. Valida primero la gamificación y confirma una publicación real autorizada. Verifica la autoría del push antes de retirar y revocar `GH_BOT_PAT`. Hasta entonces el PAT se usa únicamente cuando falta la variable. Si la App está configurada y falla, el trabajo se detiene. Para volver al PAT mientras siga vigente, elimina la variable.
+
+## Revisión y actualizaciones
+
+Los instructores con acceso de escritura figuran en [CODEOWNERS](.github/CODEOWNERS). La regla de main requiere actualizar la rama y revisar el último cambio. La excepción de administrador sigue activa para la operación del bot y las intervenciones autorizadas.
+
+Para actualizar el entorno Python de CI, modifica `scripts/ci/python/requirements.in`, ejecuta el comando del encabezado de `requirements.txt` con Python 3.12 y revisa los cambios de versiones y hashes. Prueba en un entorno limpio con `python -m pip install --require-hashes --only-binary=:all: -r scripts/ci/python/requirements.txt`. Para las imágenes de ejemplos consulta el digest del índice multiplataforma con `docker buildx imagetools inspect IMAGEN:ETIQUETA` antes de actualizarlo. Los enunciados rotos y las soluciones de la comunidad conservan su propósito educativo.
+
+Ejecuta `node --test scripts/test-fuzz.js` para reproducir las pruebas de entradas generadas con semilla fija.

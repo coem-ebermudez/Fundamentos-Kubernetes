@@ -5,11 +5,12 @@ on:
     types: [completed]
     branches: [main]
 
-permissions:
-  actions: write
+permissions: {}
 
 jobs:
   recuperar:
+    permissions:
+      actions: write
     if: >-
       github.repository == 'edwinbermudez91/Fundamentos-Kubernetes' &&
       github.event.workflow_run.head_repository.full_name == github.repository &&

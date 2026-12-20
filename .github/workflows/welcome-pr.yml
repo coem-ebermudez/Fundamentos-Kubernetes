@@ -5,11 +5,12 @@ on:
     workflows: ["🤖 Validar PR de Estudiante (Feedback y Protección)"]
     types: [requested]
 
-permissions:
-  pull-requests: write
+permissions: {}
 
 jobs:
   welcome:
+    permissions:
+      pull-requests: write
     name: Saludar al contribuyente
     if: github.event.workflow_run.event == 'pull_request' && github.event.workflow_run.actor.login != 'dependabot[bot]'
     concurrency:

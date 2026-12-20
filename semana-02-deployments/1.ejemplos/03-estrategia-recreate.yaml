@@ -29,7 +29,7 @@ spec:
     spec:
       containers:
         - name: worker
-          image: busybox:latest
+          image: busybox:latest@sha256:850f8d5ddea5167d5818f023fbbf809d9dcffc9d3c844e597e26b27b401ab7d5
           command: ["sh", "-c", "echo 'Procesando pedidos v1.0...' && sleep 3600"]
           resources:
             requests:

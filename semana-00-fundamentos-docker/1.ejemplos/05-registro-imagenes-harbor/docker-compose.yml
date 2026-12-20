@@ -1,7 +1,7 @@
 services:
   # 📦 Registro OCI Local (Compatible con Docker Distribution Registry v2)
   registry:
-    image: registry:2
+    image: registry:2@sha256:a3d8aaa63ed8681a604f1dea0aa03f100d5895b6a58ace528858a7b332415373
     container_name: registro-local
     restart: unless-stopped
     ports:
@@ -20,7 +20,7 @@ services:
 
   # 🌐 Interfaz Gráfica Web para explorar repositorios y tags
   registry-ui:
-    image: joxit/docker-registry-ui:2
+    image: joxit/docker-registry-ui:2@sha256:bb5956a6b378706f1c3a92c947d0a0c606e280460cd9e37c0198caf46399c839
     container_name: registro-ui
     restart: unless-stopped
     ports:

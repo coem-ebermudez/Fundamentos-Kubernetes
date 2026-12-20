@@ -16,14 +16,16 @@ jobs:
     steps:
       - name: 📥 Clonar repositorio
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
 
       - name: 🐍 Configurar Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
         with:
-          python-version: '3.x'
+          python-version: '3.12'
 
       - name: 📦 Instalar yamllint
-        run: pip install yamllint Pillow PyYAML jsonschema
+        run: python -m pip install --require-hashes --only-binary=':all:' -r scripts/ci/python/requirements.txt
 
       - name: 🧪 Validar sintaxis YAML
         run: |
@@ -73,7 +75,9 @@ jobs:
         run: |
           node --check scripts/generar-asistentes.js
           node scripts/test-validadores.js
-          node --test scripts/test-bonus.js
+          node --test scripts/test-bonus.js scripts/test-avisos.js scripts/test-fuzz.js
+          python scripts/test_certificados.py
+          python scripts/test_aprobaciones.py
           bash -n scripts/verificar-reto.sh
 
   controles:
