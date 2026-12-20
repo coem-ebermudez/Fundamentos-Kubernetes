@@ -191,7 +191,13 @@ VALUES
   sed -e "s|https://github.com/TU-USUARIO/Fundamentos-Kubernetes.git|$url|g" \
     -e 's|/TU-USUARIO/|/ci/|g' proyecto-final/gitops/argocd-application.example.yaml |
     kubectl apply -f -
-  esperar sincronizado
+  if ! esperar sincronizado; then
+    kubectl -n argocd get application mi-kubecafe -o json |
+      jq '{sync: .status.sync.status, health: .status.health.status,
+           revisions: .status.sync.revisions, conditions: .status.conditions,
+           operation: .status.operationState.message}'
+    return 1
+  fi
   kubectl -n kubecafe-express patch cm kubecafe-config --type merge -p '{"data":{"CITY":"desvio-ci"}}' \
     -o json | jq -e '.data.CITY=="desvio-ci"'
   esperar restaurado
