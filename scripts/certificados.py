@@ -5,6 +5,8 @@ import shutil
 import json
 import os
 import re
+import struct
+import zlib
 import subprocess
 import tempfile
 import uuid
@@ -136,6 +138,30 @@ def insignia(ficha, almirante=False):
     return json.dumps(datos, ensure_ascii=False, indent=2) + "\n"
 
 
+def png_insignia(afirmacion, almirante=False):
+    """Inserta un único iTXt sin comprimir tras IHDR, sin recodificar los píxeles."""
+    nombre = "almirante.png" if almirante else "capitan.png"
+    plantilla = (Path(__file__).resolve().parents[1] / "certificados" / nombre).read_bytes()
+    if not plantilla.startswith(b"\x89PNG\r\n\x1a\n\x00\x00\x00\rIHDR") or b"openbadges\0" in plantilla:
+        raise ValueError("Plantilla PNG inválida o con metadatos previos")
+    datos = b"openbadges" + bytes(5) + afirmacion.encode("utf-8")
+    bloque = b"iTXt" + datos
+    chunk = struct.pack(">I", len(datos)) + bloque + struct.pack(">I", zlib.crc32(bloque))
+    return plantilla[:33] + chunk + plantilla[33:]
+
+
+def medalla(codigo, almirante=False):
+    rango, nombre, archivo = ("Almirante", "almirante", "almirante") if almirante else ("Capitán", "capitan", "insignia")
+    identificador = "" if almirante else 'id="badge"'
+    return f"""<div class="medalla">
+<img src="../../recursos/insignias/rango-{nombre}.svg" width="204" height="227" alt="{rango} K8s">
+<strong>{rango} K8s</strong>
+<div class="formatos">
+<a class="descarga" hidden href="./{archivo}.png" download="{codigo}-{nombre}.png" aria-label="Descargar {rango} en PNG">PNG</a>
+<a {identificador} class="descarga" hidden href="./{archivo}.json" download="{codigo}-{nombre}.json" aria-label="Descargar {rango} en JSON">JSON</a>
+</div><small>Open Badges 2.0</small></div>"""
+
+
 def pagina(ficha):
     vigente = ficha["estado"] == "vigente"
     estado = "Vigente" if vigente else "Revocado"
@@ -158,29 +184,30 @@ def pagina(ficha):
         if ficha["carpeta"]:
             url = REPO + "/tree/main/aportes-comunidad/soluciones-retos/" + ficha["carpeta"]
             acciones += f'<a href="{escape(url)}">Ver portafolio</a>'
-        extra = ""
-        rango = "Capitán"
-        if ficha.get("almiranteEn"):
-            rango = "Almirante"
-            extra = f"""<div class="medalla">
-<img src="../../recursos/insignias/rango-almirante.svg" width="204" height="227" alt="Almirante K8s">
-<a class="descarga" hidden href="./almirante.json" download="{codigo}-almirante.json">Descargar Almirante</a>
-<small>Open Badge 2.0 · JSON</small></div>"""
+        rango = "Almirante" if ficha.get("almiranteEn") else "Capitán"
+        extra = medalla(codigo, True) if ficha.get("almiranteEn") else ""
         compartir = urlencode({"url": PAGES + codigo + "/"})
         acciones += f"""</div></section>
 <section class="logro" aria-labelledby="compartir">
-<div class="medallas">{extra}<div class="medalla">
-<img src="../../recursos/insignias/rango-capitan.svg" width="204" height="227" alt="Insignia dorada de Capitán K8s">
-<a id="badge" class="descarga" hidden href="./insignia.json" download="{codigo}.json">Descargar Capitán</a>
-<small>Open Badge 2.0 · JSON</small>
-</div></div>
+<div class="medallas">{extra}{medalla(codigo)}</div>
 <div class="publicacion">
 <h2 id="compartir">Comparte tu logro</h2>
 <p id="mensaje">¡Completé los 32 retos de Docker y Kubernetes con Cloud Native Medellín y obtuve la insignia de {rango} K8s!<br><a href="{PAGES}{codigo}/">Ver mi certificado</a> #Kubernetes #Docker</p>
 <div class="actions">
 <button id="copiar" class="secondary" type="button">Copiar texto</button>
 <a class="btn" target="_blank" rel="noopener" href="https://www.linkedin.com/sharing/share-offsite/?{compartir}">Compartir en LinkedIn</a></div>
-<small>El texto incluye el enlace a tu certificado. Pégalo en LinkedIn antes de publicar.</small></div>"""
+<small>El texto incluye el enlace a tu certificado. Pégalo en LinkedIn antes de publicar.</small></div>
+<details class="credly">
+<summary>Cómo importar tu insignia en Credly</summary>
+<ol>
+<li>Descarga el <b>PNG</b> de tu rango. Conserva el archivo original con sus metadatos. El JSON contiene la misma credencial.</li>
+<li>Inicia sesión en <a href="https://www.credly.com/" target="_blank" rel="noopener noreferrer">Credly</a> y abre <b>Profile → Badge Wallet</b>.</li>
+<li>Elige <b>+ Upload Other Badges → Upload credential</b> y selecciona tu PNG.</li>
+<li>Comprueba los datos y la visibilidad antes de pulsar <b>Add Badge</b>.</li>
+</ol>
+<p>La insignia usa tu perfil de GitHub como identidad. Si Credly requiere un correo verificado y no reconoce la credencial, comparte el enlace de esta ficha. El correo del emisor pertenece a la organización.</p>
+<a href="https://support.credly.com/hc/en-us/articles/30107800919707-How-to-Add-an-Outside-Badge-to-Your-Credly-Profile" target="_blank" rel="noopener noreferrer">Guía oficial de Credly</a>
+</details>"""
         if lote:
             comparar = f"""<section><h2>Comprueba la integridad del PDF</h2>
 <label for="pdf">Elige un archivo para compararlo con la versión vigente mediante SHA-256.</label>
@@ -328,9 +355,20 @@ def emitir(ficha, plantilla):
 def guardar(destino, ficha):
     (destino / "registro.json").write_text(json.dumps(ficha, ensure_ascii=False, indent=2) + "\n")
     (destino / "index.html").write_text(pagina(ficha))
-    (destino / "insignia.json").write_text(insignia(ficha))
-    if ficha.get("almiranteEn"):
-        (destino / "almirante.json").write_text(insignia(ficha, True))
+    guardar_insignias(destino, ficha)
+
+
+def guardar_insignias(destino, ficha):
+    for nombre, almirante in (("insignia", False), ("almirante", True)):
+        if almirante and not ficha.get("almiranteEn"):
+            continue
+        datos = insignia(ficha, almirante)
+        (destino / (nombre + ".json")).write_text(datos)
+        png = destino / (nombre + ".png")
+        if ficha["estado"] == "vigente":
+            png.write_bytes(png_insignia(datos, almirante))
+        else:
+            png.unlink(missing_ok=True)
 
 
 def revocar(codigo):

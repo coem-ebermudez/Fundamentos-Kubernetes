@@ -12,7 +12,7 @@ def validar(rutas, carpeta):
     permitidos = {"certificados/historial.json", "certificados/estadisticas.json"}
     for codigo, ficha in registros.items():
         base = "certificados/" + codigo + "/"
-        permitidos.update(base + f for f in ("almirante.json", "insignia.json", "registro.json", "index.html", "certificado.pdf"))
+        permitidos.update(base + f for f in ("insignia.png", "almirante.png", "almirante.json", "insignia.json", "registro.json", "index.html", "certificado.pdf"))
         usuario = ficha["carpeta"]
         if not re.fullmatch("[a-zA-Z0-9-]{1,39}", usuario) or usuario.lower() != ficha["usuario"]:
             raise ValueError("Carpeta de participante inválida")

@@ -34,6 +34,14 @@ Con los 32 retos y la autorización recibes **Capitán K8s**. Si completas las s
 
 Cada insignia tiene su propia descarga Open Badges 2.0 en la ficha. Se conserva el ID del certificado y una revocación invalida ambas insignias.
 
+#### Descarga e importación opcional en Credly
+
+Abre la ficha vigente desde el QR y elige **PNG** o **JSON** en cada rango. El PNG incluye la misma declaración JSON en un bloque `iTXt` de nombre `openbadges` sin compresión, según [Open Badges 2.0](https://www.imsglobal.org/sites/default/files/Badges/OBv2p0Final/baking/index.html). Conserva el PNG original porque las capturas y las conversiones pueden perder los metadatos.
+
+En tu cuenta de Credly abre **Profile → Badge Wallet → + Upload Other Badges → Upload credential**. Selecciona el PNG, revisa los datos y la visibilidad y confirma con **Add Badge**. Consulta la [guía oficial](https://support.credly.com/hc/en-us/articles/30107800919707-How-to-Add-an-Outside-Badge-to-Your-Credly-Profile).
+
+El titular se identifica por su perfil de GitHub. Si Credly requiere verificar un correo asociado a la insignia, podría rechazarla. En ese caso comparte la URL de verificación. La descarga no envía información a Credly y la importación externa depende de la plataforma.
+
 ### 3️⃣ Espera la aprobación y descarga tu PDF
 Cuando el bot detecte tus **32 retos completos**, enviará una solicitud de revisión al organizador. Una vez aprobada, el sistema generará **automáticamente**:
 - Tu **certificado en PDF** con tu nombre, duración, fecha de emisión, **ID único (`KCF-...`)** y **código QR**.

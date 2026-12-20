@@ -113,11 +113,21 @@ class Aprobacion(unittest.TestCase):
         with patch.dict(os.environ, KCF_RELEASE="kcf-certificados-126"):
             app.procesar()
             self.assertEqual(app.procesar(), [])
+        from PIL import Image
+        for nombre in ("insignia", "almirante"):
+            datos = (carpeta / (nombre + ".json")).read_text()
+            archivo = carpeta / (nombre + ".png")
+            self.assertEqual(archivo.read_bytes().count(b"iTXtopenbadges" + bytes(5)), 1)
+            with Image.open(archivo) as imagen:
+                self.assertEqual(imagen.text["openbadges"], datos)
+                imagen.load()
         self.assertEqual(capitan, (carpeta / "insignia.json").read_bytes())
         self.assertEqual(json.loads(extra.read_text())["badge"], app.cert.PAGES + "almirante.json")
         self.assertIn("rango-almirante.svg", (carpeta / "index.html").read_text())
         app.cert.revocar(carpeta.name)
         self.assertTrue(json.loads(extra.read_text())["revoked"])
+        self.assertFalse(list(carpeta.glob("*.png")))
+        self.assertNotIn("Credly", (carpeta / "index.html").read_text())
 
     def test_actualizar_proyecto_individual(self):
         app.procesar()
