@@ -1,0 +1,12 @@
+{
+  "@context": "https://w3id.org/openbadges/v2",
+  "type": "BadgeClass",
+  "id": "https://edwinbermudez91.github.io/Fundamentos-Kubernetes/certificados/almirante.json",
+  "name": "Almirante K8s · De Cero a Capitán",
+  "description": "Rango Almirante de la comunidad Cloud Native Medellín.",
+  "image": "https://edwinbermudez91.github.io/Fundamentos-Kubernetes/recursos/insignias/rango-almirante.svg",
+  "criteria": {
+    "narrative": "Completar los 32 retos de las siete semanas, alcanzar al menos 1.000 XP y obtener la aprobación del organizador."
+  },
+  "issuer": "https://edwinbermudez91.github.io/Fundamentos-Kubernetes/certificados/emisor.json"
+}

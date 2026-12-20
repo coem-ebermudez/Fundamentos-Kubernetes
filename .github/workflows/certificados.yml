@@ -94,7 +94,7 @@ jobs:
         with:
           script: |
             for (const {usuario, tipo} of JSON.parse(process.env.SOLICITUDES)) {
-              if (!/^[a-z0-9-]{1,39}$/.test(usuario) || !['Certificado','Proyecto final'].includes(tipo))
+              if (!/^[a-z0-9-]{1,39}$/.test(usuario) || !['Certificado','Proyecto final','Almirante'].includes(tipo))
                 throw Error('Solicitud inválida');
               await github.rest.actions.createWorkflowDispatch({
                 ...context.repo, workflow_id: 'aprobar-certificado.yml', ref: 'main', inputs: {usuario, tipo}

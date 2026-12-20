@@ -28,6 +28,12 @@ Envía tus soluciones vía Pull Request y verifica que los checks automáticos q
 
 > 💡 **Las bitácoras y el XP adicional son opcionales** para obtener el certificado, pero te ayudan a subir de rango y enriquecer tu portafolio.
 
+### Insignias de Capitán y Almirante
+
+Con los 32 retos y la autorización recibes **Capitán K8s**. Si completas las siete semanas y alcanzas 1.000 XP, puedes obtener también **Almirante K8s**. Si ya tienes certificado, el sistema solicita una revisión de ascenso en Actions. Si ya cumples ambos requisitos en tu primera emisión, la aprobación cubre las dos insignias.
+
+Cada insignia tiene su propia descarga Open Badges 2.0 en la ficha. Se conserva el ID del certificado y una revocación invalida ambas insignias.
+
 ### 3️⃣ Espera la aprobación y descarga tu PDF
 Cuando el bot detecte tus **32 retos completos**, enviará una solicitud de revisión al organizador. Una vez aprobada, el sistema generará **automáticamente**:
 - Tu **certificado en PDF** con tu nombre, duración, fecha de emisión, **ID único (`KCF-...`)** y **código QR**.

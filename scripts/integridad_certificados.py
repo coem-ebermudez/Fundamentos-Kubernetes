@@ -75,6 +75,10 @@ def comprobar_registro(destino, pagina):
             if ficha["usuario"] in activos:
                 raise ValueError("Dos credenciales vigentes para el mismo usuario")
             activos.add(ficha["usuario"])
+        adicional = destino / codigo / "almirante.json"
+        if adicional.exists() != bool(ficha.get("almiranteEn")) or (
+                adicional.exists() and adicional.read_text() != insignia(ficha, True)):
+            raise ValueError(f"Insignia Almirante incoherente · {codigo}")
         if (destino / codigo / "insignia.json").read_text() != insignia(ficha):
             raise ValueError(f"Insignia modificada · {codigo}")
         if (destino / codigo / "index.html").read_text() != pagina(ficha):

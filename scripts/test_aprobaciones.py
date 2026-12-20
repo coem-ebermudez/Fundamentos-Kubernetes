@@ -101,6 +101,24 @@ class Aprobacion(unittest.TestCase):
         self.assertEqual(app.procesar(), [])
         self.assertIn("rechazada", (self.raiz / "historial.json").read_text())
 
+    def test_ascenso_almirante(self):
+        app.procesar()
+        carpeta, = self.raiz.glob("KCF-*")
+        capitan = (carpeta / "insignia.json").read_bytes()
+        extra = carpeta / "almirante.json"
+        self.assertFalse(extra.exists())
+        self.ficha["esAlmirante"] = True
+        self.assertEqual(app.procesar(), [{"usuario":"ana", "tipo":"Almirante"}])
+        self.runs.append(dict(self.run, id=126, display_title="Almirante para @ana"))
+        with patch.dict(os.environ, KCF_RELEASE="kcf-certificados-126"):
+            app.procesar()
+            self.assertEqual(app.procesar(), [])
+        self.assertEqual(capitan, (carpeta / "insignia.json").read_bytes())
+        self.assertEqual(json.loads(extra.read_text())["badge"], app.cert.PAGES + "almirante.json")
+        self.assertIn("rango-almirante.svg", (carpeta / "index.html").read_text())
+        app.cert.revocar(carpeta.name)
+        self.assertTrue(json.loads(extra.read_text())["revoked"])
+
     def test_actualizar_proyecto_individual(self):
         app.procesar()
         archivo, = self.raiz.glob("KCF-*/registro.json")

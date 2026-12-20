@@ -45,6 +45,7 @@ const habilidades = progreso.detailedReport
               retos:r.solvedCount}));
 console.log(JSON.stringify({nombre:persona.nombre, usuario, habilidades,
   cumple:g.cumpleRetosCertificado(progreso),
+  esAlmirante:progreso.rango.includes("Almirante"),
   proyectoFinal:Boolean(progreso.hasProyectoFinal),
   carpeta:progreso.hasPortfolioDir ? progreso.userFolderName : null}));
 """
@@ -116,21 +117,21 @@ def pdf(ruta, ficha, enlace, plantilla=None, muestra=False):
     c.save()
 
 
-def insignia(ficha):
+def insignia(ficha, almirante=False):
     url = PAGES + ficha["id"] + "/"
     datos = {"@context": "https://w3id.org/openbadges/v2", "type": "Assertion",
-             "id": url + "insignia.json"}
+             "id": url + ("almirante.json" if almirante else "insignia.json")}
     if ficha["estado"] == "revocado":
         datos.update(revoked=True, revocationReason="Revocada por el emisor")
     else:
-        instante = ficha.get("emitidoEn")
+        instante = ficha["almiranteEn"] if almirante else ficha.get("emitidoEn")
         if not instante:
             # Los ocho registros inmutables originales solo guardan la fecha.
             horas = Path(__file__).resolve().parents[1] / "certificados" / "horas-iniciales.json"
             instante = json.loads(horas.read_text())[ficha["id"]]
         datos.update(recipient={"type": "url", "hashed": False,
                                 "identity": "https://github.com/" + ficha["usuario"]},
-                     badge=PAGES + "logro.json", verification={"type": "HostedBadge"},
+                     badge=PAGES + ("almirante.json" if almirante else "logro.json"), verification={"type": "HostedBadge"},
                      issuedOn=instante, evidence=[{"type": "Evidence", "id": url}])
     return json.dumps(datos, ensure_ascii=False, indent=2) + "\n"
 
@@ -157,16 +158,29 @@ def pagina(ficha):
         if ficha["carpeta"]:
             url = REPO + "/tree/main/aportes-comunidad/soluciones-retos/" + ficha["carpeta"]
             acciones += f'<a href="{escape(url)}">Ver portafolio</a>'
+        extra = ""
+        rango = "Capitán"
+        if ficha.get("almiranteEn"):
+            rango = "Almirante"
+            extra = f"""<div class="medalla">
+<img src="../../recursos/insignias/rango-almirante.svg" width="204" height="227" alt="Almirante K8s">
+<a class="descarga" hidden href="./almirante.json" download="{codigo}-almirante.json">Descargar Almirante</a>
+<small>Open Badge 2.0 · JSON</small></div>"""
         compartir = urlencode({"url": PAGES + codigo + "/"})
-        acciones += f"""</div><hr>
-<img src="../insignia.svg" width="100" alt="Insignia de los 32 retos">
-<h2>Comparte tu logro</h2>
-<p id="mensaje">¡Completé los 32 retos de Docker y Kubernetes con Cloud Native Medellín! Aquí puedes verificar mi certificado: {PAGES}{codigo}/ #Kubernetes #Docker</p>
+        acciones += f"""</div></section>
+<section class="logro" aria-labelledby="compartir">
+<div class="medallas">{extra}<div class="medalla">
+<img src="../../recursos/insignias/rango-capitan.svg" width="204" height="227" alt="Insignia dorada de Capitán K8s">
+<a id="badge" class="descarga" hidden href="./insignia.json" download="{codigo}.json">Descargar Capitán</a>
+<small>Open Badge 2.0 · JSON</small>
+</div></div>
+<div class="publicacion">
+<h2 id="compartir">Comparte tu logro</h2>
+<p id="mensaje">¡Completé los 32 retos de Docker y Kubernetes con Cloud Native Medellín y obtuve la insignia de {rango} K8s!<br><a href="{PAGES}{codigo}/">Ver mi certificado</a> #Kubernetes #Docker</p>
 <div class="actions">
-<button id="copiar" type="button">Copiar texto</button>
-<a class="btn secondary" target="_blank" rel="noopener" href="https://www.linkedin.com/sharing/share-offsite/?{compartir}">Compartir en LinkedIn</a>
-<a id="badge" hidden href="./insignia.json" download="{codigo}.json">Descargar Open Badge 2.0</a></div>
-<small>Copia el texto y pégalo en LinkedIn antes de publicar.</small>"""
+<button id="copiar" class="secondary" type="button">Copiar texto</button>
+<a class="btn" target="_blank" rel="noopener" href="https://www.linkedin.com/sharing/share-offsite/?{compartir}">Compartir en LinkedIn</a></div>
+<small>El texto incluye el enlace a tu certificado. Pégalo en LinkedIn antes de publicar.</small></div>"""
         if lote:
             comparar = f"""<section><h2>Comprueba la integridad del PDF</h2>
 <label for="pdf">Elige un archivo para compararlo con la versión vigente mediante SHA-256.</label>
@@ -296,6 +310,8 @@ def emitir(ficha, plantilla):
             ficha["autorizacion"] = os.environ["KCF_AUTORIZACION"]
     ficha["publicarBoton"] = True
     ahora = datetime.now(ZoneInfo("America/Bogota"))
+    if ficha.pop("esAlmirante", False):
+        ficha["almiranteEn"] = ahora.isoformat(timespec="seconds")
     ficha.update(id="KCF-" + uuid.uuid4().hex.upper(), fecha=ahora.date().isoformat(),
                  emitidoEn=ahora.isoformat(timespec="seconds"),
                  estado="vigente")
@@ -313,6 +329,8 @@ def guardar(destino, ficha):
     (destino / "registro.json").write_text(json.dumps(ficha, ensure_ascii=False, indent=2) + "\n")
     (destino / "index.html").write_text(pagina(ficha))
     (destino / "insignia.json").write_text(insignia(ficha))
+    if ficha.get("almiranteEn"):
+        (destino / "almirante.json").write_text(insignia(ficha, True))
 
 
 def revocar(codigo):
@@ -327,14 +345,14 @@ def revocar(codigo):
     participante(ficha["usuario"], actualizar=True)
 
 
-def regenerar(permitidos, usuario, revision, plantilla=None, *, proyecto=False):
+def regenerar(permitidos, usuario, revision, plantilla=None, *, proyecto=False, almirante=False):
     """Renueva solo la credencial revisada, sin cambiar titular, ID ni fecha original."""
     from integridad_certificados import leer_registros
     vigentes = [f for f in leer_registros(DEST).values()
                 if f["usuario"] == usuario and f["estado"] == "vigente"]
     if (usuario not in permitidos or len(vigentes) != 1 or not revision
             or revision.get("revisor") != 99342909 or not revision.get("revision")
-            or revision.get("tipo") != ("Proyecto final" if proyecto else "Regenerar")):
+            or revision.get("tipo") != ("Almirante" if almirante else "Proyecto final" if proyecto else "Regenerar")):
         raise ValueError("Falta autorización o registro vigente único")
     ficha = vigentes[0]
     datos = participante(usuario)
@@ -345,6 +363,10 @@ def regenerar(permitidos, usuario, revision, plantilla=None, *, proyecto=False):
     etiqueta = os.environ["KCF_RELEASE"]
     if not re.fullmatch(r"kcf-certificados-[0-9]+", etiqueta) or etiqueta == ficha["release"]:
         raise ValueError("Se necesita una etiqueta de emisión nueva")
+    if almirante:
+        if not datos.get("esAlmirante") or ficha.get("almiranteEn"):
+            raise ValueError("El ascenso requiere 1.000 XP y no debe estar emitido")
+        ficha["almiranteEn"] = datetime.now(ZoneInfo("America/Bogota")).isoformat(timespec="seconds")
     ficha.update(actualizacion=revision, anterior=ficha["release"], release=etiqueta,
                  habilidades=datos["habilidades"], carpeta=datos["carpeta"],
                  proyectoFinal=bool(datos.get("proyectoFinal")), publicarBoton=True)

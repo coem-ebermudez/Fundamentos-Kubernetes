@@ -66,7 +66,10 @@ if (archivo) archivo.onchange = async () => {
 const copiar = document.querySelector('#copiar');
 if (copiar) copiar.onclick = async () => {
   try {
-    await navigator.clipboard.writeText(document.querySelector('#mensaje').textContent);
+    const mensaje = document.querySelector('#mensaje').cloneNode(true);
+    const enlace = mensaje.querySelector('a');
+    enlace.replaceWith('\n\n' + enlace.href + '\n\n');
+    await navigator.clipboard.writeText(mensaje.textContent);
     copiar.textContent = 'Texto copiado';
   } catch {
     copiar.textContent = 'Selecciona y copia el texto de arriba';
@@ -82,5 +85,5 @@ if (cifras) leer('./estadisticas.json').then(datos => {
 
 const badge = document.querySelector('#badge');
 if (badge) leer('../emisor.json').then(emisor => {
-  if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emisor.email || '')) badge.hidden = false;
+  if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emisor.email || '')) document.querySelectorAll('.descarga').forEach(a => { a.hidden = false; });
 }).catch(() => { badge.hidden = true; });

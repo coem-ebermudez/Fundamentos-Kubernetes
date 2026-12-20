@@ -13,7 +13,7 @@ REVISOR = 99342909
 FLUJO = "aprobar-certificado.yml"
 API = "repos/{owner}/{repo}/"
 PATRON = r"[a-zA-Z0-9](?:[a-zA-Z0-9]|-(?=[a-zA-Z0-9])){0,38}"
-TIPOS = ("Certificado", "Proyecto final", "Regenerar")
+TIPOS = ("Certificado", "Almirante", "Proyecto final", "Regenerar")
 
 
 def api(ruta, *opciones):
@@ -37,6 +37,8 @@ def comprobar(usuario, tipo="Certificado"):
         raise ValueError("Se requieren identidad coincidente y 32 retos completos")
     if tipo == "Proyecto final" and (vigentes[0].get("proyectoFinal") or not ficha.get("proyectoFinal")):
         raise ValueError("No hay un proyecto nuevo que acreditar")
+    if tipo == "Almirante" and (vigentes[0].get("almiranteEn") or not ficha.get("esAlmirante")):
+        raise ValueError("No hay un ascenso nuevo a Almirante")
     nombre = " ".join(ficha["nombre"].split())
     with open(os.environ["GITHUB_OUTPUT"], "a") as salida:
         print(f"nombre={nombre}", file=salida)
@@ -117,6 +119,8 @@ def procesar():
             if vigente:
                 ultima = vigente.get("actualizacion", {}).get("revision", 0)
                 tipo = "Proyecto final" if ficha.get("proyectoFinal") and not vigente.get("proyectoFinal") else "Regenerar"
+                if ficha.get("esAlmirante") and not vigente.get("almiranteEn"):
+                    tipo = "Almirante"
                 manual = solicitudes.get((usuario, "Regenerar"), {})
                 if manual.get("id", 0) > max(ultima, solicitudes.get((usuario, tipo), {}).get("id", 0)):
                     tipo = "Regenerar"
@@ -143,7 +147,7 @@ def procesar():
             if vigente:
                 if usuario not in iniciales and not vigente.get("aprobacion"):
                     raise ValueError("Falta autorización original")
-                cert.regenerar({usuario}, usuario, prueba, proyecto=tipo == "Proyecto final")
+                cert.regenerar({usuario}, usuario, prueba, proyecto=tipo == "Proyecto final", almirante=tipo == "Almirante")
             else:
                 cert.sincronizar({usuario}, solo=usuario, aprobaciones={usuario: prueba})
                 nuevos.append(usuario)

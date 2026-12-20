@@ -8,7 +8,7 @@ on:
         description: Operación individual
         required: true
         type: choice
-        options: [Certificado, Proyecto final, Regenerar]
+        options: [Certificado, Proyecto final, Almirante, Regenerar]
         default: Certificado
       usuario:
         description: Usuario de GitHub sin @

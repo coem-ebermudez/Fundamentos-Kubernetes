@@ -29,3 +29,20 @@ button:hover,.btn:hover{background:#103966;color:white}
 [role=status]{margin:10px 0 0;font-weight:600}
 footer{padding:0 0 32px}
 #mensaje{overflow-wrap:anywhere}hr{margin:24px 0;border:0;border-top:1px solid var(--line)}
+.logro{display:grid;grid-template-columns:220px 1fr;gap:clamp(20px,4vw,40px);align-items:center}
+.medalla{text-align:center;background:#f1f6fc;border-radius:14px;padding:8px 8px 18px}
+.medalla img{display:block;margin:auto;max-width:100%;height:auto}
+.medalla a{font-size:.95rem;font-weight:700}
+.medalla small,.publicacion small{display:block;margin-top:6px}
+.medalla [hidden]+small{display:none}
+.publicacion h2{font-size:1.55rem;letter-spacing:-.03em}
+.publicacion p{border-left:3px solid #32b8df;padding-left:16px}
+.publicacion .actions{margin-bottom:12px}
+@media(max-width:740px){
+  .logro{grid-template-columns:1fr}
+  .medalla img{width:164px}
+  .publicacion .actions>*{width:100%;text-align:center}
+}
+.medallas{display:grid;gap:12px}
+.logro:has(.medalla + .medalla){grid-template-columns:1fr}
+.medallas:has(.medalla + .medalla){grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr))}

@@ -4,7 +4,7 @@
   "id": "https://edwinbermudez91.github.io/Fundamentos-Kubernetes/certificados/logro.json",
   "name": "Fundamentos de Docker y Kubernetes · De Cero a Capitán",
   "description": "32 retos de Docker, Pods, Deployments, servicios, almacenamiento, seguridad y Helm.",
-  "image": "https://edwinbermudez91.github.io/Fundamentos-Kubernetes/certificados/insignia.svg",
+  "image": "https://edwinbermudez91.github.io/Fundamentos-Kubernetes/recursos/insignias/rango-capitan.svg",
   "criteria": {"narrative": "Completar los 32 retos de las semanas 00 a 06 y obtener autorización del organizador."},
   "issuer": "https://edwinbermudez91.github.io/Fundamentos-Kubernetes/certificados/emisor.json"
 }
