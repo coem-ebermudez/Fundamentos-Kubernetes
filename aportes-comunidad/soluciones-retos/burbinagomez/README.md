@@ -15,7 +15,7 @@
 
 [![🎓 Descargar mi certificado](../../../certificados/descargar.svg)](https://github.com/edwinbermudez91/Fundamentos-Kubernetes/releases/download/kcf-certificados-50519610718/KCF-CCA1DEB50D9D4E7397899EF07EF4A6A7.pdf)
 
-[Verificar credencial](https://edwinbermudez91.github.io/Fundamentos-Kubernetes/certificados/KCF-CCA1DEB50D9D4E7397899EF07EF4A6A7/) · [Agregar a LinkedIn](https://www.linkedin.com/profile/add?startTask=CERTIFICATION_NAME&name=Fundamentos+de+Docker+y+Kubernetes+%C2%B7+De+Cero+a+Capit%C3%A1n&organizationName=Cloud+Native+Medell%C3%ADn&certId=KCF-CCA1DEB50D9D4E7397899EF07EF4A6A7&certUrl=https%3A%2F%2Fedwinbermudez91.github.io%2FFundamentos-Kubernetes%2Fcertificados%2FKCF-CCA1DEB50D9D4E7397899EF07EF4A6A7%2F&issueYear=2026&issueMonth=12)
+[Verificar credencial](https://edwinbermudez91.github.io/Fundamentos-Kubernetes/certificados/KCF-CCA1DEB50D9D4E7397899EF07EF4A6A7/) · [Agregar a LinkedIn](https://www.linkedin.com/profile/add?startTask=CERTIFICATION_NAME&name=Fundamentos+de+Docker+y+Kubernetes+%C2%B7+De+Cero+a+Capit%C3%A1n&organizationName=Cloud+Native+Colombia+%28Armenia%2C+Bogota%2C+Cali%2C+Medellin%29&certId=KCF-CCA1DEB50D9D4E7397899EF07EF4A6A7&certUrl=https%3A%2F%2Fedwinbermudez91.github.io%2FFundamentos-Kubernetes%2Fcertificados%2FKCF-CCA1DEB50D9D4E7397899EF07EF4A6A7%2F&issueYear=2026&issueMonth=12)
 
 ---
 

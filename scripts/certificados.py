@@ -131,7 +131,7 @@ def pagina(ficha):
         fecha = date.fromisoformat(ficha["fecha"])
         campos = urlencode(dict(startTask="CERTIFICATION_NAME",
                                  name="Fundamentos de Docker y Kubernetes · De Cero a Capitán",
-                                 organizationName="Cloud Native Medellín", issueYear=fecha.year,
+                                 organizationName="Cloud Native Colombia (Armenia, Bogota, Cali, Medellin)", issueYear=fecha.year,
                                  issueMonth=fecha.month, certId=codigo, certUrl=PAGES + codigo + "/"))
         acciones = f"""<div class="actions"><a class="btn" download href="{descarga}">Descargar PDF</a>
 <a class="btn secondary" href="https://www.linkedin.com/profile/add?{escape(campos)}">Agregar a LinkedIn</a>"""
