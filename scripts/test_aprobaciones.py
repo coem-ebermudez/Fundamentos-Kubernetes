@@ -134,6 +134,8 @@ class Aprobacion(unittest.TestCase):
         archivo, = self.raiz.glob("KCF-*/registro.json")
         antes = json.loads(archivo.read_text())
         self.assertFalse((archivo.parent / "arquitecto.json").exists())
+        self.assertNotIn("Proyecto final · KubeCafé Express", (archivo.parent / "index.html").read_text())
+        self.ficha["evidenciasProduccion"] = ["bonus-grafana-dashboard"]
         self.ficha["proyectoFinal"] = True
         self.assertEqual(app.procesar(), [{"usuario":"ana", "tipo":"Proyecto final"}])
         self.runs.append(dict(self.run, id=125, display_title="Proyecto final para @ana"))
@@ -153,7 +155,12 @@ class Aprobacion(unittest.TestCase):
         self.assertEqual(badge["badge"], app.cert.PAGES + "arquitecto.json")
         self.assertEqual(badge["issuedOn"], actual["arquitectoEn"])
         self.assertFalse((archivo.parent / "almirante.json").exists())
-        self.assertIn("proyecto-final.svg", (archivo.parent / "index.html").read_text())
+        pagina = (archivo.parent / "index.html").read_text()
+        self.assertIn("proyecto-final.svg", pagina)
+        self.assertIn("Proyecto final · KubeCafé Express", pagina)
+        self.assertIn("panel de Grafana", pagina)
+        self.assertNotIn("con HPA", pagina)
+        self.assertNotIn("Bonus de producción", app.cert.habilidades_proyecto(dict(actual, evidenciasProduccion=[])))
         app.cert.revocar(actual["id"])
         self.assertFalse((archivo.parent / "arquitecto.png").exists())
         self.assertTrue(json.loads((archivo.parent / "arquitecto.json").read_text())["revoked"])

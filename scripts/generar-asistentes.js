@@ -1318,6 +1318,7 @@ function evaluateUserProgress(githubUser, officialChallenges, {
   }
 
   let hasProyectoFinal = false;
+  let evidenciasProduccion = [];
   if (userSolDir) {
     const pfDir = path.join(userSolDir, 'proyecto-final');
     if (fs.existsSync(pfDir)) {
@@ -1329,6 +1330,7 @@ function evaluateUserProgress(githubUser, officialChallenges, {
       if (check.status === 0) {
         const report = JSON.parse(check.stdout);
         hasProyectoFinal = true;
+        evidenciasProduccion = report.evidenciasProduccion || [];
         totalBitacoras += 1;
         points += 250;
         weekSummaries.push('🎓 Proyecto Final (+200 XP)', '📔 Bitácora Proyecto Final (+50 XP)');
@@ -1368,6 +1370,7 @@ function evaluateUserProgress(githubUser, officialChallenges, {
     totalSolvedChallenges,
     totalBitacoras,
     hasProyectoFinal,
+    evidenciasProduccion,
     communityBonus,
     rango,
     summaryText,

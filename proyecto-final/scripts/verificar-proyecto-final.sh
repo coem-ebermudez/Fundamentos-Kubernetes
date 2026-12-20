@@ -289,7 +289,12 @@ for stem in ("sello-capitan-k8s", "argocd-synced"):
     if not valid_image(stem):
         pendientes.append(f"evidencias/{stem}: falta una imagen válida (PNG, JPEG o WebP)")
 
-production = [key for key in active if any(valid_image(stem) for stem in features[key])]
+production = {}
+for key in active:
+    for stem in features[key]:
+        if valid_image(stem):
+            production[key] = stem
+            break
 if active and not production:
     print("ℹ️ Sin bonus de producción. Añade una captura válida en evidencias/: " +
           " o ".join(stem for key in active for stem in features[key]))
@@ -309,7 +314,7 @@ if modo == "borrador":
     print("✅ Borrador válido. Antes de entregar corre sin --borrador.")
 elif sys.argv[5] == "--resultado-json":
     with open(3, "w") as output:
-        print(json.dumps({"bonusProduccion": bool(production)}), file=output)
+        print(json.dumps({"bonusProduccion": bool(production), "evidenciasProduccion": list(production.values())}), file=output)
 else:
     if production:
         print(f"🚀 Bonus Producción (+100 XP): {', '.join(production)}")

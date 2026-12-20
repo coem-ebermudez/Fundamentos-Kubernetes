@@ -49,6 +49,7 @@ console.log(JSON.stringify({nombre:persona.nombre, usuario, habilidades,
   cumple:g.cumpleRetosCertificado(progreso),
   esAlmirante:progreso.rango.includes("Almirante"),
   proyectoFinal:Boolean(progreso.hasProyectoFinal),
+  evidenciasProduccion:progreso.evidenciasProduccion,
   carpeta:progreso.hasPortfolioDir ? progreso.userFolderName : null}));
 """
 
@@ -178,6 +179,34 @@ def medalla(codigo, archivo):
 </div><small>Open Badges 2.0</small></div>"""
 
 
+def habilidades_proyecto(ficha):
+    if not ficha.get("proyectoFinal"):
+        return ""
+    habilidades = {
+        "bonus-hpa": "Escalado automático de Pods con HPA",
+        "bonus-gateway": "Enrutamiento de tráfico con Gateway API",
+        "bonus-servicemonitor": "Monitorización con Prometheus y ServiceMonitor",
+        "bonus-grafana-dashboard": "Observabilidad con ServiceMonitor y panel de Grafana",
+    }
+    evidencias = ficha.get("evidenciasProduccion")
+    if evidencias is None:
+        # Las primeras emisiones solo registraban el estado del proyecto.
+        archivo = Path(__file__).resolve().parents[1] / "certificados" / "proyectos-iniciales.json"
+        evidencias = json.loads(archivo.read_text()).get(ficha["id"], [])
+    detalles = [texto for clave, texto in habilidades.items() if clave in evidencias]
+    resultado = ("<li><b>Proyecto final · KubeCafé Express · Arquitecto K8s</b><br>"
+                 "Personalización de la sucursal con Helm, validación del chart, "
+                 "sincronización con Argo CD mediante GitOps y documentación en la bitácora.")
+    if detalles:
+        resultado += "<br><b>Bonus de producción</b> · " + " · ".join(detalles)
+    if ficha.get("carpeta"):
+        ref = escape(ficha.get("release") or "main")
+        ruta = f"{REPO}/blob/{ref}/aportes-comunidad/soluciones-retos/{escape(ficha['carpeta'])}/proyecto-final"
+        resultado += (f'<br><a href="{ruta}/README.md">Ver entrega</a> · '
+                      f'<a href="{ruta}/bitacora.md">Leer bitácora</a>')
+    return resultado + "</li>"
+
+
 def pagina(ficha):
     vigente = ficha["estado"] == "vigente"
     estado = "Vigente" if vigente else "Revocado"
@@ -233,6 +262,7 @@ def pagina(ficha):
 <p role="status"></p></section>"""
         lista = "".join(f'<li><b>{escape(h["semana"])} · {int(h["retos"])} retos</b><br>'
                         f'{escape(h["temas"])}</li>' for h in ficha["habilidades"])
+        lista += habilidades_proyecto(ficha)
         if lista:
             temas = f"<section><h2>Habilidades practicadas</h2><ul>{lista}</ul></section>"
     retos = sum(int(h["retos"]) for h in ficha["habilidades"])
@@ -421,6 +451,7 @@ def regenerar(permitidos, usuario, revision, plantilla=None, *, proyecto=False, 
             raise ValueError("El ascenso requiere 1.000 XP y no debe estar emitido")
         ficha["almiranteEn"] = datetime.now(ZoneInfo("America/Bogota")).isoformat(timespec="seconds")
     if proyecto and not ficha.get("proyectoFinal"):
+        ficha["evidenciasProduccion"] = datos.get("evidenciasProduccion", [])
         ficha["arquitectoEn"] = datetime.now(ZoneInfo("America/Bogota")).isoformat(timespec="seconds")
     ficha.update(actualizacion=revision, anterior=ficha["release"], release=etiqueta,
                  habilidades=datos["habilidades"], carpeta=datos["carpeta"],
