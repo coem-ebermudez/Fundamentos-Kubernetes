@@ -13,18 +13,34 @@ jobs:
       pull-requests: write
       actions: read
     name: Publicar reporte en el PR
-    if: ${{ github.event.workflow_run.event == 'pull_request' && github.event.workflow_run.actor.login != 'dependabot[bot]' }}
+    if: ${{ github.event.workflow_run.event == 'pull_request' }}
     runs-on: ubuntu-24.04
     steps:
+      - name: Buscar reporte de esta ejecución
+        id: reporte
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3
+        with:
+          script: |
+            const artifacts = await github.paginate(github.rest.actions.listWorkflowRunArtifacts, {
+              ...context.repo, run_id: context.payload.workflow_run.id, per_page: 100
+            });
+            const report = artifacts.find(a => a.name === 'pr-validation-report' && !a.expired);
+            if (!report) return core.info('Sin reporte disponible. Se omite el comentario.');
+            if (report.size_in_bytes > 131072) return core.setFailed('Reporte demasiado grande.');
+            core.setOutput('id', report.id);
+
       - name: 📥 Descargar reporte de validación
+        if: steps.reporte.outputs.id != ''
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
         with:
-          name: pr-validation-report
+          artifact-ids: ${{ steps.reporte.outputs.id }}
+          merge-multiple: true
           path: /tmp/pr-report
           github-token: ${{ secrets.GITHUB_TOKEN }}
           run-id: ${{ github.event.workflow_run.id }}
 
       - name: 💬 Publicar o actualizar comentario en el PR
+        if: steps.reporte.outputs.id != ''
         uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9
         with:
           script: |
@@ -34,15 +50,29 @@ jobs:
               console.log('No se encontró report.json; omitiendo comentario.');
               return;
             }
-            const { prNumber, body } = JSON.parse(fs.readFileSync(reportPath, 'utf8'));
+            if (fs.statSync(reportPath).size > 131072) return core.setFailed('Reporte demasiado grande.');
+            const { prNumber, body, sha } = JSON.parse(fs.readFileSync(reportPath, 'utf8'));
+            const run = context.payload.workflow_run;
             const marker = '<!-- BOT_VALIDACION_PR -->';
-
-            const { data: comments } = await github.rest.issues.listComments({
-              owner: context.repo.owner,
-              repo: context.repo.repo,
-              issue_number: prNumber
+            if (!Number.isSafeInteger(prNumber) || prNumber < 1 || sha !== run.head_sha ||
+                typeof body !== 'string' || body.length > 60000) {
+              return core.setFailed('Reporte inválido.');
+            }
+            const { data: pr } = await github.rest.pulls.get({...context.repo, pull_number: prNumber});
+            if (pr.state !== 'open' || pr.head.sha !== sha || pr.head.ref !== run.head_branch ||
+                !run.head_repository || pr.head.repo?.id !== run.head_repository.id ||
+                !['main', 'master'].includes(pr.base.ref) || pr.user.login === 'dependabot[bot]' ||
+                (run.pull_requests.length && !run.pull_requests.some(p => p.number === prNumber))) {
+              return core.info('El PR ya no corresponde a esta ejecución.');
+            }
+            const title = marker + '\n## 🤖 Reporte Automático de Validación — @' + pr.user.login + '\n\n';
+            if (!body.startsWith(title) || /[<>@]|https?:|\]\(|```/i.test(body.slice(title.length))) {
+              return core.setFailed('Contenido de reporte inválido.');
+            }
+            const comments = await github.paginate(github.rest.issues.listComments, {
+              ...context.repo, issue_number: prNumber, per_page: 100
             });
-            const existing = comments.find(c => c.body && c.body.includes(marker));
+            const existing = comments.find(c => c.user?.login === 'github-actions[bot]' && c.body?.startsWith(marker));
             if (existing) {
               await github.rest.issues.updateComment({
                 owner: context.repo.owner,

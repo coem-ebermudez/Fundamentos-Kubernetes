@@ -93,10 +93,16 @@ Los formularios, la gamificación y los certificados usan el token de lectura de
 
 1. Crea una GitHub App privada sin webhooks e instálala únicamente en este repositorio. Concede Contents de lectura y escritura y Administration de lectura. La segunda capacidad se solicita solo al publicar certificados para [comprobar las releases inmutables](https://docs.github.com/en/rest/repos/repos#check-if-immutable-releases-are-enabled-for-a-repository).
 2. Autoriza la integración en la lista de excepciones de la regla de main para que pueda publicar los cambios automáticos. Revisa que esté instalada solo en este repositorio. Es un permiso sensible de publicación directa.
-3. Guarda la clave PEM como secreto de Actions `BOT_APP_PRIVATE_KEY`. Nunca la guardes en Git. Activa la App al final creando la variable `BOT_APP_CLIENT_ID` con su Client ID.
+3. Guarda la clave PEM como secreto de Actions `BOT_APP_PRIVATE_KEY`. Nunca la guardes en Git. Antes de activar la App, ejecuta [Comprobar GitHub App sin publicar](.github/workflows/probar-app.yml) desde Actions en `main` como propietario. Introduce el Client ID. El flujo solicita los permisos de publicación y solo consulta el commit y el estado de las releases inmutables. No usa el PAT. Si pasa, activa la App creando la variable `BOT_APP_CLIENT_ID` con su Client ID.
 4. Valida primero la gamificación y confirma una publicación real autorizada. Verifica la autoría del push antes de retirar y revocar `GH_BOT_PAT`. Hasta entonces el PAT se usa únicamente cuando falta la variable. Si la App está configurada y falla, el trabajo se detiene. Para volver al PAT mientras siga vigente, elimina la variable.
 
+Para cargar la clave desde tu equipo, usa `gh secret set BOT_APP_PRIVATE_KEY < /ruta/privada/app.pem`. Tras verificar la instalación y la excepción de la App, activa con `gh variable set BOT_APP_CLIENT_ID --body "CLIENT_ID"`. Si la publicación falla, usa `gh variable delete BOT_APP_CLIENT_ID` mientras el PAT siga vigente.
+
 ## Revisión y actualizaciones
+
+Mantén obligatorios `Lint de archivos YAML`, `Validar retos y archivos del PR` y `Calidad integral del PR` con origen GitHub Actions. Este último exige pruebas de certificados, validadores y controles de seguridad en cada PR. Incluye enlaces y pruebas del proyecto según los archivos modificados, también al renombrarlos. Una ejecución manual de Validar Sintaxis YAML incluye ambas suites. En push, enlaces y proyecto tienen ejecuciones independientes.
+
+Las actualizaciones de Dependabot deben proceder del bot en una rama del repositorio y limitarse a modificaciones de archivos de dependencias, Dockerfiles previstos o workflows. Siguen sujetas a revisión de propietarios y CI. Las entregas de estudiantes se evalúan por autor del PR. El comentario público requiere un reporte asociado a la revisión vigente. Ejecuta `python scripts/ci/test_flujos_pr.py` con PyYAML y Node para probar estos controles sin publicar comentarios.
 
 Los instructores con acceso de escritura figuran en [CODEOWNERS](.github/CODEOWNERS). La regla de main requiere actualizar la rama y revisar el último cambio. La excepción de administrador sigue activa para la operación del bot y las intervenciones autorizadas.
 

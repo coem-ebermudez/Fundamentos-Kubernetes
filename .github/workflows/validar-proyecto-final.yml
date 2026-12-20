@@ -4,12 +4,7 @@ on:
   workflow_dispatch:
   schedule:
     - cron: '13 5 * * 4'
-  pull_request:
-    paths:
-      - 'proyecto-final/**'
-      - 'scripts/ci/**'
-      - '.github/ci-images.env'
-      - '.github/workflows/validar-proyecto-final.yml'
+  workflow_call:
   push:
     branches: [main]
     paths:

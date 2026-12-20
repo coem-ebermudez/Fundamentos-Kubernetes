@@ -12,7 +12,6 @@ permissions:
 jobs:
   validar-pr:
     name: Validar retos y archivos del PR
-    if: ${{ github.actor != 'dependabot[bot]' }}
     runs-on: ubuntu-24.04
     steps:
       - name: 📥 Clonar rama base confiable
@@ -55,11 +54,36 @@ jobs:
               per_page: 100
             });
 
+            const marker = '<!-- BOT_VALIDACION_PR -->';
+            const title = marker + '\n## 🤖 Reporte Automático de Validación — @' + prUser + '\n\n';
+            function saveReport(body) {
+              fs.mkdirSync('/tmp/pr-report', { recursive: true });
+              fs.writeFileSync('/tmp/pr-report/report.json', JSON.stringify({
+                prNumber: pr.number, sha: pr.head.sha, body
+              }));
+            }
+            function reject(message) {
+              saveReport(title + '⛔ ' + message);
+              core.setFailed(message);
+            }
+            if (files.length !== pr.changed_files) {
+              return reject('No se pudo comprobar la lista completa de archivos del PR.');
+            }
+            if (prUser === 'dependabot[bot]' && pr.user.type === 'Bot') {
+              const allowed = /^(?:scripts\/ci\/python\/requirements\.(?:in|txt)|proyecto-final\/app\/caja\/requirements\.txt|scripts\/ci\/git\/Dockerfile|proyecto-final\/app\/(?:barista|caja|mostrador)\/Dockerfile|\.github\/workflows\/[\w-]+\.ya?ml)$/;
+              if (pr.head.repo?.id !== pr.base.repo.id || !pr.head.ref.startsWith('dependabot/') ||
+                  !files.length || !files.every(f => f.status === 'modified' && allowed.test(f.filename))) {
+                return reject('La actualización automática excede las rutas de dependencias permitidas.');
+              }
+              core.info('Actualización de Dependabot sujeta a CI y revisión de propietarios.');
+              return;
+            }
+
             // El registro y el historial se generan únicamente en main.
             const protegidos = /^(certificados\/|scripts\/(?:evaluacion\/|ci\/python\/)|scripts\/(panel_certificados|aprobaciones|certificados|integridad_certificados|publicar-certificados|control_certificados|avisar-certificados|generar-asistentes)\.(py|js)$|\.github\/workflows\/(revocar-certificado|auditar-certificados|aprobar-certificado|recuperar-certificados|certificados|validar-pr-estudiante)\.yml$)/i;
             if (prUser.toLowerCase() !== context.repo.owner.toLowerCase() &&
                 files.some(f => protegidos.test(f.filename) || protegidos.test(f.previous_filename || ''))) {
-              core.setFailed('Los registros de emisión y sus controles solo pueden modificarse desde un PR del propietario.');
+              reject('Los registros de emisión y sus controles solo pueden modificarse desde un PR del propietario.');
               return;
             }
             const forbiddenFiles = [];
@@ -107,17 +131,12 @@ jobs:
             const result = evaluateUserProgress(prUser, official);
 
             // 4. Construir comentario claro para el estudiante
-            const marker = '<!-- BOT_VALIDACION_PR -->';
-            let body = `${marker}\n## 🤖 Reporte Automático de Validación — @${prUser}\n\n`;
-
+            let body = title;
             if (forbiddenFiles.length > 0) {
               body += `### ⛔ Archivos protegidos modificados (causan conflictos de merge)\n`;
               body += `Tu Pull Request solo debe modificar archivos dentro de \`aportes-comunidad/soluciones-retos/${prUser}/\`.\n`;
               body += `Por favor revierte estos archivos (el bot los actualiza automáticamente después del merge):\n\n`;
-              for (const ff of forbiddenFiles) {
-                body += `- ❌ \`${ff}\`\n`;
-              }
-              body += `\n**Cómo limpiarlo en 3 comandos:**\n\`\`\`bash\ngit fetch origin\ngit checkout origin/main -- ${forbiddenFiles.join(' ')}\ngit commit -m "chore: revertir archivos protegidos" && git push\n\`\`\`\n\n---\n\n`;
+              body += 'Consulta la pestaña **Files changed** y retira los cambios fuera de tu carpeta.\n\n';
             } else {
               body += `✅ **Archivos permitidos:** Solo modificaste tu carpeta personal (sin conflictos en \`ASISTENTES.md\`, \`README.md\` ni \`asistentes.json\`).\n\n`;
             }
@@ -173,17 +192,17 @@ jobs:
             }
 
             // Guardar reporte para que el workflow comentar-pr-estudiante lo publique de forma segura
-            fs.mkdirSync('/tmp/pr-report', { recursive: true });
-            fs.writeFileSync('/tmp/pr-report/report.json', JSON.stringify({ prNumber: pr.number, body }));
+            saveReport(body);
 
             if (forbiddenFiles.length > 0) {
               core.setFailed(`El PR modifica archivos protegidos fuera de aportes-comunidad/soluciones-retos/${prUser}/: ${forbiddenFiles.join(', ')}`);
             }
 
       - name: 📤 Subir reporte de validación
-        if: always()
+        if: always() && github.event.pull_request.user.login != 'dependabot[bot]'
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: pr-validation-report
           path: /tmp/pr-report/report.json
+          if-no-files-found: warn
           retention-days: 1

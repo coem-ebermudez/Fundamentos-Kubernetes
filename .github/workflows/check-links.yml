@@ -7,10 +7,7 @@ on:
       - "**/*.md"
       - "!aportes-comunidad/soluciones-retos/**"
       - ".github/workflows/check-links.yml"
-  pull_request:
-    paths:
-      - "**/*.md"
-      - "!aportes-comunidad/soluciones-retos/**"
+  workflow_call:
 
 permissions:
   contents: read

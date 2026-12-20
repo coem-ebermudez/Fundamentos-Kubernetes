@@ -1,0 +1,32 @@
+name: Comprobar GitHub App sin publicar
+on:
+  workflow_dispatch:
+    inputs:
+      client_id:
+        description: Client ID de la App instalada
+        required: true
+        type: string
+permissions: {}
+jobs:
+  comprobar:
+    if: github.ref == 'refs/heads/main' && github.actor == github.repository_owner
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Obtener token temporal limitado al repositorio
+        id: app
+        uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e
+        with:
+          client-id: ${{ inputs.client_id }}
+          private-key: ${{ secrets.BOT_APP_PRIVATE_KEY }}
+          permission-contents: write
+          permission-administration: read
+      - name: Comprobar acceso y releases inmutables sin escribir
+        env:
+          GH_TOKEN: ${{ steps.app.outputs.token }}
+          APP_SLUG: ${{ steps.app.outputs.app-slug }}
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/commits/main" --jq .sha
+          test "$(gh api "repos/$GITHUB_REPOSITORY/immutable-releases" --jq .enabled)" = true
+          echo "Acceso confirmado para $APP_SLUG. Falta probar un push real autorizado." >> "$GITHUB_STEP_SUMMARY"

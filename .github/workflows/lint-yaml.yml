@@ -1,6 +1,7 @@
 name: 🔍 Validar Sintaxis YAML
 
 on:
+  workflow_dispatch:
   push:
     branches: [main, master]
   pull_request:
@@ -73,6 +74,7 @@ jobs:
 
       - name: ⚙️ Validar scripts y validadores del repositorio
         run: |
+          python scripts/ci/test_flujos_pr.py
           node --check scripts/generar-asistentes.js
           node scripts/test-validadores.js
           node --test scripts/test-bonus.js scripts/test-avisos.js scripts/test-fuzz.js
@@ -119,3 +121,63 @@ jobs:
           validar_chart "$chart"
           validar_chart "$chart" -f "$chart/values-prod.yaml"
           validar_chart proyecto-final/chart/kubecafe-express --set hpa.enabled=true
+
+  alcance:
+    runs-on: ubuntu-24.04
+    permissions:
+      pull-requests: read
+    outputs:
+      enlaces: ${{ steps.cambios.outputs.enlaces }}
+      proyecto: ${{ steps.cambios.outputs.proyecto }}
+    steps:
+      - id: cambios
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3
+        with:
+          script: |
+            const pr = context.payload.pull_request;
+            const files = pr ? await github.paginate(github.rest.pulls.listFiles, {
+              ...context.repo, pull_number: pr.number, per_page: 100
+            }) : [];
+            const paths = files.flatMap(f => [f.filename, f.previous_filename]).filter(Boolean);
+            // Los push ya tienen flujos propios. Una ejecución manual comprueba ambos.
+            const all = context.eventName === 'workflow_dispatch' ||
+              (pr && files.length !== pr.changed_files) || paths.includes('.github/workflows/lint-yaml.yml');
+            core.setOutput('enlaces', Boolean(all || paths.some(p =>
+              (p.endsWith('.md') && !p.startsWith('aportes-comunidad/soluciones-retos/')) ||
+              p === '.github/workflows/check-links.yml')));
+            core.setOutput('proyecto', Boolean(all || paths.some(p =>
+              p.startsWith('proyecto-final/') || p.startsWith('scripts/ci/') ||
+              ['.github/ci-images.env', '.github/workflows/validar-proyecto-final.yml'].includes(p))));
+
+  enlaces:
+    needs: alcance
+    if: needs.alcance.outputs.enlaces == 'true'
+    uses: ./.github/workflows/check-links.yml
+
+  proyecto:
+    needs: alcance
+    if: needs.alcance.outputs.proyecto == 'true'
+    uses: ./.github/workflows/validar-proyecto-final.yml
+
+  calidad:
+    name: Calidad integral del PR
+    if: always()
+    needs: [lint-yaml, controles, alcance, enlaces, proyecto]
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Comprobar resultados obligatorios y condicionales
+        env:
+          RESULTADOS: ${{ toJSON(needs) }}
+        run: |
+          python3 - <<'PY'
+          import json, os
+          jobs = json.loads(os.environ['RESULTADOS'])
+          expected = dict.fromkeys(['lint-yaml', 'controles', 'alcance'], 'success')
+          for job in ['enlaces', 'proyecto']:
+              enabled = jobs['alcance']['outputs'][job]
+              expected[job] = {'true': 'success', 'false': 'skipped'}[enabled]
+          for job, result in expected.items():
+              if jobs[job]['result'] != result:
+                  raise SystemExit(f"{job} requiere {result}, recibió {jobs[job]['result']}")
+              print(job, result)
+          PY
