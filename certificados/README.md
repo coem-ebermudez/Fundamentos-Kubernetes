@@ -42,7 +42,8 @@ Cuando el bot detecte tus **32 retos completos**, enviará una solicitud de revi
 2. Comprueba que la dirección empiece exactamente por:
    `https://edwinbermudez91.github.io/Fundamentos-Kubernetes/certificados/`
 3. Verifica que el estado sea **`Vigente`** y que coincidan el **nombre**, la **duración** y el **ID** con el archivo PDF.
-4. Para mayor seguridad, descarga siempre el original desde el botón **Descargar PDF** de esa página (los originales se alojan en [releases inmutables de GitHub](https://docs.github.com/en/code-security/concepts/supply-chain-security/immutable-releases)).
+4. En **Comprueba la integridad del PDF**, elige un archivo de hasta 12 MB. Tu navegador calcula su SHA-256 y contrasta la ficha y el archivo con la publicación vigente de GitHub. El archivo permanece en tu equipo. Una versión anterior puede diferir aunque el ID se conserve.
+5. Para mayor seguridad, descarga siempre el original desde el botón **Descargar PDF** de esa página (los originales se alojan en [releases inmutables de GitHub](https://docs.github.com/en/code-security/concepts/supply-chain-security/immutable-releases)).
 
 ---
 
@@ -53,9 +54,9 @@ Cuando el bot detecte tus **32 retos completos**, enviará una solicitud de revi
 - **¿Puedo cambiar cómo aparece mi nombre en el certificado?**  
   Si aún no ha sido emitido, actualiza tus datos en el [Formulario de Registro](https://github.com/edwinbermudez91/Fundamentos-Kubernetes/issues/new?template=registro-asistente.yml). Si ya se emitió y tiene un error, abre un Issue avisando al equipo organizador.
 - **¿Qué pasa si hice el Proyecto Final después de recibir mi certificado?**  
-  Tu certificado inicial sigue siendo válido con su ID. El equipo organizador puede regenerar tu PDF conservando el mismo ID y fecha para reflejar `Duración: 7 semanas + Proyecto Final`.
+  El bot propone la actualización cuando el proyecto queda validado. Tras la aprobación, el PDF indica **7 semanas + Proyecto Final** y conserva tu ID y la fecha de emisión original.
 - **¿Cómo lo comparto en LinkedIn?**  
-  Sube el PDF o agrega la credencial en **Licencias y certificaciones** usando **Cloud Native Medellín** como organización emisora, tu **ID `KCF-...`** y la URL de verificación de tu certificado.
+  Pulsa **Agregar a LinkedIn** desde la ficha o el portafolio. Confirma los campos antes de guardar. También puedes agregar la credencial en **Licencias y certificaciones** usando **Cloud Native Medellín** como organización emisora, tu **ID `KCF-...`** y la URL de verificación de tu certificado.
 
 ---
 
@@ -66,7 +67,10 @@ Cuando el bot detecte tus **32 retos completos**, enviará una solicitud de revi
 - **Aprobación individual:** en [Actions → Aprobar certificado](https://github.com/edwinbermudez91/Fundamentos-Kubernetes/actions/workflows/aprobar-certificado.yml), revisa la solicitud en estado **Waiting**, pulsa **Review deployments**, marca `certificados` y elige **Approve and deploy** o **Reject**. El entorno `certificados` solo acepta `main` y exige la revisión de `@edwinbermudez91`.
 - **Emisión y releases inmutables:** [certificados.yml](../.github/workflows/certificados.yml) vuelve a validar los 32 retos, genera el PDF con [`scripts/certificados.py`](../scripts/certificados.py), actualiza el portafolio con `GH_BOT_PAT` y publica los originales con [`scripts/publicar-certificados.py`](../scripts/publicar-certificados.py) en una release inmutable. Los 8 certificados iniciales mantienen su referencia en [`kcf-autorizaciones-001`](https://github.com/edwinbermudez91/Fundamentos-Kubernetes/releases/tag/kcf-autorizaciones-001).
 - **Regenerar / revocar:**
-  - Para regenerar los PDF vigentes conservando ID y fecha, ejecuta **Emitir certificados de participación → Run workflow** con `regenerar: true`.
+  - En **Aprobar certificado → Run workflow** selecciona main, la operación **Regenerar** y el usuario sin @. Comprueba los datos y aprueba la solicitud individual. Se conservan fecha e ID y se publica una nueva versión. Se bloquea la operación si cambia el titular, falta autorización, hay una revocación o se pierden requisitos.
+  - El historial de solicitudes se guarda en `certificados/historial.json` y sus versiones en Git. Una solicitud rechazada requiere una nueva revisión manual. La detección automática distingue **Certificado** y **Proyecto final**. Las discrepancias de identidad se marcan para revisión sin sustituir el nombre.
+  - El registro se compara con los tags de emisión, el HTML generado y los SHA-256 de los PDF y actas. Solo la emisión de un certificado nuevo puede generar un comentario en un PR fusionado del titular con entregas. Si falta ese PR, se deja un aviso en Actions.
+  - El job de publicación reintenta fallos transitorios y puede completar un borrador parcial. Si persiste el fallo, revisa **Publicar** en la ejecución original y reintenta el job fallido dentro de los tres días de retención del parche. Ante discrepancias con el original, revisa los archivos antes de intervenir.
   - Para revocar una credencial, usa `python scripts/certificados.py --revocar KCF-...` y publica el cambio (la revocación retira la copia de `main` y marca la página pública como `Revocado`).
 - **Uso local de pruebas:** `python -m pip install reportlab==4.4.10` y `python scripts/certificados.py --emitir usuario-ejemplo` (solo en copias temporales; las emisiones oficiales se publican desde GitHub Actions).
 

@@ -1,11 +1,15 @@
 """Pruebas de emisión en un registro temporal sin credenciales reales."""
 import os
+import json
+import hashlib
+import runpy
 import tempfile
 import unittest
 from pathlib import Path
 from unittest.mock import patch
 
 import certificados as cert
+import integridad_certificados as integridad
 
 
 class Emision(unittest.TestCase):
@@ -38,6 +42,54 @@ class Emision(unittest.TestCase):
             cert.sincronizar(set(), "aprobado")
         cert.sincronizar({"pendiente"})
         self.assertFalse(list(self.destino.iterdir()))
+
+    def test_regeneracion_requiere_autorizacion_y_retos(self):
+        cert.sincronizar({"aprobado"})
+        carpeta, = self.destino.iterdir()
+        original = (carpeta / "certificado.pdf").read_bytes()
+        prueba = {"revision": 15, "tipo": "Regenerar", "revisor": 99342909}
+        with self.assertRaises(ValueError):
+            cert.regenerar(set(), "aprobado", prueba)
+        with self.assertRaises(ValueError):
+            cert.regenerar({"aprobado"}, "aprobado", None)
+        self.evaluar.side_effect = lambda *a: {"cumple": False}
+        with self.assertRaises(ValueError):
+            cert.regenerar({"aprobado"}, "aprobado", prueba)
+        self.assertEqual(original, (carpeta / "certificado.pdf").read_bytes())
+
+    def test_verificar_acta_y_pdf(self):
+        cert.sincronizar({"aprobado"}, aprobaciones={"aprobado": {"revision": 11}})
+        carpeta, = self.destino.iterdir()
+        ficha = json.loads((carpeta / "registro.json").read_text())
+        pdf = carpeta / "certificado.pdf"
+        def adjunto(nombre, datos):
+            return {"name": nombre, "digest": "sha256:" + hashlib.sha256(datos).hexdigest()}
+        release = {"immutable": True, "assets": [
+            adjunto(carpeta.name + ".pdf", pdf.read_bytes()),
+            adjunto("aprobaciones.json", integridad.serializar(integridad.acta([ficha])))]}
+        integridad.verificar_lote(release, [ficha], self.destino)
+        with self.assertRaises(ValueError), patch.dict(ficha["aprobacion"], revision=12):
+            integridad.verificar_lote(release, [ficha], self.destino)
+        pdf.write_bytes(b"cambio")
+        with self.assertRaises(ValueError):
+            integridad.verificar_lote(release, [ficha], self.destino)
+
+    def test_recuperar_borrador_parcial(self):
+        modulo = runpy.run_path(str(Path(__file__).with_name("publicar-certificados.py")))
+        completar = modulo["completar"]
+        a, b = self.destino / "a.pdf", self.destino / "b.pdf"
+        a.write_bytes(b"ok")
+        b.write_bytes(b"otro")
+        release = {"draft": True, "target_commitish": "abc", "assets": [
+            {"name": a.name, "digest": "sha256:" + hashlib.sha256(a.read_bytes()).hexdigest()}]}
+        with patch("subprocess.check_output") as ejecutar:
+            completar("lote", "abc", [a, b], release)
+            self.assertEqual(ejecutar.call_args_list[0].args[0], ["gh", "release", "upload", "lote", str(b)])
+            self.assertEqual(ejecutar.call_count, 2)
+            a.write_bytes(b"alterado")
+            with self.assertRaises(ValueError):
+                completar("lote", "abc", [a, b], release)
+            self.assertEqual(ejecutar.call_count, 2)
 
     def test_emision_y_revocacion(self):
         lista = {"aprobado"}

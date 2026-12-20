@@ -1477,7 +1477,13 @@ function botonCertificado(user, progreso, dir = path.join(ROOT, 'certificados'))
     const pdf = /^kcf-certificados-[0-9]+$/.test(registro.release)
       ? `${REPO_URL}/releases/download/${registro.release}/${id}.pdf`
       : `${url}certificado.pdf`;
-    return `\n\n[![🎓 Descargar mi certificado](../../../certificados/descargar.svg)](${pdf})\n\n[Verificar credencial](${url})`;
+    const fecha = /^([0-9]{4})-([0-9]{2})-/.exec(registro.fecha || '');
+    const campos = new URLSearchParams({
+      startTask: 'CERTIFICATION_NAME', name: 'Fundamentos de Docker y Kubernetes · De Cero a Capitán',
+      organizationName: 'Cloud Native Medellín', certId: id, certUrl: url,
+      ...(fecha ? {issueYear: fecha[1], issueMonth: String(Number(fecha[2]))} : {})
+    });
+    return `\n\n[![🎓 Descargar mi certificado](../../../certificados/descargar.svg)](${pdf})\n\n[Verificar credencial](${url}) · [Agregar a LinkedIn](https://www.linkedin.com/profile/add?${campos})`;
   }
   return '';
 }

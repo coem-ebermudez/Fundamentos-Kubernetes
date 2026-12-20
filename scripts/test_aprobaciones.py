@@ -26,6 +26,9 @@ class Aprobacion(unittest.TestCase):
         self.runs = [self.run]
         self.mock(patch.dict(os.environ, CERTIFICADOS_AUTORIZADOS="[]",
                              KCF_RELEASE="kcf-certificados-123"))
+        os.environ.pop("GITHUB_OUTPUT", None)
+        os.environ.pop("GITHUB_STEP_SUMMARY", None)
+        self.mock(patch.object(app, "aviso"))
         self.mock(patch.object(app.cert, "ROOT", self.raiz))
         self.mock(patch.object(app.cert, "DEST", self.raiz))
         self.mock(patch.object(app.cert, "participante", side_effect=lambda *a, **kw: self.ficha.copy()))
@@ -51,9 +54,8 @@ class Aprobacion(unittest.TestCase):
         app.procesar()
         self.enviar.assert_not_called()
         self.ficha["cumple"] = True
-        app.procesar()
-        self.enviar.assert_called_once()
-        self.assertIn("usuario=ana", self.enviar.call_args.args[0])
+        self.assertEqual(app.procesar(), [{"usuario":"ana", "tipo":"Certificado"}])
+        self.enviar.assert_not_called()
         self.assertFalse(app.emitidos())
 
     def test_no_duplicar_ni_emitir_tras_rechazo(self):
@@ -66,7 +68,9 @@ class Aprobacion(unittest.TestCase):
 
     def test_revisor_y_entorno_obligatorios(self):
         for cambio in ({"state": "rejected"}, {"user": {"id": 1}}, {"environments": []}):
-            with patch.dict(self.revision, cambio), self.assertRaises(ValueError):
+            with patch.dict(self.revision, cambio):
+                with self.assertRaises(ValueError):
+                    app.acreditar(self.run, self.ficha)
                 app.procesar()
         self.assertFalse(app.emitidos())
 
@@ -77,6 +81,42 @@ class Aprobacion(unittest.TestCase):
         self.ficha["cumple"] = False
         app.procesar()
         self.assertFalse(app.emitidos())
+
+    def test_fallo_portafolio_revierte_emision(self):
+        def evaluar(usuario, actualizar=False):
+            if actualizar:
+                raise OSError("Fallo simulado")
+            return self.ficha.copy()
+        with patch.object(app.cert, "participante", side_effect=evaluar):
+            app.procesar()
+        self.assertFalse(app.emitidos())
+        app.procesar()
+        self.assertTrue(app.emitidos())
+
+    def test_historial_impide_repetir_rechazo(self):
+        self.revision["state"] = "rejected"
+        self.run["conclusion"] = "failure"
+        app.procesar()
+        self.runs.clear()
+        self.assertEqual(app.procesar(), [])
+        self.assertIn("rechazada", (self.raiz / "historial.json").read_text())
+
+    def test_actualizar_proyecto_individual(self):
+        app.procesar()
+        archivo, = self.raiz.glob("KCF-*/registro.json")
+        antes = json.loads(archivo.read_text())
+        self.ficha["proyectoFinal"] = True
+        self.assertEqual(app.procesar(), [{"usuario":"ana", "tipo":"Proyecto final"}])
+        self.runs.append(dict(self.run, id=125, display_title="Proyecto final para @ana"))
+        with patch.dict(os.environ, KCF_RELEASE="kcf-certificados-125"):
+            app.procesar()
+            app.procesar()
+        actual = json.loads(archivo.read_text())
+        self.assertEqual(actual["id"], antes["id"])
+        self.assertEqual(actual["fecha"], antes["fecha"])
+        self.assertTrue(actual["proyectoFinal"])
+        self.assertEqual(actual["anterior"], antes["release"])
+        self.assertEqual(actual["actualizacion"]["revision"], 125)
 
     def test_aprobar_conservar_y_revocar(self):
         app.procesar()

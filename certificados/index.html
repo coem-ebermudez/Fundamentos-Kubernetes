@@ -2,44 +2,21 @@
 <html lang="es">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Consultar certificado · Cloud Native Medellín</title>
-<style>
-body{background:#edf5fc;color:#07152f;font:17px/1.5 system-ui;margin:0}
-main{max-width:620px;margin:10vh auto;background:white;padding:5%;border-top:7px solid #006cb3}
-input,button{box-sizing:border-box;font:inherit;padding:.7em;width:100%;margin:.5em 0}
-button{background:#064f88;color:white;border:none;cursor:pointer}
-</style>
+<title>Verificar certificado · Cloud Native Medellín</title>
+<link rel="stylesheet" href="./portal.css">
+<header><div><b>Cloud Native Medellín</b><a href="../">KubeCafé</a></div></header>
 <main>
-Cloud Native Medellín · KubeCafé
-<h1>Consultar certificado</h1>
-<p>Pega el código del PDF para consultar su estado, las habilidades practicadas y la descarga.</p>
 <form>
-<label for="codigo">ID de verificación</label>
+<h1>Verifica un certificado</h1>
+<p>Consulta el estado de la credencial, los retos completados y las habilidades practicadas en el grupo de estudio.</p>
+<label for="codigo">Identificador impreso en el certificado</label>
 <input id="codigo" required maxlength="36" placeholder="KCF-…" autocomplete="off">
-<button>Consultar</button>
-</form>
+<button>Consultar certificado</button>
 <p role="status"></p>
+</form>
+<section><h2>¿Quieres comparar un PDF?</h2>
+Abre la ficha mediante el ID o el QR y selecciona tu archivo. La comparación se hace en este navegador. El PDF permanece en tu equipo.</section>
+<noscript>Activa JavaScript para consultar el registro por ID.</noscript>
 </main>
-<script>
-document.querySelector('form').onsubmit = async event => {
-  event.preventDefault();
-  const id = document.querySelector('input').value.trim().toUpperCase();
-  const status = document.querySelector('[role=status]');
-  if (!/^KCF-[A-F0-9]{32}$/.test(id)) {
-    status.textContent = 'El código debe empezar por KCF- seguido de 32 caracteres hexadecimales.';
-    return;
-  }
-  try {
-    const response = await fetch('./' + id + '/registro.json', {cache: 'no-store'});
-    if (response.status === 404) {
-      status.textContent = 'No encontramos el ID en el registro publicado.';
-      return;
-    }
-    if (!response.ok || (await response.json()).id !== id) throw Error();
-    location.assign('./' + id + '/');
-  } catch {
-    status.textContent = 'No se pudo consultar el registro. Inténtalo más tarde.';
-  }
-};
-</script>
+<script src="./portal.js"></script>
 </html>

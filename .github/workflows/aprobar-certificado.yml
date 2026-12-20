@@ -1,9 +1,15 @@
 name: 🎓 Aprobar certificado
-run-name: Certificado para @${{ inputs.usuario }}
+run-name: ${{ inputs.tipo }} para @${{ inputs.usuario }}
 
 on:
   workflow_dispatch:
     inputs:
+      tipo:
+        description: Operación individual
+        required: true
+        type: choice
+        options: [Certificado, Proyecto final, Regenerar]
+        default: Certificado
       usuario:
         description: Usuario de GitHub sin @
         type: string
@@ -28,13 +34,14 @@ jobs:
           python-version: '3.12'
       - run: python -m pip install reportlab==4.4.10 Pillow PyYAML jsonschema
       - id: candidato
-        name: Comprobar registro, 32 retos y ausencia de certificado previo
+        name: Comprobar registro, 32 retos y estado previo
         env:
+          TIPO: ${{ inputs.tipo }}
           USUARIO: ${{ inputs.usuario }}
         run: python scripts/aprobaciones.py comprobar
 
   aprobar:
-    name: Aprobar a ${{ needs.comprobar.outputs.nombre }} (@${{ inputs.usuario }})
+    name: ${{ inputs.tipo }} · ${{ needs.comprobar.outputs.nombre }} (@${{ inputs.usuario }})
     needs: comprobar
     runs-on: ubuntu-24.04
     environment: certificados

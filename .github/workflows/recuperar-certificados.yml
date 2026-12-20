@@ -1,0 +1,26 @@
+name: Reintentar publicación de certificados
+on:
+  workflow_run:
+    workflows: ["🎓 Emitir certificados de participación"]
+    types: [completed]
+    branches: [main]
+
+permissions:
+  actions: write
+
+jobs:
+  recuperar:
+    if: >-
+      github.repository == 'edwinbermudez91/Fundamentos-Kubernetes' &&
+      github.event.workflow_run.head_repository.full_name == github.repository &&
+      github.event.workflow_run.conclusion == 'failure' &&
+      github.event.workflow_run.run_attempt < 3
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3
+        with:
+          script: |
+            const run_id = context.payload.workflow_run.id;
+            const {data} = await github.rest.actions.listJobsForWorkflowRun({...context.repo, run_id});
+            const fallido = data.jobs.find(j => j.name === 'publicar' && j.conclusion === 'failure');
+            if (fallido) await github.request('POST /repos/{owner}/{repo}/actions/jobs/{job_id}/rerun', {...context.repo, job_id:fallido.id});

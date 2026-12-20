@@ -1,14 +1,18 @@
 """Emite certificados de participación aprobados desde la raíz del repositorio."""
 import argparse
+from contextlib import contextmanager
+import shutil
 import json
 import os
 import re
 import subprocess
+import tempfile
 import uuid
 from datetime import date, datetime
 from zoneinfo import ZoneInfo
 from html import escape
 from pathlib import Path
+from urllib.parse import urlencode
 
 from reportlab.graphics import renderPDF
 from reportlab.graphics.barcode.qr import QrCodeWidget
@@ -115,42 +119,52 @@ def pdf(ruta, ficha, enlace, plantilla=None, muestra=False):
 def pagina(ficha):
     vigente = ficha["estado"] == "vigente"
     estado = "Vigente" if vigente else "Revocado"
-    enlaces = ""
+    nombre = escape(ficha["nombre"])
+    usuario = escape(ficha["usuario"])
+    codigo = escape(ficha["id"])
+    lote = escape(ficha.get("release", ""))
     temas = ""
+    acciones = ""
+    comparar = ""
     if vigente:
-        descarga = "./certificado.pdf"
-        if ficha.get("release"):
-            descarga = f"{REPO}/releases/download/{ficha['release']}/{ficha['id']}.pdf"
-        enlaces = f'<a download href="{escape(descarga)}">Descargar PDF</a>'
+        descarga = f"{REPO}/releases/download/{lote}/{codigo}.pdf" if lote else "./certificado.pdf"
+        fecha = date.fromisoformat(ficha["fecha"])
+        campos = urlencode(dict(startTask="CERTIFICATION_NAME",
+                                 name="Fundamentos de Docker y Kubernetes · De Cero a Capitán",
+                                 organizationName="Cloud Native Medellín", issueYear=fecha.year,
+                                 issueMonth=fecha.month, certId=codigo, certUrl=PAGES + codigo + "/"))
+        acciones = f"""<div class="actions"><a class="btn" download href="{descarga}">Descargar PDF</a>
+<a class="btn secondary" href="https://www.linkedin.com/profile/add?{escape(campos)}">Agregar a LinkedIn</a>"""
         if ficha["carpeta"]:
             url = REPO + "/tree/main/aportes-comunidad/soluciones-retos/" + ficha["carpeta"]
-            enlaces += f' <a href="{escape(url)}">Ver portafolio</a>'
-        if ficha["habilidades"]:
-            lista = "".join(f'<li><b>{escape(h["semana"])} · {h["retos"]} retos</b><br>'
-                            f'{escape(h["temas"])}</li>' for h in ficha["habilidades"])
-            temas = f"<h2>Habilidades practicadas al emitir el certificado</h2><ul>{lista}</ul>"
-    duracion = ("Duración: 7 semanas + Proyecto Final"
-                if ficha.get("proyectoFinal")
-                else "Duración: 7 semanas")
+            acciones += f'<a href="{escape(url)}">Ver portafolio</a>'
+        acciones += "</div>"
+        if lote:
+            comparar = f"""<section><h2>Comprueba la integridad del PDF</h2>
+<label for="pdf">Elige un archivo para compararlo con la versión vigente mediante SHA-256.</label>
+<input id="pdf" type="file" accept="application/pdf" data-id="{codigo}" data-release="{lote}">
+<small>El PDF se procesa solo en tu navegador. <a href="{REPO}/releases/tag/{lote}">Consultar la publicación original</a></small>
+<p role="status"></p></section>"""
+        lista = "".join(f'<li><b>{escape(h["semana"])} · {int(h["retos"])} retos</b><br>'
+                        f'{escape(h["temas"])}</li>' for h in ficha["habilidades"])
+        if lista:
+            temas = f"<section><h2>Habilidades practicadas</h2><ul>{lista}</ul></section>"
+    retos = sum(int(h["retos"]) for h in ficha["habilidades"])
     return f"""<!doctype html>
 <html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{estado} · Cloud Native Medellín</title>
-<style>
-body{{background:#edf5fc;color:#07152f;font:17px/1.5 system-ui;margin:0}}
-main{{max-width:660px;margin:4vh auto;background:white;padding:5%;border-top:7px solid #006cb3}}
-h1,h2{{line-height:1.2}} h2{{font-size:1.25em}}code{{overflow-wrap:anywhere}}
-li{{margin-bottom:1em}}a{{display:inline-block;background:#064f88;color:white;padding:.7em;margin:.3em 0}}
-strong{{color:{'#096249' if vigente else '#af1a30'}}}
-</style><main>
-Cloud Native Medellín · <strong>{estado}</strong>
-<h1>Certificado de participación</h1>
-<p>Fundamentos de Docker y Kubernetes · De Cero a Capitán</p>
-<h2>{escape(ficha['nombre'])} · @{escape(ficha['usuario'])}</h2>
-<p>{duracion}<br>Emisión · {fecha_legible(ficha['fecha'])}<br><code>{escape(ficha['id'])}</code></p>
-<p>Compara el nombre y el identificador con los del PDF.</p>
-{enlaces}{temas}
-<p>Emitido por la comunidad Cloud Native Medellín.</p>
-</main></html>
+<title>{estado} · {nombre} · Cloud Native Medellín</title>
+<link rel="stylesheet" href="../portal.css">
+<header><div><b>Cloud Native Medellín</b><a href="../">Consultar otro ID</a></div></header>
+<main><section>
+<span class="tag{' bad' if not vigente else ''}">{estado}</span>
+<p>Certificado de participación · Fundamentos de Docker y Kubernetes</p>
+<h1>{nombre}</h1><p>@{usuario} · De Cero a Capitán</p>
+<dl><div><dt>Fecha de emisión</dt><dd>{fecha_legible(ficha['fecha'])}</dd></div>
+<div><dt>Retos semanales</dt><dd>{retos}/32 · 7 semanas</dd></div>
+<div><dt>Proyecto final opcional</dt><dd>{'Aprobado' if ficha.get('proyectoFinal') else 'Sin acreditar'}</dd></div></dl>
+<code>{codigo}</code>{acciones}</section>{comparar}{temas}</main>
+<footer>Compara el nombre y el identificador de esta ficha con tu PDF.</footer>
+<script src="../portal.js"></script></html>
 """
 
 
@@ -208,9 +222,38 @@ def sincronizar(permitidos, solo=None, plantilla=None, aprobaciones=None):
             continue
         if aprobaciones and usuario in aprobaciones:
             ficha["aprobacion"] = aprobaciones[usuario]
-        codigo = emitir(ficha, plantilla)
-        participante(usuario, actualizar=True)
+        with proteger_entrega(ficha) as creados:
+            codigo = emitir(ficha, plantilla)
+            creados.append(codigo)
+            participante(usuario, actualizar=True)
         print(f"{usuario} · {PAGES}{codigo}/")
+
+
+@contextmanager
+def proteger_entrega(ficha, destino=None):
+    carpeta = ficha["carpeta"]
+    if not re.fullmatch(r"[A-Za-z0-9-]{1,39}", carpeta) or carpeta.lower() != ficha["usuario"]:
+        raise ValueError("Carpeta inválida")
+    readme = ROOT / "aportes-comunidad" / "soluciones-retos" / carpeta / "README.md"
+    previo = readme.read_bytes() if readme.exists() else None
+    with tempfile.TemporaryDirectory(dir=DEST) as tmp:
+        copia = Path(tmp) / "original"
+        if destino:
+            shutil.copytree(destino, copia)
+        creados = []
+        try:
+            yield creados
+        except Exception:
+            if destino:
+                shutil.rmtree(destino)
+                copia.rename(destino)
+            elif creados:
+                shutil.rmtree(DEST / creados[0])
+            if previo is None:
+                readme.unlink(missing_ok=True)
+            else:
+                readme.write_bytes(previo)
+            raise
 
 
 def emitir(ficha, plantilla):
@@ -227,11 +270,12 @@ def emitir(ficha, plantilla):
     ficha.update(id="KCF-" + uuid.uuid4().hex.upper(), fecha=fecha_actual(),
                  estado="vigente")
     destino = DEST / ficha["id"]
-    temporal = DEST / ("." + ficha["id"])
-    temporal.mkdir()
-    pdf(temporal / "certificado.pdf", ficha, PAGES + ficha["id"] + "/", plantilla)
-    guardar(temporal, ficha)
-    temporal.rename(destino)
+    with tempfile.TemporaryDirectory(dir=DEST) as tmp:
+        temporal = Path(tmp) / ficha["id"]
+        temporal.mkdir()
+        pdf(temporal / "certificado.pdf", ficha, PAGES + ficha["id"] + "/", plantilla)
+        guardar(temporal, ficha)
+        temporal.rename(destino)
     return ficha["id"]
 
 
@@ -252,28 +296,37 @@ def revocar(codigo):
     participante(ficha["usuario"], actualizar=True)
 
 
-def regenerar(permitidos, plantilla=None):
-    """Regenera los PDF y páginas de los certificados vigentes conservando ID y fecha."""
-    for archivo in sorted(DEST.glob("KCF-*/registro.json")):
-        ficha = json.loads(archivo.read_text())
-        if ficha.get("estado") != "vigente":
-            continue
-        usuario = ficha["usuario"]
-        datos = participante(usuario)
-        if datos:
-            ficha["proyectoFinal"] = bool(datos.get("proyectoFinal"))
-            ficha["habilidades"] = datos.get("habilidades", ficha.get("habilidades", []))
-            ficha["carpeta"] = datos.get("carpeta", ficha.get("carpeta"))
-        if os.environ.get("KCF_RELEASE"):
-            etiqueta = os.environ["KCF_RELEASE"]
-            if not re.fullmatch(r"kcf-certificados-[0-9]+", etiqueta):
-                raise ValueError("Etiqueta de emisión inválida")
-            ficha["release"] = etiqueta
-        destino = DEST / ficha["id"]
-        pdf(destino / "certificado.pdf", ficha, PAGES + ficha["id"] + "/", plantilla)
-        guardar(destino, ficha)
-        participante(usuario, actualizar=True)
-        print(f"{usuario} · regenerado · {ficha['id']} · pf={ficha.get('proyectoFinal', False)}")
+def regenerar(permitidos, usuario, revision, plantilla=None, *, proyecto=False):
+    """Renueva solo la credencial revisada, sin cambiar titular, ID ni fecha original."""
+    from integridad_certificados import leer_registros
+    vigentes = [f for f in leer_registros(DEST).values()
+                if f["usuario"] == usuario and f["estado"] == "vigente"]
+    if (usuario not in permitidos or len(vigentes) != 1 or not revision
+            or revision.get("revisor") != 99342909 or not revision.get("revision")
+            or revision.get("tipo") != ("Proyecto final" if proyecto else "Regenerar")):
+        raise ValueError("Falta autorización o registro vigente único")
+    ficha = vigentes[0]
+    datos = participante(usuario)
+    if not datos or not datos["cumple"] or datos["nombre"] != ficha["nombre"]:
+        raise ValueError("Revisa identidad y 32 retos antes de regenerar")
+    if (proyecto or ficha.get("proyectoFinal")) and not datos.get("proyectoFinal"):
+        raise ValueError("El proyecto final no está acreditado")
+    etiqueta = os.environ["KCF_RELEASE"]
+    if not re.fullmatch(r"kcf-certificados-[0-9]+", etiqueta) or etiqueta == ficha["release"]:
+        raise ValueError("Se necesita una etiqueta de emisión nueva")
+    ficha.update(actualizacion=revision, anterior=ficha["release"], release=etiqueta,
+                 habilidades=datos["habilidades"], carpeta=datos["carpeta"],
+                 proyectoFinal=bool(datos.get("proyectoFinal")), publicarBoton=True)
+    destino = DEST / ficha["id"]
+    with tempfile.TemporaryDirectory(dir=DEST) as tmp:
+        temporal = Path(tmp)
+        pdf(temporal / "certificado.pdf", ficha, PAGES + ficha["id"] + "/", plantilla)
+        guardar(temporal, ficha)
+        with proteger_entrega(ficha, destino):
+            for archivo in temporal.iterdir():
+                archivo.replace(destino / archivo.name)
+            participante(usuario, actualizar=True)
+    return ficha["id"]
 
 
 if __name__ == "__main__":
@@ -281,14 +334,11 @@ if __name__ == "__main__":
     accion = parser.add_mutually_exclusive_group(required=True)
     accion.add_argument("--automatico", action="store_true")
     accion.add_argument("--emitir", metavar="USUARIO")
-    accion.add_argument("--regenerar", action="store_true")
     accion.add_argument("--revocar", metavar="ID")
     parser.add_argument("--plantilla", type=Path, help="Fondo 4:3 sin nombre, fecha, QR ni ID")
     args = parser.parse_args()
     if args.revocar:
         revocar(args.revocar)
         print(PAGES + args.revocar + "/")
-    elif args.regenerar:
-        regenerar(autorizados(), args.plantilla)
     else:
         sincronizar(autorizados(), args.emitir, args.plantilla)
