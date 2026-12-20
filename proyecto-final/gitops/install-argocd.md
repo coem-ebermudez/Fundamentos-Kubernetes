@@ -93,4 +93,4 @@ kubectl get applications -n argocd
 
 Una vez hayas validado **Auto-Sync** y **Self-Heal** en Argo CD (`Synced & Healthy`), vuelve a la guía principal para tomar tus capturas, completar tu bitácora y abrir tu Pull Request:
 
-- 👉 [**Volver a Misión 6 en `proyecto-final/README.md`**](../README.md#certificado-bitácora-validador-bonus-y-pr-60-xp)
+- 👉 [**Volver a Misión 6 en `proyecto-final/README.md`**](../README.md#mision-6)

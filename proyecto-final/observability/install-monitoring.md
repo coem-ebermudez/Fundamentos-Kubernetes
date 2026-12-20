@@ -95,7 +95,7 @@ echo "📊 Grafana:    http://$NODE_IP:30300 (usuario: admin / pass: KubeCafe202
 
 ## ⬅️ Siguiente paso: Volver al Proyecto Final (Misión 6)
 
-- [**Volver a Misión 6 en `proyecto-final/README.md`**](../README.md#certificado-bitácora-validador-bonus-y-pr-60-xp)
+- [**Volver a Misión 6 en `proyecto-final/README.md`**](../README.md#mision-6)
 
 ### Dashboard de KubeCafé
 

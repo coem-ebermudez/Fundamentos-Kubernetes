@@ -197,4 +197,4 @@ mostrador:
 
 Una vez instaladas y subidas las 3 imágenes a Harbor, regresa a la guía principal para validar y desplegar tu Helm Chart:
 
-- [**Volver a Misión 3 en `proyecto-final/README.md`**](../README.md#registry-harbor-helm-y-despliegue-con-storageclass-dinámico-40-xp)
+- [**Volver a Misión 3 en `proyecto-final/README.md`**](../README.md#mision-3)

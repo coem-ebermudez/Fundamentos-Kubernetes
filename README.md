@@ -380,13 +380,18 @@ A medida que envíes tus Pull Requests (PRs) resolviendo los retos rotos de cada
 
 🎓 **Arquitecto K8s** es la insignia del [proyecto final KubeCafé Express](./proyecto-final/README.md). Puedes conservar el rango de Capitán y obtener Arquitecto al acreditar el proyecto en tu ficha, sin esperar a los 1.000 XP.
 
-| Actividad | XP que suma | Total acumulado si completas todo |
-|---|---:|---:|
-| Registro y 32 retos | 10 + 320 | 330 |
-| 7 bitácoras semanales opcionales | 7 × 10 | 400 |
-| Proyecto final aprobado con su bitácora obligatoria | 200 + 50 | 650 |
-| Bonus de producción con evidencia válida | 100 una sola vez | 750 |
-| Cuatro aportes de comunidad verificados | 100 + 50 + 50 + 50 | 1.000 |
+#### 📈 Ruta a los 1.000 XP
+
+| Actividad | XP | Acumulado |
+| :--- | ---: | ---: |
+| 📝 Registro | +10 | **10** |
+| ⚓ 32 retos semanales | +320 | **330** |
+| 📔 7 bitácoras opcionales | +70 | **400** |
+| 🎓 Proyecto final con bitácora | +250 | **650** |
+| 🚀 Bonus de producción | +100 | **750** |
+| 🤝 4 aportes verificados | +250 | **1.000** |
+
+> El acumulado incluye todas las filas anteriores. El proyecto suma **200 XP** por el trabajo técnico y **50 XP** por la bitácora obligatoria. El bonus de producción cuenta una sola vez con evidencia válida. Consulta el [desglose de los aportes de comunidad](./proyecto-final/README.md#bonus-comunidad).
 
 ### 🎓 Tu Portafolio Profesional KubeCafé, Bitácora de Navegación e Insignias Oficiales
 

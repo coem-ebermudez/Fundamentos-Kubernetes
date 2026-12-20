@@ -1,4 +1,4 @@
-# 🎓 Proyecto Final: KubeCafé Express — *Abre tu Sucursal Cloud Native & Sello Capitán K8s* 🥇
+# 🎓 Proyecto Final: KubeCafé Express — *Abre tu sucursal y consigue la insignia Arquitecto K8s* 🥇
 
 > ⬅️ [Anterior: Semana 06](../semana-06-helm/README.md) · 🏠 [Inicio](../README.md) · 🎓 [Certificados](../certificados/README.md)
 
@@ -7,7 +7,7 @@
 </p>
 
 ¡Felicidades por llegar al **Proyecto Final** del workshop **Fundamentos de Kubernetes (7 Semanas)**! 🚀  
-Aquí integrarás **todo lo aprendido** en una arquitectura real de producción con **Docker**, **Kind / iximiuz Labs + Cilium**, **Harbor Registry (vía Helm con persistencia y Trivy)**, **PostgreSQL en `StatefulSet` con `StorageClass` dinámico**, **Zero Trust `NetworkPolicy`**, **Helm**, **Observabilidad con Prometheus + Grafana** y **GitOps con Argo CD** apuntando a **tu propio Fork de GitHub**.
+Aquí integrarás **todo lo aprendido** en un laboratorio que simula un entorno de producción con **Docker**, **Kind / iximiuz Labs + Cilium**, **Harbor Registry (vía Helm con persistencia y Trivy)**, **PostgreSQL en `StatefulSet` con `StorageClass` dinámico**, **Zero Trust `NetworkPolicy`**, **Helm**, **observabilidad opcional con Prometheus y Grafana** y **GitOps con Argo CD** apuntando a **tu propio Fork de GitHub**.
 
 ---
 
@@ -142,18 +142,20 @@ Las etiquetas de la tabla corresponden a las imágenes base. Consulta el digest 
 
 ## 🎓 Arquitecto K8s · Rúbrica del proyecto final (+250 XP)
 
-Al aprobar KubeCafé Express obtienes la insignia **Arquitecto K8s** en tu [ficha de certificado](../certificados/README.md). El sello Capitán K8s de la aplicación sirve como evidencia de la inspección técnica. El rango Capitán del portafolio depende de completar los 32 retos semanales.
+La insignia **Arquitecto K8s** aparece al acreditar el proyecto en tu [ficha de certificado](../certificados/README.md), sin exigir 1.000 XP. Para emitir el certificado necesitas completar los 32 retos semanales y recibir autorización. El **sello Capitán K8s** de la aplicación documenta la inspección técnica. El rango Capitán del portafolio se obtiene con los 32 retos.
 
-La tabla desglosa el peso de cada misión. El evaluador acredita **250 XP en una sola entrega aprobada**, incluidos 200 XP de trabajo técnico y 50 XP de la bitácora obligatoria del proyecto.
+Las estrellas indican la dificultad de cada misión. El evaluador acredita **250 XP en una sola entrega aprobada**. Los pesos de las misiones incluyen 200 XP de trabajo técnico y 50 XP de la bitácora obligatoria.
 
-| Misión | Dificultad | Entregable / Verificación | Puntos |
-| :--- | :---: | :--- | :---: |
-| **Misión 1 · Tu Marca Real** | ⭐ | Generar `mi-sucursal.yaml` y `argocd-application.yaml` con tu perfil de `asistentes.json` | **+10 XP** |
-| **Misión 2 · Containerización** | ⭐⭐ | Construir las 3 imágenes (`UID 10001`, multi-stage) y probar con `docker compose up` | **+25 XP** |
-| **Misión 3 · Harbor (Helm) + StatefulSet** | ⭐⭐⭐ | Instalar **Harbor Registry vía Helm**, subir imágenes, `helm lint`, despliegue con `StorageClass` dinámico y `helm test` en verde | **+40 XP** |
-| **Misión 4 · Pruebas de Fuego (CKA/CKAD/CKS)** | ⭐⭐⭐⭐ | Escalar `barista` (`1 ➔ 3`), borrar `kubecafe-bodega-db-0` sin perder datos y validar bloqueo `5432` | **+55 XP** |
-| **Misión 5 · GitOps con Argo CD** | ⭐⭐⭐⭐⭐ | Aprovisionar desde tu Fork y demostrar `Auto-Sync` + `Self-Heal` | **+60 XP** |
-| **Misión 6 · Bitácora Paso a Paso y Comunidad** | ⭐⭐⭐⭐ | `bitacora.md` completa (**+50 XP**), `verificar-proyecto-final.sh` en verde, capturas y PR (**+10 XP**) | **+60 XP** |
+| Misión | Qué demostrar | Peso |
+| :--- | :--- | ---: |
+| **1 · Sucursal**<br>⭐ | Genera `mi-sucursal.yaml` y `argocd-application.yaml` con tu perfil. | **10 XP** |
+| **2 · Contenedores**<br>⭐⭐ | Prueba las tres imágenes con Compose y UID 10001. Caja usa una compilación en varias etapas. | **25 XP** |
+| **3 · Harbor y Helm**<br>⭐⭐⭐ | Publica las imágenes en Harbor, despliega con almacenamiento dinámico y ejecuta `helm lint` y `helm test`. | **40 XP** |
+| **4 · Resiliencia**<br>⭐⭐⭐⭐ | Escala Barista de 1 a 3 réplicas, recupera los pedidos tras borrar el Pod de PostgreSQL y verifica el bloqueo del puerto 5432. | **55 XP** |
+| **5 · GitOps**<br>⭐⭐⭐⭐⭐ | Demuestra la sincronización automática y la autocorrección de Argo CD desde tu fork. | **60 XP** |
+| **6 · Entrega**<br>⭐⭐⭐⭐ | Completa la bitácora (50 XP), adjunta las dos capturas, valida la entrega y abre el PR (10 XP restantes). | **60 XP** |
+
+<a id="bonus-comunidad"></a>
 
 ### 🚀 Ruta Bonus a los `1.000 XP` (Rango Máximo: 🏆 Almirante K8s)
 El registro y los 32 retos suman **330 XP**. Con el proyecto aprobado llegas a **580 XP**. Si también completas las siete bitácoras semanales, alcanzas **650 XP**. Los siguientes bonus permiten llegar a **1.000 XP**. El bonus de producción se suma una sola vez aunque acredites varias funciones.
@@ -326,6 +328,8 @@ docker compose ps
    ```
 
 ---
+
+<a id="mision-3"></a>
 
 ## ![Misión 3](../recursos/insignias/botones/mision-3.svg) Registry Harbor (Helm) y Despliegue con `StorageClass` Dinámico (`+40 XP`)
 
@@ -544,7 +548,9 @@ Conecta tu sucursal **KubeCafé Express** a un stack real de observabilidad con 
 
 ---
 
-## ![Misión 6](../recursos/insignias/botones/mision-6.svg) Certificado, Bitácora, Validador, Bonus y PR (`+60 XP`)
+<a id="mision-6"></a>
+
+## ![Misión 6](../recursos/insignias/botones/mision-6.svg) Evidencias, bitácora, validación y PR (`+60 XP`)
 
 #### Validación de Argo CD
 
@@ -595,7 +601,7 @@ el verificador en modo entrega aprueba el conjunto, incluidas las dos capturas.
    ./proyecto-final/scripts/verificar-proyecto-final.sh TU-USUARIO-GITHUB
    ```
    Asegúrate de que muestre `🏆 ¡Validación completada!` sin errores ni avisos pendientes.
-   Mientras sigues trabajando puedes correrlo con `--borrador` (lo pendiente sale como aviso y no falla). Sin esa bandera es el modo entrega: bitácora, las 4 respuestas y las 2 capturas (`sello-capitan-k8s` y `argocd-synced`) son obligatorias, y `repoURL` debe ser de tu Fork (`github.com/TU-USUARIO-GITHUB/`).
+   Mientras sigues trabajando puedes correrlo con `--borrador` (los pendientes de entrega generan avisos, pero los archivos obligatorios ausentes siguen causando errores). Sin esa bandera es el modo entrega: bitácora, las 4 respuestas y las 2 capturas (`sello-capitan-k8s` y `argocd-synced`) son obligatorias, y `repoURL` debe ser de tu Fork (`github.com/TU-USUARIO-GITHUB/`).
 
 4. **Sube tus cambios finales a tu Fork y abre el Pull Request** hacia `main` en `edwinbermudez91/Fundamentos-Kubernetes`:
 
@@ -613,8 +619,8 @@ el verificador en modo entrega aprueba el conjunto, incluidas las dos capturas.
 5. **Comparte tu logro en LinkedIn** (puedes copiar y adaptar esta plantilla):
 
 > ☕ **¡Abrí mi propia sucursal Cloud Native en Kubernetes!**  
-> Completé el Proyecto Final **KubeCafé Express** del workshop **Fundamentos de Kubernetes (7 Semanas)** con **@Cloud Native Medellín**:  
-> ✅ 3 microservicios containerizados (`non-root` `UID 10001`, multi-stage)  
+> Completé el Proyecto Final **KubeCafé Express** del workshop **Fundamentos de Kubernetes (7 Semanas)** con **@Cloud Native Colombia (Armenia, Bogota, Cali, Medellin)**<br>
+> ✅ 3 microservicios containerizados (`UID 10001`, compilación en varias etapas para Caja)<br>
 > ✅ PostgreSQL en `StatefulSet` con `StorageClass` dinámico y `initContainer`  
 > ✅ Zero Trust con `NetworkPolicy`, `readOnlyRootFilesystem`, `PDB` y `/metrics` Prometheus  
 > ✅ Aprovisionado con **Helm** y **GitOps en Argo CD (`Auto-Sync` + `Self-Heal`)** desde mi Fork  
@@ -632,7 +638,7 @@ el verificador en modo entrega aprueba el conjunto, incluidas las dos capturas.
 | `pod/kubecafe-caja` espera en `Init:0/1` | PostgreSQL aún está inicializando la BD | Espera ~20s o revisa `kubectl logs kubecafe-bodega-db-0 -n kubecafe-express` |
 | No abre `http://$NODE_IP:30080` en macOS/Windows | Docker Desktop no rutea directamente la IP interna del nodo Kind | Usa `kubectl port-forward svc/kubecafe-mostrador 8080:80 -n kubecafe-express` y abre `http://localhost:8080` |
 | Pod `intruso` sí conecta al puerto `5432` | Tu clúster Kind usa `kindnet` (no soporta `NetworkPolicy`) | Usa el clúster con **Cilium** de `semana-01-arquitectura/0.prepara-tu-laboratorio` |
-| `verificar-proyecto-final.sh` dice `Falta PyYAML` | Python local no tiene el paquete `pyyaml` | Instala con `pip3 install pyyaml` (o en Ubuntu/Debian `sudo apt install python3-yaml`) |
+| `verificar-proyecto-final.sh` dice `Falta PyYAML` | Python local no tiene el paquete `pyyaml` | Desde la raíz, usa el entorno de los prerrequisitos y ejecuta `.venv/bin/python -m pip install PyYAML Pillow jsonschema` |
 | `no matches for kind "ServiceMonitor"` | Activaste `monitoring.serviceMonitor.enabled: true` antes de instalar Prometheus | Déjalo comentado en `mi-sucursal.yaml` (o usa `--set monitoring.serviceMonitor.enabled=false`) hasta completar [**`observability/install-monitoring.md`**](./observability/install-monitoring.md) |
 | Argo CD muestra `ComparisonError` | No hiciste `git push` de `mi-sucursal.yaml` a tu Fork o la rama no es `main` | Verifica `repoURL` y `targetRevision` en `argocd-application.yaml` y haz `git push` |
 | Argo CD queda `OutOfSync` tras Misión 3 | Quedaron anotaciones del release manual de Helm | Ejecuta `helm uninstall kubecafe -n kubecafe-express` y vuelve a hacer **Sync** en Argo CD |
