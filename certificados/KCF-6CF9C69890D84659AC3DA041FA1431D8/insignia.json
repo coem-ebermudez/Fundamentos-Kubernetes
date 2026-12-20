@@ -1,0 +1,21 @@
+{
+  "@context": "https://w3id.org/openbadges/v2",
+  "type": "Assertion",
+  "id": "https://edwinbermudez91.github.io/Fundamentos-Kubernetes/certificados/KCF-6CF9C69890D84659AC3DA041FA1431D8/insignia.json",
+  "recipient": {
+    "type": "url",
+    "hashed": false,
+    "identity": "https://github.com/parte193"
+  },
+  "badge": "https://edwinbermudez91.github.io/Fundamentos-Kubernetes/certificados/logro.json",
+  "verification": {
+    "type": "HostedBadge"
+  },
+  "issuedOn": "2026-12-19",
+  "evidence": [
+    {
+      "type": "Evidence",
+      "id": "https://edwinbermudez91.github.io/Fundamentos-Kubernetes/certificados/KCF-6CF9C69890D84659AC3DA041FA1431D8/"
+    }
+  ]
+}

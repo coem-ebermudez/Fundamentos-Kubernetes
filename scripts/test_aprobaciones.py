@@ -118,6 +118,72 @@ class Aprobacion(unittest.TestCase):
         self.assertEqual(actual["anterior"], antes["release"])
         self.assertEqual(actual["actualizacion"]["revision"], 125)
 
+    def test_ciclo_con_interrupcion_de_publicacion(self):
+        import hashlib
+        import runpy
+        from contextlib import chdir
+        from subprocess import CalledProcessError
+        from panel_certificados import panel
+
+        self.runs.clear()
+        self.assertEqual(app.procesar(), [{"usuario": "ana", "tipo": "Certificado"}])
+        self.runs.append(self.run)
+        salida = self.raiz / "salida"
+        os.environ["GITHUB_OUTPUT"] = str(salida)
+        app.procesar()
+        avisos = json.loads(salida.read_text().splitlines()[0].split("=", 1)[1])
+        self.assertEqual(len(avisos), 1)
+        codigo = avisos[0]["id"]
+        ruta = self.raiz / codigo
+        self.assertIn("organizationId=96950735", (ruta / "index.html").read_text())
+        badge = json.loads((ruta / "insignia.json").read_text())
+        self.assertEqual(badge["recipient"]["identity"], "https://github.com/ana")
+        self.assertEqual(badge["id"], app.cert.PAGES + codigo + "/insignia.json")
+        modulo = runpy.run_path(str(Path(__file__).with_name("publicar-certificados.py")))
+        publicar = modulo["publicar"]
+        lote = os.environ["KCF_RELEASE"]
+        releases = []
+        subidas = []
+
+        def github(*args):
+            if args[0] == "api":
+                if args[1].endswith("immutable-releases"):
+                    return '{"enabled":true}'
+                if "releases/tags/" in args[1]:
+                    return json.dumps(releases[0])
+                return json.dumps([releases])
+            if args[1] == "create":
+                releases.append(dict(tag_name=lote, draft=True, target_commitish="abc", assets=[]))
+            elif args[1] == "upload":
+                for archivo in map(Path, args[3:]):
+                    subidas.append(archivo.name)
+                    digest = hashlib.sha256(archivo.read_bytes()).hexdigest()
+                    releases[0]["assets"].append(dict(name=archivo.name, digest="sha256:" + digest))
+                    if len(subidas) == 1:
+                        raise CalledProcessError(1, "interrupción simulada")
+            elif args[1] == "edit":
+                releases[0].update(draft=False, immutable=True)
+            else:
+                self.fail(args)
+
+        with tempfile.TemporaryDirectory() as tmp, chdir(tmp), patch.dict(
+                publicar.__globals__, gh=github), patch("subprocess.check_output", return_value="abc"):
+            Path("certificados").symlink_to(self.raiz, target_is_directory=True)
+            with self.assertRaises(CalledProcessError):
+                publicar()
+            publicar()
+            publicar()
+        self.assertEqual(subidas, [codigo + ".pdf", "aprobaciones.json"])
+        self.assertEqual(len(releases), 1)
+        app.procesar()
+        self.assertIn("avisos=[]", salida.read_text())
+        app.cert.revocar(codigo)
+        self.assertTrue(json.loads((ruta / "insignia.json").read_text())["revoked"])
+        self.assertNotIn("linkedin.com", (ruta / "index.html").read_text())
+        os.environ["GITHUB_STEP_SUMMARY"] = str(self.raiz / "panel")
+        panel()
+        self.assertIn("revocado", (self.raiz / "panel").read_text())
+
     def test_aprobar_conservar_y_revocar(self):
         app.procesar()
         registro, = self.raiz.glob("KCF-*/registro.json")

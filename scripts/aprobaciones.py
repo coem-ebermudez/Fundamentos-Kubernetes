@@ -168,6 +168,8 @@ if __name__ == "__main__":
         comprobar(os.environ["USUARIO"], os.environ["TIPO"])
     elif sys.argv[1:] == ["procesar"]:
         comprobar_registro(cert.DEST, cert.pagina)
-        procesar()
+        from panel_certificados import actualizar, panel
+        panel(procesar())
+        actualizar()
     else:
         raise SystemExit("Usa comprobar o procesar")

@@ -116,6 +116,20 @@ def pdf(ruta, ficha, enlace, plantilla=None, muestra=False):
     c.save()
 
 
+def insignia(ficha):
+    url = PAGES + ficha["id"] + "/"
+    datos = {"@context": "https://w3id.org/openbadges/v2", "type": "Assertion",
+             "id": url + "insignia.json"}
+    if ficha["estado"] == "revocado":
+        datos.update(revoked=True, revocationReason="Revocada por el emisor")
+    else:
+        datos.update(recipient={"type": "url", "hashed": False,
+                                "identity": "https://github.com/" + ficha["usuario"]},
+                     badge=PAGES + "logro.json", verification={"type": "HostedBadge"},
+                     issuedOn=ficha["fecha"], evidence=[{"type": "Evidence", "id": url}])
+    return json.dumps(datos, ensure_ascii=False, indent=2) + "\n"
+
+
 def pagina(ficha):
     vigente = ficha["estado"] == "vigente"
     estado = "Vigente" if vigente else "Revocado"
@@ -131,14 +145,23 @@ def pagina(ficha):
         fecha = date.fromisoformat(ficha["fecha"])
         campos = urlencode(dict(startTask="CERTIFICATION_NAME",
                                  name="Fundamentos de Docker y Kubernetes · De Cero a Capitán",
-                                 organizationName="Cloud Native Colombia (Armenia, Bogota, Cali, Medellin)", issueYear=fecha.year,
+                                 organizationId=96950735, issueYear=fecha.year,
                                  issueMonth=fecha.month, certId=codigo, certUrl=PAGES + codigo + "/"))
         acciones = f"""<div class="actions"><a class="btn" download href="{descarga}">Descargar PDF</a>
 <a class="btn secondary" href="https://www.linkedin.com/profile/add?{escape(campos)}">Agregar a LinkedIn</a>"""
         if ficha["carpeta"]:
             url = REPO + "/tree/main/aportes-comunidad/soluciones-retos/" + ficha["carpeta"]
             acciones += f'<a href="{escape(url)}">Ver portafolio</a>'
-        acciones += "</div>"
+        compartir = urlencode({"url": PAGES + codigo + "/"})
+        acciones += f"""</div><hr>
+<img src="../insignia.svg" width="100" alt="Insignia de los 32 retos">
+<h2>Comparte tu logro</h2>
+<p id="mensaje">¡Completé los 32 retos de Docker y Kubernetes con Cloud Native Medellín! Aquí puedes verificar mi certificado: {PAGES}{codigo}/ #Kubernetes #Docker</p>
+<div class="actions">
+<button id="copiar" type="button">Copiar texto</button>
+<a class="btn secondary" target="_blank" rel="noopener" href="https://www.linkedin.com/sharing/share-offsite/?{compartir}">Compartir en LinkedIn</a>
+<a id="badge" hidden href="./insignia.json" download="{codigo}.json">Descargar Open Badge 2.0</a></div>
+<small>Copia el texto y pégalo en LinkedIn antes de publicar.</small>"""
         if lote:
             comparar = f"""<section><h2>Comprueba la integridad del PDF</h2>
 <label for="pdf">Elige un archivo para compararlo con la versión vigente mediante SHA-256.</label>
@@ -282,6 +305,7 @@ def emitir(ficha, plantilla):
 def guardar(destino, ficha):
     (destino / "registro.json").write_text(json.dumps(ficha, ensure_ascii=False, indent=2) + "\n")
     (destino / "index.html").write_text(pagina(ficha))
+    (destino / "insignia.json").write_text(insignia(ficha))
 
 
 def revocar(codigo):

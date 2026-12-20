@@ -62,3 +62,25 @@ if (archivo) archivo.onchange = async () => {
     archivo.disabled = false;
   }
 };
+
+const copiar = document.querySelector('#copiar');
+if (copiar) copiar.onclick = async () => {
+  try {
+    await navigator.clipboard.writeText(document.querySelector('#mensaje').textContent);
+    copiar.textContent = 'Texto copiado';
+  } catch {
+    copiar.textContent = 'Selecciona y copia el texto de arriba';
+  }
+};
+
+const cifras = document.querySelector('#cifras');
+if (cifras) leer('./estadisticas.json').then(datos => {
+  const {participantes, completaron, emitidos, vigentes, revocados} = datos;
+  const tasa = participantes ? (100 * completaron / participantes).toLocaleString('es-CO', {maximumFractionDigits: 1}) + '%' : '—';
+  cifras.textContent = `${completaron} de ${participantes} participantes completaron los 32 retos (${tasa}). ${emitidos} certificados emitidos · ${vigentes} vigentes · ${revocados} revocados.`;
+}).catch(() => { cifras.textContent = 'Estadísticas temporalmente no disponibles.'; });
+
+const badge = document.querySelector('#badge');
+if (badge) leer('../emisor.json').then(emisor => {
+  if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emisor.email || '')) badge.hidden = false;
+}).catch(() => { badge.hidden = true; });

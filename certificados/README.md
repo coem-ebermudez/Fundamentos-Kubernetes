@@ -56,7 +56,9 @@ Cuando el bot detecte tus **32 retos completos**, enviará una solicitud de revi
 - **¿Qué pasa si hice el Proyecto Final después de recibir mi certificado?**  
   El bot propone la actualización cuando el proyecto queda validado. Tras la aprobación, el PDF indica **7 semanas + Proyecto Final** y conserva tu ID y la fecha de emisión original.
 - **¿Cómo lo comparto en LinkedIn?**  
-  Pulsa **Agregar a LinkedIn** desde la ficha o el portafolio. Confirma los campos antes de guardar. También puedes agregar la credencial en **Licencias y certificaciones** usando **Cloud Native Medellín** como organización emisora, tu **ID `KCF-...`** y la URL de verificación de tu certificado.
+  Para publicar el logro, pulsa **Copiar texto**, luego **Compartir en LinkedIn** y pega el mensaje antes de publicar. La descarga de la insignia JSON vinculada al perfil público de GitHub se habilita al configurar el campo `email` con el contacto público del emisor en [emisor.json](./emisor.json).
+
+  Pulsa **Agregar a LinkedIn** desde la ficha o el portafolio. Confirma los campos antes de guardar. También puedes agregar la credencial en **Licencias y certificaciones** usando [Cloud Native Colombia](https://www.linkedin.com/company/cloud-native-colombia/) (ID 96950735) como organización emisora, tu **ID `KCF-...`** y la URL de verificación de tu certificado.
 
 ---
 
@@ -71,7 +73,10 @@ Cuando el bot detecte tus **32 retos completos**, enviará una solicitud de revi
   - El historial de solicitudes se guarda en `certificados/historial.json` y sus versiones en Git. Una solicitud rechazada requiere una nueva revisión manual. La detección automática distingue **Certificado** y **Proyecto final**. Las discrepancias de identidad se marcan para revisión sin sustituir el nombre.
   - El registro se compara con los tags de emisión, el HTML generado y los SHA-256 de los PDF y actas. Solo la emisión de un certificado nuevo puede generar un comentario en un PR fusionado del titular con entregas. Si falta ese PR, se deja un aviso en Actions.
   - El job de publicación reintenta fallos transitorios y puede completar un borrador parcial. Si persiste el fallo, revisa **Publicar** en la ejecución original y reintenta el job fallido dentro de los tres días de retención del parche. Ante discrepancias con el original, revisa los archivos antes de intervenir.
-  - Para revocar una credencial, usa `python scripts/certificados.py --revocar KCF-...` y publica el cambio (la revocación retira la copia de `main` y marca la página pública como `Revocado`).
+  - En [Revocar certificado](https://github.com/edwinbermudez91/Fundamentos-Kubernetes/actions/workflows/revocar-certificado.yml), selecciona **Run workflow** en main. Introduce el ID completo y el usuario sin @. Revisa ambos datos antes de aprobar en el entorno protegido. La operación retira la copia del PDF en main y los botones del portafolio, y marca la ficha y la insignia como revocadas. El original histórico sigue en la release inmutable.
+- El [panel de auditoría](https://github.com/edwinbermudez91/Fundamentos-Kubernetes/actions/workflows/auditar-certificados.yml) está en el resumen de cada ejecución. Cada seis horas comprueba el registro frente a las publicaciones originales. Los errores aparecen en Actions. Las solicitudes y las decisiones se actualizan al ejecutar la emisión.
+- El portal calcula la tasa de finalización sobre participantes registrados sin instructores, independientemente de la aprobación. La cifra se actualiza al evaluar o revocar.
+- Para probar la recuperación, la auditoría simula una interrupción tras subir el PDF y verifica que al reanudar solo se agrega el acta pendiente.
 - **Uso local de pruebas:** `python -m pip install reportlab==4.4.10` y `python scripts/certificados.py --emitir usuario-ejemplo` (solo en copias temporales; las emisiones oficiales se publican desde GitHub Actions).
 
 </details>

@@ -1,0 +1,21 @@
+{
+  "@context": "https://w3id.org/openbadges/v2",
+  "type": "Assertion",
+  "id": "https://edwinbermudez91.github.io/Fundamentos-Kubernetes/certificados/KCF-CCA1DEB50D9D4E7397899EF07EF4A6A7/insignia.json",
+  "recipient": {
+    "type": "url",
+    "hashed": false,
+    "identity": "https://github.com/burbinagomez"
+  },
+  "badge": "https://edwinbermudez91.github.io/Fundamentos-Kubernetes/certificados/logro.json",
+  "verification": {
+    "type": "HostedBadge"
+  },
+  "issuedOn": "2026-12-19",
+  "evidence": [
+    {
+      "type": "Evidence",
+      "id": "https://edwinbermudez91.github.io/Fundamentos-Kubernetes/certificados/KCF-CCA1DEB50D9D4E7397899EF07EF4A6A7/"
+    }
+  ]
+}

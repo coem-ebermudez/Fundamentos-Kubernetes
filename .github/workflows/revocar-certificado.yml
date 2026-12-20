@@ -1,0 +1,54 @@
+name: Revocar certificado
+run-name: Revocar ${{ inputs.codigo }} de @${{ inputs.usuario }}
+on:
+  workflow_dispatch:
+    inputs:
+      codigo:
+        description: ID completo KCF-… que se retirará del portal
+        type: string
+        required: true
+      usuario:
+        description: Titular de GitHub sin @
+        type: string
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  revocar:
+    if: github.repository == 'edwinbermudez91/Fundamentos-Kubernetes' && github.ref == 'refs/heads/main' && github.actor_id == '99342909'
+    environment: certificados
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    concurrency:
+      group: write-main
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.12'
+      - run: python -m pip install reportlab==4.4.10 Pillow PyYAML jsonschema
+      - name: Comprobar titular y retirar la credencial
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CODIGO: ${{ inputs.codigo }}
+          USUARIO: ${{ inputs.usuario }}
+        run: |
+          python scripts/panel_certificados.py revocar
+          carpeta=$(jq -er .carpeta "certificados/$CODIGO/registro.json")
+          [[ "$carpeta" =~ ^[a-zA-Z0-9-]+$ && "${carpeta,,}" == "${USUARIO,,}" ]]
+          git add -- "certificados/$CODIGO" certificados/estadisticas.json "aportes-comunidad/soluciones-retos/$carpeta/README.md"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m "fix(certificados): revocar $CODIGO"
+      - name: Publicar en main sin sobrescribir cambios concurrentes
+        env:
+          GH_TOKEN: ${{ secrets.GH_BOT_PAT }}
+        run: |
+          gh auth setup-git
+          git push origin HEAD:main

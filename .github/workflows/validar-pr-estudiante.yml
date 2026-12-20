@@ -51,7 +51,7 @@ jobs:
             });
 
             // El registro y el historial se generan únicamente en main.
-            const protegidos = /^(certificados\/|scripts\/(aprobaciones|certificados|integridad_certificados|publicar-certificados|control_certificados|avisar-certificados|generar-asistentes)\.(py|js)$|\.github\/workflows\/(aprobar-certificado|recuperar-certificados|certificados|validar-pr-estudiante)\.yml$)/i;
+            const protegidos = /^(certificados\/|scripts\/(panel_certificados|aprobaciones|certificados|integridad_certificados|publicar-certificados|control_certificados|avisar-certificados|generar-asistentes)\.(py|js)$|\.github\/workflows\/(revocar-certificado|auditar-certificados|aprobar-certificado|recuperar-certificados|certificados|validar-pr-estudiante)\.yml$)/i;
             if (prUser.toLowerCase() !== context.repo.owner.toLowerCase() &&
                 files.some(f => protegidos.test(f.filename) || protegidos.test(f.previous_filename || ''))) {
               core.setFailed('Los registros de emisión y sus controles solo pueden modificarse desde un PR del propietario.');

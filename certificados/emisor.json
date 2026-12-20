@@ -1,0 +1,7 @@
+{
+  "@context": "https://w3id.org/openbadges/v2",
+  "type": "Issuer",
+  "id": "https://edwinbermudez91.github.io/Fundamentos-Kubernetes/certificados/emisor.json",
+  "name": "Cloud Native Medellín",
+  "url": "https://www.linkedin.com/company/cloud-native-colombia/"
+}

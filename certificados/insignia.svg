@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" viewBox="0 0 400 400">
+<title>Cloud Native Medellín · Docker y Kubernetes · 32 retos</title>
+<path fill="#102945" stroke="#32b8df" stroke-width="10" d="M200 10 366 105V295L200 390 34 295V105Z"/>
+<g text-anchor="middle" fill="white" font-family="sans-serif" font-weight="bold">
+<text x="200" y="114" font-size="21">CLOUD NATIVE</text>
+<text x="200" y="151" font-size="27">MEDELLÍN</text>
+<text x="200" y="232" font-size="82" fill="#64d9ff">32/32</text>
+<text x="200" y="270" font-size="20">DOCKER + KUBERNETES</text>
+<path d="m175 306 18 16 35-38" stroke="#64d9ff" fill="none" stroke-width="10"/>
+</g></svg>

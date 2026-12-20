@@ -52,6 +52,7 @@ def verificar_lote(release, fichas, destino, originales=None):
 
 
 def comprobar_registro(destino, pagina):
+    from certificados import insignia
     registros = leer_registros(destino)
     etiquetas = subprocess.check_output(["git", "tag", "-l", "kcf-certificados-*"], text=True).splitlines()
     if not etiquetas:
@@ -74,6 +75,8 @@ def comprobar_registro(destino, pagina):
             if ficha["usuario"] in activos:
                 raise ValueError("Dos credenciales vigentes para el mismo usuario")
             activos.add(ficha["usuario"])
+        if (destino / codigo / "insignia.json").read_text() != insignia(ficha):
+            raise ValueError(f"Insignia modificada · {codigo}")
         if (destino / codigo / "index.html").read_text() != pagina(ficha):
             raise ValueError(f"Ficha HTML modificada · {codigo}")
         lotes.setdefault(lote, []).append(ficha)
