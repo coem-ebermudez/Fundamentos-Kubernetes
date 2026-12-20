@@ -140,9 +140,11 @@ Las etiquetas de la tabla corresponden a las imágenes base. Consulta el digest 
 
 ---
 
-## 🏆 Rúbrica de Evaluación (`+250 XP` ➔ ⚓ Capitán K8s 🥇)
+## 🎓 Arquitecto K8s · Rúbrica del proyecto final (+250 XP)
 
-Los puntos escalan según la **complejidad técnica** de cada misión:
+Al aprobar KubeCafé Express obtienes la insignia **Arquitecto K8s** en tu [ficha de certificado](../certificados/README.md). El sello Capitán K8s de la aplicación sirve como evidencia de la inspección técnica. El rango Capitán del portafolio depende de completar los 32 retos semanales.
+
+La tabla desglosa el peso de cada misión. El evaluador acredita **250 XP en una sola entrega aprobada**, incluidos 200 XP de trabajo técnico y 50 XP de la bitácora obligatoria del proyecto.
 
 | Misión | Dificultad | Entregable / Verificación | Puntos |
 | :--- | :---: | :--- | :---: |
@@ -153,8 +155,8 @@ Los puntos escalan según la **complejidad técnica** de cada misión:
 | **Misión 5 · GitOps con Argo CD** | ⭐⭐⭐⭐⭐ | Aprovisionar desde tu Fork y demostrar `Auto-Sync` + `Self-Heal` | **+60 XP** |
 | **Misión 6 · Bitácora Paso a Paso y Comunidad** | ⭐⭐⭐⭐ | `bitacora.md` completa (**+50 XP**), `verificar-proyecto-final.sh` en verde, capturas y PR (**+10 XP**) | **+60 XP** |
 
-### 🚀 Ruta Bonus a los `1,000 XP` (Rango Máximo: 🏆 Almirante K8s)
-Con las 7 semanas (`400 XP`) + el Proyecto Final completo (`250 XP`) alcanzas **`650 XP`**. Para sumar los **`+350 XP` adicionales** y llegar a **`1,000 XP`**:
+### 🚀 Ruta Bonus a los `1.000 XP` (Rango Máximo: 🏆 Almirante K8s)
+El registro y los 32 retos suman **330 XP**. Con el proyecto aprobado llegas a **580 XP**. Si también completas las siete bitácoras semanales, alcanzas **650 XP**. Los siguientes bonus permiten llegar a **1.000 XP**. El bonus de producción se suma una sola vez aunque acredites varias funciones.
 
 | Bonus | Qué entregar | Puntos |
 | :--- | :--- | :---: |
@@ -585,7 +587,7 @@ el verificador en modo entrega aprueba el conjunto, incluidas las dos capturas.
 2. **Completa tu documentación técnica:**
    - Responde las **4 preguntas de arquitectura** en `aportes-comunidad/soluciones-retos/TU-USUARIO-GITHUB/proyecto-final/README.md` (reemplazando todos los `...`).
    - Completa tu **bitácora paso a paso** en `aportes-comunidad/soluciones-retos/TU-USUARIO-GITHUB/proyecto-final/bitacora.md` (**+50 XP**).
-   - *(Opcional — Ruta a `1,000 XP` / 🏆 Almirante K8s)*: rellena las URLs reales en `comunidad-bonus.json` (`video_demo_url`, `social_post_url`, `peer_review_url`, `contribucion_pr_url`) y adjunta captura del Bonus Producción en `evidencias/` si activaste HPA, **Observabilidad ([guía Prometheus + Grafana](./observability/install-monitoring.md))** o Gateway API.
+   - *(Opcional — Ruta a `1.000 XP` / 🏆 Almirante K8s)*: rellena las URLs reales en `comunidad-bonus.json` (`video_demo_url`, `social_post_url`, `peer_review_url`, `contribucion_pr_url`) y adjunta captura del Bonus Producción en `evidencias/` si activaste HPA, **Observabilidad ([guía Prometheus + Grafana](./observability/install-monitoring.md))** o Gateway API.
 
 3. **Ejecuta el validador automático** antes de abrir tu PR *(cambia `TU-USUARIO-GITHUB` por tu usuario)*:
    ```bash

@@ -32,11 +32,12 @@ Si es tu primera vez usando **Git** o haciendo un **Pull Request (PR)** en GitHu
 
 > [!TIP]
 > **🤖 Gamificación Automática (+XP y Rangos):** ¡No te preocupes por cambiar tu rango a mano! Nuestro bot de GitHub Actions valida tus soluciones y bitácoras, suma tus XP y actualiza tu medalla en [`ASISTENTES.md`](./ASISTENTES.md):
-> * **+10 XP** registro inicial • **+10 XP** por reto roto • **+10 XP** por bitácora semanal • **+250 XP** por Proyecto Final (`proyecto-final/`) • hasta **+350 XP** en bonus de producción y comunidad (`1,000 XP` máximo).
+> * **+10 XP** registro inicial • **+10 XP** por reto roto • **+10 XP** por bitácora semanal • **+250 XP** por Proyecto Final (`proyecto-final/`) • hasta **+350 XP** en bonus de producción y comunidad (`1.000 XP` máximo).
 > * ⛵ **Marinero (Bronce):** Registro inicial (`10 XP` base).
 > * 🧭 **Timonel K8s (Plata):** **2+ Semanas** completadas al 100%.
-> * ⚓ **Capitán K8s (Oro):** **7 Semanas** completadas al 100%.
-> * 🏆 **Almirante K8s (💎 Élite):** **7 Semanas + `1,000 XP`** (Proyecto Final + Bonus Producción/Comunidad).
+> * ⚓ **Capitán K8s (Oro):** **7 semanas** completas con 32 retos. Registro y retos suman **330 XP**. Con las siete bitácoras opcionales llegas a **400 XP**.
+> * 🎓 **Arquitecto K8s** se acredita en la ficha del certificado al aprobar el proyecto final con su bitácora obligatoria (200 + 50 XP). Es independiente del rango de navegación.
+> * 🏆 **Almirante K8s (💎 Élite):** **7 Semanas + `1.000 XP`** (Proyecto Final + Bonus Producción/Comunidad).
 >
 > * 🎓 **Certificado Verificable (PDF + QR):** Al completar los **32 retos rotos** (semanas `00` a `06`) y estar registrado en `ASISTENTES.md`, obtienes tu certificado oficial previa aprobación del organizador ([ver requisitos y pasos](./certificados/README.md)).
 > * 💡 *Si vas a entregar el Proyecto Final, valida tu carpeta antes de abrir PR con `./proyecto-final/scripts/verificar-proyecto-final.sh <tu-usuario>`.*

@@ -375,8 +375,18 @@ A medida que envíes tus Pull Requests (PRs) resolviendo los retos rotos de cada
 
 * ⛵ **Marinero — Bronce (10 XP base):** Te registraste en el Muro de la Tripulación en `ASISTENTES.md` (+10 XP adicionales por cada reto roto o bitácora validada).
 * 🧭 **Timonel — Plata (2+ Semanas Completadas al 100%):** Resolviste y validaste **todos** los ejercicios de los *Retos Rotos* de al menos 2 semanas (`5/5` en Semana 00, `4/4` en Semana 01, etc.).
-* ⚓ **Capitán K8s — Oro (7 Semanas Completadas al 100%):** Dominas la navegación del clúster y completaste todos los retos de las 7 semanas (`400 XP` base).
-* 🏆 **Almirante K8s — Élite (7 Semanas + `1,000 XP`):** Completaste las 7 semanas, el Proyecto Final (`+250 XP`) y la Ruta Bonus de Producción + Comunidad (`+350 XP`).
+* ⚓ **Capitán K8s — Oro** se obtiene al resolver los 32 retos de las siete semanas. El registro suma 10 XP y los retos suman 320 XP. Con esos **330 XP** ya puedes ser Capitán. Las siete bitácoras semanales opcionales suman hasta 70 XP más.
+* 🏆 **Almirante K8s — Élite** requiere las siete semanas completas y al menos **1.000 XP**.
+
+🎓 **Arquitecto K8s** es la insignia del [proyecto final KubeCafé Express](./proyecto-final/README.md). Puedes conservar el rango de Capitán y obtener Arquitecto al acreditar el proyecto en tu ficha, sin esperar a los 1.000 XP.
+
+| Actividad | XP que suma | Total acumulado si completas todo |
+|---|---:|---:|
+| Registro y 32 retos | 10 + 320 | 330 |
+| 7 bitácoras semanales opcionales | 7 × 10 | 400 |
+| Proyecto final aprobado con su bitácora obligatoria | 200 + 50 | 650 |
+| Bonus de producción con evidencia válida | 100 una sola vez | 750 |
+| Cuatro aportes de comunidad verificados | 100 + 50 + 50 + 50 | 1.000 |
 
 ### 🎓 Tu Portafolio Profesional KubeCafé, Bitácora de Navegación e Insignias Oficiales
 
@@ -387,8 +397,8 @@ En **Cloud Native Medellín (CNCF)** queremos que tu esfuerzo técnico sea visib
 <a href="./recursos/portafolio-y-badges.md" title="Rango Bronce: Marinero"><img src="./recursos/insignias/rango-marinero.svg" width="125" alt="Marinero Bronce"/></a>
 <a href="./recursos/portafolio-y-badges.md" title="Rango Plata: Timonel K8s"><img src="./recursos/insignias/rango-timonel.svg" width="125" alt="Timonel Plata"/></a>
 <a href="./recursos/portafolio-y-badges.md" title="Rango Oro: Capitán K8s"><img src="./recursos/insignias/rango-capitan.svg" width="125" alt="Capitán Oro"/></a>
-<a href="./recursos/portafolio-y-badges.md" title="Rango Élite: Almirante K8s (1,000 XP)"><img src="./recursos/insignias/rango-almirante.svg" width="125" alt="Almirante K8s"/></a>
-<a href="./proyecto-final" title="Proyecto Final: KubeCafé Express"><img src="./recursos/insignias/proyecto-final.svg" width="125" alt="Proyecto Final KubeCafé Express"/></a>
+<a href="./recursos/portafolio-y-badges.md" title="Rango Élite: Almirante K8s (1.000 XP)"><img src="./recursos/insignias/rango-almirante.svg" width="125" alt="Almirante K8s"/></a>
+<a href="./proyecto-final" title="Arquitecto K8s · KubeCafé Express"><img src="./recursos/insignias/proyecto-final.svg" width="125" alt="Arquitecto K8s"/></a>
 <a href="https://ocgroups.dev/cncf/group/2majk4r" title="Capítulo Oficial CNCF Medellín"><img src="./recursos/insignias/cncf-medellin.svg" width="125" alt="CNCF Medellín"/></a>
 
 <br/><br/>
