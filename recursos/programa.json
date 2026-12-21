@@ -1,0 +1,13 @@
+{
+  "version": "1.0.0",
+  "estado": "publicada",
+  "semanas": [
+    {"tema": "Docker", "retos": 5},
+    {"tema": "Pods", "retos": 4},
+    {"tema": "Deployments", "retos": 4},
+    {"tema": "Redes", "retos": 4},
+    {"tema": "Configuración y almacenamiento", "retos": 5},
+    {"tema": "Seguridad y operación", "retos": 4},
+    {"tema": "Helm", "retos": 6}
+  ]
+}

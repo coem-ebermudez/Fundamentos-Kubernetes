@@ -1,8 +1,12 @@
 """Comprueba la guía del proyecto y la estructura de los módulos desde la raíz."""
 import re
+import sys
 from pathlib import Path
 
 import yaml
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import programa
 
 
 def comprobar(texto, esperado, archivo):
@@ -36,12 +40,24 @@ def proyecto():
 
 
 def semanas():
+    datos = programa.leer(".")
+    matriz = Path("recursos/competencias.md")
+    historial = Path("CHANGELOG.md")
+    estado = "Propuesta" if datos["estado"] == "propuesta" else "Publicada"
+    comprobar(historial.read_text(), f"## {datos['version']} · {estado}\n", historial)
+    if len(datos["semanas"]) != 7 or sum(f["retos"] for f in datos["semanas"]) != 32:
+        raise SystemExit("La edición debe coincidir con los 32 retos de las siete semanas")
+    comprobar(matriz.read_text(), "](../proyecto-final/README.md)", matriz)
     for numero in range(7):
         clave = f"semana-{numero:02}"
         carpeta, = Path(".").glob(f"{clave}-*")
         guia = carpeta / "README.md"
         texto = guia.read_text()
         retos = len(list((carpeta / "2.reto-roto").glob("[0-9][0-9]-*")))
+        modulo = datos["semanas"][numero]
+        if modulo["retos"] != retos or not modulo["tema"].strip():
+            raise SystemExit(f"Módulo incoherente en programa.json para {clave}")
+        comprobar(matriz.read_text(), f"](../{guia})", matriz)
         for titulo in ("## 🧭 Antes de empezar", "## 🎯 Objetivos de Aprendizaje",
                        "## Cierre de la semana", "### Resultado esperado",
                        "### Autoevaluación", "### Criterios de aprobación",

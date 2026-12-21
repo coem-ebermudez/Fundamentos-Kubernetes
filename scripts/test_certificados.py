@@ -4,6 +4,7 @@ import json
 import hashlib
 import runpy
 import tempfile
+import subprocess
 import unittest
 from pathlib import Path
 from unittest.mock import patch
@@ -18,6 +19,9 @@ class Emision(unittest.TestCase):
         self.addCleanup(temporal.cleanup)
         self.destino = Path(temporal.name)
         self.sustituir("DEST", self.destino)
+        self.version = patch.object(cert.programa, 'edicion', return_value=None)
+        self.edicion = self.version.start()
+        self.addCleanup(self.version.stop)
         self.evaluar = self.sustituir("participante")
         self.evaluar.side_effect = lambda usuario, actualizar=False: {
             "nombre": "Estudiante de Prueba", "usuario": usuario,
@@ -28,6 +32,15 @@ class Emision(unittest.TestCase):
         cambio = patch.object(cert, campo, *valor)
         self.addCleanup(cambio.stop)
         return cambio.start()
+
+    def test_edicion_publicada(self):
+        self.edicion.return_value = "1.2.3"
+        cert.sincronizar({"aprobado"})
+        carpeta, = self.destino.iterdir()
+        self.assertIn("/tree/programa-v1.2.3", (carpeta / "index.html").read_text())
+        self.edicion.return_value = "2.0.0"
+        cert.sincronizar({"aprobado"})
+        self.assertEqual(json.loads((carpeta / "registro.json").read_text())["programa"], "1.2.3")
 
     def test_lista(self):
         for valor in ("", "null", "{}", '["../ruta"]', '[""]', '["@usuario"]'):
@@ -109,6 +122,34 @@ class Emision(unittest.TestCase):
         self.assertEqual(list(self.destino.iterdir()), [carpeta])
         self.assertFalse(pdf.exists())
         self.assertIn("Revocado", (carpeta / "index.html").read_text())
+
+
+class Ediciones(unittest.TestCase):
+    def test_etiqueta_y_manifiesto(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            raiz = Path(tmp)
+            def git(*args):
+                subprocess.run(["git", "-c", "user.name=CI", "-c", "user.email=ci@example.org",
+                                "-c", "commit.gpgsign=false", *args], cwd=raiz, check=True,
+                               stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+
+            archivo = raiz / cert.programa.ARCHIVO
+            archivo.parent.mkdir()
+            datos = {"version": "1.0.0", "estado": "propuesta"}
+            archivo.write_text(json.dumps(datos))
+            self.assertIsNone(cert.programa.edicion(raiz))
+            datos["estado"] = "publicada"
+            archivo.write_text(json.dumps(datos))
+            git("init")
+            git("add", ".")
+            git("commit", "-m", "Primera edición")
+            with self.assertRaises(subprocess.CalledProcessError):
+                cert.programa.edicion(raiz)
+            git("tag", "programa-v1.0.0")
+            self.assertEqual(cert.programa.edicion(raiz), "1.0.0")
+            archivo.write_text(json.dumps(dict(datos, cambio=True)))
+            with self.assertRaises(ValueError):
+                cert.programa.edicion(raiz)
 
 
 if __name__ == "__main__":

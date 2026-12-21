@@ -53,3 +53,27 @@ footer{padding:0 0 32px}
 .credly summary{cursor:pointer;color:var(--accent);font-weight:700}
 .credly ol{padding-left:1.4rem}
 .credly li{border:0;padding:4px 0}
+
+/* Progreso del grupo */
+.panel-cabecera{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:12px}
+.panel-cabecera :is(h2,h3){margin:0}
+.panel-cabecera a,#emisiones{font-size:.93rem}
+#progreso dl{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:12px 0 24px}
+#progreso dl div{background:#edf6ff;border-radius:12px;padding:14px}
+#progreso dd{font-size:1.55rem;color:var(--accent);font-variant-numeric:tabular-nums}
+#progreso #insignias{grid-template-columns:repeat(3,1fr);margin-bottom:12px}
+#insignias div{border-top:3px solid #32b8df}
+#progreso h3{font-size:1rem}
+.vista{display:flex;border:1px solid var(--line);border-radius:10px}
+.vista button{background:white;color:var(--ink);font-size:.85rem;border:none;padding:8px 12px}
+.vista button[aria-pressed=true]{background:var(--accent);color:white}
+#semanas>div{display:grid;grid-template-columns:40% 1fr 4em;align-items:center;gap:12px;padding:7px 0;font-size:.92rem}
+#semanas b{text-align:right;font-variant-numeric:tabular-nums}
+#semanas progress{width:100%;min-width:0;height:14px;accent-color:var(--accent)}
+@media(max-width:700px){
+  #progreso dl{grid-template-columns:repeat(2,1fr)}
+  #progreso #insignias{grid-template-columns:1fr}
+  #insignias div{display:flex;align-items:center;justify-content:space-between}
+  #semanas>div{grid-template-columns:1fr 4em;gap:3px}
+  #semanas progress{grid-area:2/1/3/3}
+}

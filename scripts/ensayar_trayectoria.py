@@ -33,7 +33,8 @@ class Trayectoria(unittest.TestCase):
             motor.discoverOfficialChallenges = () => ({});
             motor.evaluateUserProgress = () => require('./etapa.json');
             """ + cert.EVALUAR
-            with patch.multiple(cert, ROOT=raiz, DEST=destino, EVALUAR=evaluar), patch.dict(
+            with patch.object(cert.programa, "edicion", return_value="1.0.0"), patch.multiple(
+                    cert, ROOT=raiz, DEST=destino, EVALUAR=evaluar), patch.dict(
                     os.environ, KCF_RELEASE='kcf-certificados-1', KCF_AUTORIZACION='prueba'):
                 etapa = raiz / 'etapa.json'
                 etapa.write_text(json.dumps(inicial))
@@ -59,6 +60,7 @@ class Trayectoria(unittest.TestCase):
                                                    proyecto=numero == 2, almirante=numero == 3), codigo)
                     actual = leer_registros(destino)[codigo]
                     self.assertEqual(actual['fecha'], original['fecha'])
+                    self.assertEqual(actual['programa'], '1.0.0')
                     self.assertEqual(cert.acreditadas(actual), list(cert.INSIGNIAS)[:numero])
                     self.assertIn(actual['release'], perfil.read_text())
                     verificar_qr((ficha / 'certificado.pdf').read_bytes(), enlace)

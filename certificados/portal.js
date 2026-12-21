@@ -78,9 +78,60 @@ if (copiar) copiar.onclick = async () => {
 
 const cifras = document.querySelector('#cifras');
 if (cifras) leer('./estadisticas.json').then(datos => {
-  const {participantes, completaron, emitidos, vigentes, revocados} = datos;
-  const tasa = participantes ? (100 * completaron / participantes).toLocaleString('es-CO', {maximumFractionDigits: 1}) + '%' : '—';
-  cifras.textContent = `${completaron} de ${participantes} participantes completaron los 32 retos (${tasa}). ${emitidos} certificados emitidos · ${vigentes} vigentes · ${revocados} revocados.`;
+  const {participantes, completaron, emitidos, vigentes, revocados, semanas, insignias} = datos;
+  const porcentaje = n => participantes ? (n / participantes).toLocaleString('es-CO',
+    {style: 'percent', maximumFractionDigits: 1}) : '—';
+  const cantidad = n => Number.isSafeInteger(n) && n >= 0;
+  if (![participantes, completaron, emitidos, vigentes, revocados, datos.conProgreso,
+    datos.retosResueltos, datos.proyectos, insignias.capitan, insignias.arquitecto,
+    insignias.almirante].every(cantidad) || semanas.length !== 7 ||
+    !semanas.every(s => cantidad(s.completaron) && s.completaron <= participantes)) {
+    throw new Error('Estadísticas incompletas');
+  }
+  function agregar(padre, tipo, texto) {
+    const nodo = document.createElement(tipo);
+    if (texto !== undefined) nodo.textContent = texto;
+    padre.append(nodo);
+    return nodo;
+  }
+  function tarjetas(id, pares) {
+    for (const [titulo, valor] of pares) {
+      const tarjeta = agregar(document.getElementById(id), 'div');
+      agregar(tarjeta, 'dt', titulo);
+      agregar(tarjeta, 'dd', valor);
+    }
+  }
+  cifras.textContent = participantes ?
+    `${completaron} de ${participantes} participantes completaron los 32 retos (${porcentaje(completaron)}).` :
+    'Aún no hay participantes registrados.';
+  tarjetas('resumen', [['Inscritos', participantes], ['Con algún reto', datos.conProgreso],
+    ['Retos resueltos', datos.retosResueltos], ['Proyectos aprobados', datos.proyectos]]);
+  tarjetas('insignias', [['⚓ Capitán', insignias.capitan], ['🎓 Arquitecto', insignias.arquitecto],
+    ['🏆 Almirante', insignias.almirante]]);
+  document.getElementById('emisiones').textContent =
+    `${emitidos} certificados emitidos · ${vigentes} vigentes · ${revocados} revocados`;
+  const personas = document.getElementById('personas');
+  const tasas = document.getElementById('porcentaje');
+  function mostrar(relativo) {
+    personas.setAttribute('aria-pressed', String(!relativo));
+    tasas.setAttribute('aria-pressed', String(relativo));
+    const lista = document.getElementById('semanas');
+    lista.replaceChildren();
+    for (const {semana, tema, completaron: n} of semanas) {
+      const fila = agregar(lista, 'div');
+      const etiqueta = semana.slice(-2) + ' · ' + tema;
+      agregar(fila, 'span', etiqueta);
+      const barra = agregar(fila, 'progress');
+      barra.setAttribute('aria-label', etiqueta);
+      barra.max = participantes || 1;
+      barra.value = n;
+      agregar(fila, 'b', relativo ? porcentaje(n) : n);
+    }
+  }
+  personas.onclick = () => mostrar(false);
+  tasas.onclick = () => mostrar(true);
+  mostrar(false);
+  document.getElementById('panel').hidden = false;
 }).catch(() => { cifras.textContent = 'Estadísticas temporalmente no disponibles.'; });
 
 const badge = document.querySelector('#badge');

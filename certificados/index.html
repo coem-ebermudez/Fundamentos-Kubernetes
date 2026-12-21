@@ -16,7 +16,24 @@
 </form>
 <section><h2>¿Quieres comparar un PDF?</h2>
 Abre la ficha mediante el ID o el QR y selecciona tu archivo. La comparación se hace en este navegador. El PDF permanece en tu equipo.</section>
-<section><h2>Progreso de la comunidad</h2><p id="cifras">Consultando estadísticas…</p><small>Participantes registrados, sin instructores. Corte de la última evaluación.</small></section>
+<section id="progreso" aria-labelledby="titulo-panel">
+<div class="panel-cabecera"><h2 id="titulo-panel">Progreso de la comunidad</h2>
+<a href="https://github.com/edwinbermudez91/Fundamentos-Kubernetes/blob/main/recursos/competencias.md">Ver competencias ↗</a></div>
+<p id="cifras" aria-live="polite">Consultando estadísticas…</p>
+<div id="panel" hidden>
+<dl id="resumen"></dl>
+<div class="panel-cabecera"><h3>Semanas completadas</h3>
+<div class="vista" role="group" aria-label="Mostrar resultados por">
+<button type="button" aria-pressed="true" id="personas">Personas</button>
+<button type="button" aria-pressed="false" id="porcentaje">Porcentaje</button>
+</div></div>
+<div id="semanas" aria-live="polite"></div>
+<h3>Insignias vigentes</h3>
+<dl id="insignias"></dl>
+<p id="emisiones"></p>
+<small>Última evaluación del grupo, sin instructores. Los porcentajes usan el total de inscritos. Una persona puede recibir varias insignias tras la aprobación.</small>
+</div>
+</section>
 <noscript>Activa JavaScript para consultar el registro por ID.</noscript>
 </main>
 <script src="./portal.js"></script>

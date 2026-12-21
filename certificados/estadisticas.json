@@ -1,6 +1,51 @@
 {
   "participantes": 59,
+  "conProgreso": 25,
   "completaron": 8,
+  "retosResueltos": 436,
+  "proyectos": 1,
+  "semanas": [
+    {
+      "semana": "semana-00",
+      "tema": "Docker",
+      "completaron": 21
+    },
+    {
+      "semana": "semana-01",
+      "tema": "Pods",
+      "completaron": 16
+    },
+    {
+      "semana": "semana-02",
+      "tema": "Deployments",
+      "completaron": 14
+    },
+    {
+      "semana": "semana-03",
+      "tema": "Redes",
+      "completaron": 13
+    },
+    {
+      "semana": "semana-04",
+      "tema": "Configuraci\u00f3n y almacenamiento",
+      "completaron": 11
+    },
+    {
+      "semana": "semana-05",
+      "tema": "Seguridad y operaci\u00f3n",
+      "completaron": 11
+    },
+    {
+      "semana": "semana-06",
+      "tema": "Helm",
+      "completaron": 8
+    }
+  ],
+  "insignias": {
+    "capitan": 8,
+    "arquitecto": 1,
+    "almirante": 0
+  },
   "emitidos": 8,
   "vigentes": 8,
   "revocados": 0

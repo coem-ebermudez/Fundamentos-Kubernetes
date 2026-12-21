@@ -29,6 +29,7 @@ class Aprobacion(unittest.TestCase):
         os.environ.pop("GITHUB_OUTPUT", None)
         os.environ.pop("GITHUB_STEP_SUMMARY", None)
         self.mock(patch.object(app, "aviso"))
+        self.mock(patch.object(app.cert.programa, "edicion", return_value=None))
         self.mock(patch.object(app.cert, "ROOT", self.raiz))
         self.mock(patch.object(app.cert, "DEST", self.raiz))
         self.mock(patch.object(app.cert, "participante", side_effect=lambda *a, **kw: self.ficha.copy()))

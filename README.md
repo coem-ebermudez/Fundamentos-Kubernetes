@@ -99,6 +99,8 @@ Un solo punto de entrada para los **7 módulos progresivos**, los **32 retos rot
 | **⚓ Semana 06** | Helm Charts, `values.yaml`, templates, `rollback` y `test` | 6 retos · `+60 XP` | [Guía](./semana-06-helm/README.md) · [Ejemplos](./semana-06-helm/1.ejemplos) · [Retos](./semana-06-helm/2.reto-roto) · [PDF](./recursos/diapositivas/6.KubeCafe-Helm-Charts-y-Despliegues-Parametrizados.pdf) · [S13](https://www.youtube.com/watch?v=1aWNE55lKvY) |
 | **🎓 Proyecto Final** | KubeCafé Express: Harbor, PostgreSQL, Helm, Argo CD y Grafana | E2E · `+250 XP` | [Guía](./proyecto-final/README.md) · [App](./proyecto-final/app) · [Harbor](./proyecto-final/registry/install-harbor.md) · [Chart](./proyecto-final/chart) · [GitOps](./proyecto-final/gitops/install-argocd.md) · [Monitoreo](./proyecto-final/observability/install-monitoring.md) |
 
+[🧭 Matriz de competencias](./recursos/competencias.md) · [📊 Progreso de la comunidad](https://edwinbermudez91.github.io/Fundamentos-Kubernetes/certificados/#progreso) · [📚 Ediciones](./CHANGELOG.md)
+
 **Otros accesos rápidos:** [🎓 Certificados](./certificados/README.md) · [🏆 Ranking y Portafolios](./ASISTENTES.md) · [🧰 Recursos y Guías](./recursos/README.md) · [🎮 Simulador KubeCafé](https://edwinbermudez91.github.io/Fundamentos-Kubernetes/recursos/simulador-interactivo-kubernetes.html) · [📊 Panel 360](https://edwinbermudez91.github.io/Fundamentos-Kubernetes/recursos/panel-interactivo-kubecafe.html) · [📂 Aportes Comunidad](./aportes-comunidad/README.md) · [⚙️ Scripts](./scripts)
 
 ---

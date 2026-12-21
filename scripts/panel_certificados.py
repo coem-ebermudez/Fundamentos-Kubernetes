@@ -9,17 +9,13 @@ from integridad_certificados import leer_registros, comprobar_registro
 
 
 def actualizar():
-    datos = json.loads(subprocess.check_output(["node", "-e", """
-      const g = require('./scripts/generar-asistentes.js');
-      const retos = g.discoverOfficialChallenges();
-      const usuarios = new Set(require('./asistentes.json').map(p =>
-        g.cleanGithubUser(p.github).toLowerCase()).filter(u => u && !g.INSTRUCTORS.includes(u)));
-      const completaron = [...usuarios].filter(u =>
-        g.cumpleRetosCertificado(g.evaluateUserProgress(u, retos)));
-      console.log(JSON.stringify({participantes:usuarios.size, completaron:completaron.length}));
-    """], cwd=cert.ROOT))
+    datos = json.loads(subprocess.check_output(["node", "scripts/metricas.js"], cwd=cert.ROOT))
     registros = leer_registros(cert.DEST)
     vigentes = sum(f["estado"] == "vigente" for f in registros.values())
+    datos["insignias"] = {
+        nombre: sum(f["estado"] == "vigente" and clave in cert.acreditadas(f) for f in registros.values())
+        for clave, (_, nombre, _, _) in cert.INSIGNIAS.items()
+    }
     datos.update(emitidos=len(registros), vigentes=vigentes, revocados=len(registros)-vigentes)
     (cert.DEST / "estadisticas.json").write_text(json.dumps(datos, indent=2) + "\n")
     return datos

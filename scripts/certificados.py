@@ -1,5 +1,6 @@
 """Emite certificados de participación aprobados desde la raíz del repositorio."""
 import argparse
+import programa
 from contextlib import contextmanager
 import shutil
 import json
@@ -265,6 +266,13 @@ def pagina(ficha):
         lista += habilidades_proyecto(ficha)
         if lista:
             temas = f"<section><h2>Habilidades practicadas</h2><ul>{lista}</ul></section>"
+    edicion = ""
+    if ficha.get("programa"):
+        version = ficha["programa"]
+        if not programa.VERSION.fullmatch(version):
+            raise ValueError("Edición inválida")
+        edicion = (f'<div><dt>Programa al emitir</dt><dd><a href="{REPO}/tree/programa-v{version}">'
+                   f'v{version}</a></dd></div>')
     retos = sum(int(h["retos"]) for h in ficha["habilidades"])
     return f"""<!doctype html>
 <html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
@@ -277,7 +285,7 @@ def pagina(ficha):
 <h1>{nombre}</h1><p>@{usuario} · De Cero a Capitán</p>
 <dl><div><dt>Fecha de emisión</dt><dd>{fecha_legible(ficha['fecha'])}</dd></div>
 <div><dt>Retos semanales</dt><dd>{retos}/32 · 7 semanas</dd></div>
-<div><dt>Proyecto final opcional</dt><dd>{'Aprobado' if ficha.get('proyectoFinal') else 'Sin acreditar'}</dd></div></dl>
+<div><dt>Proyecto final opcional</dt><dd>{'Aprobado' if ficha.get('proyectoFinal') else 'Sin acreditar'}</dd></div>{edicion}</dl>
 <code>{codigo}</code>{acciones}</section>{comparar}{temas}</main>
 <footer>Compara el nombre y el identificador de esta ficha con tu PDF.</footer>
 <script src="../portal.js"></script></html>
@@ -373,6 +381,9 @@ def proteger_entrega(ficha, destino=None):
 
 
 def emitir(ficha, plantilla):
+    version = programa.edicion(Path(__file__).resolve().parents[1])
+    if version:
+        ficha["programa"] = version
     if os.environ.get("KCF_RELEASE"):
         etiqueta = os.environ["KCF_RELEASE"]
         if not re.fullmatch(r"kcf-certificados-[0-9]+", etiqueta):
