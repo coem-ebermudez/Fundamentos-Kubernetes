@@ -3,6 +3,7 @@ import json
 import os
 from pathlib import Path
 import subprocess
+import tempfile
 import unittest
 
 import yaml
@@ -14,6 +15,59 @@ def steps(workflow, job):
 
 
 class Flujos(unittest.TestCase):
+    def test_publicacion_gamificacion(self):
+        workflow = Path(__file__).resolve().parents[2] / '.github/workflows/gamificacion-asistentes.yml'
+        job = yaml.safe_load(workflow.read_text())['jobs']['actualizar-rango']
+        self.assertEqual(job['permissions']['contents'], 'write')
+        workflow_steps = steps('gamificacion-asistentes', 'actualizar-rango')
+        stage = next(s for s in workflow_steps if s.get('id') == 'cambios')
+        app = next(s for s in workflow_steps if s.get('id') == 'bot_app')
+        publish = next(s for s in workflow_steps if s.get('name') == '💾 Guardar cambios en el repositorio')
+        self.assertEqual(app['if'], "steps.cambios.outputs.hay_cambios == 'true' && vars.BOT_APP_CLIENT_ID != ''")
+        self.assertEqual(publish['if'], "steps.cambios.outputs.hay_cambios == 'true'")
+        self.assertEqual(publish['env']['GH_TOKEN'], '${{ steps.bot_app.outputs.token || github.token }}')
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+
+            def git(*args):
+                return subprocess.run(['git', *args], cwd=root, check=True, capture_output=True, text=True)
+
+            git('init', '-q')
+            git('config', 'user.name', 'Test')
+            git('config', 'user.email', 'test@example.invalid')
+            paths = ['.github/bonus-verificados.json', 'aportes-comunidad/soluciones-retos/student/README.md',
+                     'asistentes.json', 'ASISTENTES.md', 'README.md', 'recursos/insignias/badge.svg']
+            for path in paths:
+                file = root / path
+                file.parent.mkdir(parents=True, exist_ok=True)
+                file.write_text('before')
+            git('add', '.')
+            git('commit', '-qm', 'initial')
+            output = root / 'output'
+
+            def stage_changes():
+                output.write_text('')
+                subprocess.run(['bash', '-e', '-c', stage['run']], cwd=root, check=True,
+                               env={**os.environ, 'GITHUB_OUTPUT': str(output)})
+                return output.read_text().strip()
+
+            self.assertEqual(stage_changes(), 'hay_cambios=false')
+            (root / 'unrelated.txt').write_text('ignored')
+            self.assertEqual(stage_changes(), 'hay_cambios=false')
+            for path in paths + ['aportes-comunidad/soluciones-retos/student/new.md',
+                                 'recursos/insignias/new.svg']:
+                file = root / path
+                original = file.read_text() if file.exists() else None
+                file.write_text('changed')
+                self.assertEqual(stage_changes(), 'hay_cambios=true', path)
+                self.assertEqual(git('diff', '--cached', '--name-only').stdout.strip(), path)
+                git('reset', '-q')
+                if original is None:
+                    file.unlink()
+                else:
+                    file.write_text(original)
+
     def test_scripts(self):
         scripts = [s['with']['script']
                    for workflow, job in [('validar-pr-estudiante', 'validar-pr'),

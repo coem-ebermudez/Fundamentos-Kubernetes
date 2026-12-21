@@ -14,6 +14,8 @@ Esta carpeta reúne los scripts que validan los retos semanales, calculan el ran
 | [`bonus-comunidad.js`](./bonus-comunidad.js) | Node.js | Valida y gestiona evidencias de bonus de comunidad (`comunidad-bonus.json`: PRs, peer review, publicaciones, video demo). |
 | [`verificar-reto.sh`](./verificar-reto.sh) | Bash | Validador local rápido para comprobar retos rotos antes de abrir un Pull Request. |
 
+El workflow de gamificación publica cambios con `GITHUB_TOKEN` cuando no existe la variable `BOT_APP_CLIENT_ID`. Si se configura, usa además el secreto `BOT_APP_PRIVATE_KEY` para autenticar la GitHub App. La identidad elegida debe tener permiso para escribir en la rama de destino, incluidas sus reglas de protección.
+
 ---
 
 ## 🎓 Certificados Verificables
