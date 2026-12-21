@@ -25,3 +25,31 @@ def edicion(raiz):
     if json.loads(original) != datos:
         raise ValueError('El programa difiere de su edición publicada')
     return datos['version']
+
+
+INSIGNIA = Path('recursos/insignias/botones/badge-programa.svg')
+
+
+def insignia(datos):
+    version = 'v' + datos['version']
+    etiqueta = 'PROGRAMA' if datos['estado'] == 'publicada' else 'PROPUESTA'
+    ancho = max(60, 9 * len(version) + 16)
+    total = 84 + ancho
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{total}" height="26" viewBox="0 0 {total} 26" role="img" aria-label="{etiqueta} {version}">
+  <title>{etiqueta} {version}</title>
+  <defs><clipPath id="r"><rect width="{total}" height="26" rx="5"/></clipPath></defs>
+  <g clip-path="url(#r)">
+    <rect width="84" height="26" fill="#0F172A"/>
+    <rect x="84" width="{ancho}" height="26" fill="#0369A1"/>
+  </g>
+  <g fill="#FFFFFF" text-anchor="middle" font-family="Verdana,Geneva,DejaVu Sans,sans-serif" font-weight="700">
+    <text x="42" y="16.6" font-size="9.5">{etiqueta}</text>
+    <text x="{84 + ancho / 2:g}" y="17" font-size="11">{version}</text>
+  </g>
+</svg>
+"""
+
+
+if __name__ == '__main__':
+    raiz = Path(__file__).resolve().parents[1]
+    (raiz / INSIGNIA).write_text(insignia(leer(raiz)), encoding='utf-8')

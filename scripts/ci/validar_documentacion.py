@@ -41,6 +41,11 @@ def proyecto():
 
 def semanas():
     datos = programa.leer(".")
+    if programa.INSIGNIA.read_text() != programa.insignia(datos):
+        raise SystemExit("Versión desactualizada. Ejecuta make insignia y guarda el SVG.")
+    for ruta, prefijo in [("README.md", "./"), ("certificados/index.html", "../")]:
+        archivo = Path(ruta)
+        comprobar(archivo.read_text(), f'src="{prefijo}{programa.INSIGNIA}"', archivo)
     matriz = Path("recursos/competencias.md")
     historial = Path("CHANGELOG.md")
     estado = "Propuesta" if datos["estado"] == "propuesta" else "Publicada"

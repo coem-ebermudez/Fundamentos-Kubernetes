@@ -5,7 +5,8 @@
 <br>
 
 <p align="center">
-    <a href="#paso-0-prepara-tu-laboratorio"><img src="./recursos/insignias/botones/badge-kubernetes.svg" height="20" alt="Kubernetes y Cloud Native" /></a>
+  <a href="./CHANGELOG.md" title="Ver el historial de esta copia"><img src="./recursos/insignias/botones/badge-programa.svg" height="20" alt="Versión del programa" /></a>
+  <a href="#paso-0-prepara-tu-laboratorio"><img src="./recursos/insignias/botones/badge-kubernetes.svg" height="20" alt="Kubernetes y Cloud Native" /></a>
   <a href="./CONTRIBUTING.md"><img src="./recursos/insignias/botones/badge-prs.svg" height="20" alt="Cómo enviar tus retos" /></a>
   <a href="https://github.com/edwinbermudez91/Fundamentos-Kubernetes"><img src="./recursos/insignias/botones/badge-estrella.svg" height="20" alt="Dar una estrella en GitHub" /></a>
   <a href="https://opensource.org/licenses/MIT"><img src="./recursos/insignias/botones/badge-mit.svg" height="20" alt="Licencia MIT" /></a>

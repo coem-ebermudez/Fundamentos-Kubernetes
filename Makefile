@@ -6,7 +6,10 @@ export PATH := $(ENV_DIR)/bin:$(PATH)
 PYTHON ?= python3.12
 LOCKS := -r scripts/ci/python/requirements.txt -r scripts/ci/python/portal.txt
 
-.PHONY: setup lint test test-certificados test-kubernetes validate portal recuperacion
+.PHONY: insignia setup lint test test-certificados test-kubernetes validate portal recuperacion
+
+insignia:
+	python3 scripts/programa.py
 
 setup:
 	@if command -v uv >/dev/null; then \
@@ -18,7 +21,7 @@ setup:
 	@"$(ENV_DIR)/bin/python" -c 'import sys; assert sys.version_info[:2] == (3, 12)'
 	@node --version && helm version --short
 
-lint:
+lint: insignia
 	node --check scripts/generar-asistentes.js
 	@for f in .devcontainer/*.sh scripts/*.sh scripts/ci/*.sh proyecto-final/scripts/*.sh; do bash -n "$$f" || exit 1; done
 	"$(ENV_DIR)/bin/yamllint" -c .yamllint.yml .

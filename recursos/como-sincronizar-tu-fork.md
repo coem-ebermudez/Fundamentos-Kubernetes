@@ -13,6 +13,10 @@ Si hiciste **Fork** en la Semana 00 o 01, tu copia personal no recibe los archiv
 
 ---
 
+## 🏷️ ¿Qué versión tienes?
+
+Mira la insignia **PROGRAMA** en la cabecera del [README de tu copia](../README.md). Púlsala para consultar su historial. Si la versión es anterior a la del [repositorio oficial](https://github.com/edwinbermudez91/Fundamentos-Kubernetes), sincroniza tu fork. La insignia indica la edición del curso. Para comprobar si hay otros cambios pendientes, usa **Sync fork**.
+
 ## 🟢 ¿Qué verás en Actions después de sincronizar?
 
 A partir de la versión **1.0.1**, usa **Sync fork → Update branch** sin instalar una GitHub App ni copiar secretos. Puedes sincronizar aunque Actions esté desactivado en tu fork.

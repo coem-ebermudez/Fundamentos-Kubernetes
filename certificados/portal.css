@@ -4,6 +4,10 @@ body{background:#f0f5f9;color:var(--ink);font:16px/1.55 system-ui,sans-serif;mar
 header{background:#0c2541;color:#fff;border-bottom:4px solid #32b8df}
 header div,main,footer{width:min(850px,92%);margin:auto}
 header div{display:flex;align-items:center;gap:1rem;justify-content:space-between;padding:19px 0}
+.cabecera-programa{flex-wrap:wrap;gap:10px 16px}
+.cabecera-programa b{margin-right:auto}
+.cabecera-programa img{display:block}
+@media(max-width:520px){.cabecera-programa .version{order:3;flex-basis:100%}}
 header a{color:white;font-size:.9rem}
 main{margin:30px auto}
 section,form{background:white;border:1px solid var(--line);border-radius:16px;padding:clamp(18px,4vw,38px);margin:16px 0;overflow-wrap:anywhere}

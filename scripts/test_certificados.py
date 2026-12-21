@@ -125,6 +125,15 @@ class Emision(unittest.TestCase):
 
 
 class Ediciones(unittest.TestCase):
+    def test_insignia_por_copia(self):
+        from xml.etree import ElementTree
+        for version, estado, nombre in [('1.0.1', 'publicada', 'PROGRAMA'),
+                                        ('12.345.678', 'propuesta', 'PROPUESTA')]:
+            svg = ElementTree.fromstring(cert.programa.insignia(dict(version=version, estado=estado)))
+            self.assertEqual(svg.attrib['aria-label'], f'{nombre} v{version}')
+            self.assertEqual([t.text for t in svg.findall('.//{*}text')], [nombre, 'v' + version])
+            self.assertEqual(svg.attrib['height'], '26')
+
     def test_etiqueta_y_manifiesto(self):
         with tempfile.TemporaryDirectory() as tmp:
             raiz = Path(tmp)

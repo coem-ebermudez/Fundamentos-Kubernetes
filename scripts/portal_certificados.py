@@ -54,6 +54,9 @@ def comprobar(url, esperado):
 
 
 def auditar(fichas):
+    from programa import INSIGNIA
+    comprobar(cert.PAGES.removesuffix('certificados/') + str(INSIGNIA),
+              (cert.ROOT / INSIGNIA).read_bytes())
     for archivo in ['index.html', 'portal.css', 'portal.js', 'emisor.json', 'estadisticas.json',
                     'logro.json', 'arquitecto.json', 'almirante.json']:
         comprobar(cert.PAGES + archivo, (cert.DEST / archivo).read_bytes())
