@@ -135,7 +135,6 @@ jobs:
           git commit -m "chore(certificados): $KCF_RELEASE [skip ci]"
           echo "subir=true" >> "$GITHUB_OUTPUT"
       - name: Obtener token temporal de publicación
-        if: vars.BOT_APP_CLIENT_ID != ''
         id: bot_app
         uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0
         with:
@@ -145,10 +144,10 @@ jobs:
           permission-administration: read
       - name: Publicar el commit y recuperar fallos transitorios sin cambiar el ID
         env:
-          GH_TOKEN: ${{ steps.bot_app.outputs.token || (vars.BOT_APP_CLIENT_ID == '' && secrets.GH_BOT_PAT) || '' }}
+          GH_TOKEN: ${{ steps.bot_app.outputs.token }}
           SUBIR: ${{ steps.aplicar.outputs.subir }}
         run: |
-          : "${GH_TOKEN:?Configura la App o GH_BOT_PAT}"
+          : "${GH_TOKEN:?Falta el token temporal de la GitHub App}"
           gh auth setup-git
           if [[ "$SUBIR" == true ]]; then
             git push origin HEAD:main

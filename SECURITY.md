@@ -91,12 +91,14 @@ firmas en PR o push.
 
 Los formularios, la gamificación y los certificados usan el token de lectura de Actions para clonar, sin guardar credenciales. Solo el paso que publica recibe el token de escritura. Los comentarios y la solicitud de aprobaciones conservan permisos específicos por trabajo.
 
-1. Crea una GitHub App privada sin webhooks e instálala únicamente en este repositorio. Concede Contents de lectura y escritura y Administration de lectura. La segunda capacidad se solicita solo al publicar certificados para [comprobar las releases inmutables](https://docs.github.com/en/rest/repos/repos#check-if-immutable-releases-are-enabled-for-a-repository).
+1. Crea una GitHub App privada sin webhooks e instálala únicamente en este repositorio. Concede Contents de lectura y escritura y Administration de lectura. La segunda capacidad se solicita al ejecutar el diagnóstico y al publicar certificados para [comprobar las releases inmutables](https://docs.github.com/en/rest/repos/repos#check-if-immutable-releases-are-enabled-for-a-repository).
 2. Autoriza la integración en la lista de excepciones de la regla de main para que pueda publicar los cambios automáticos. Revisa que esté instalada solo en este repositorio. Es un permiso sensible de publicación directa.
 3. Guarda la clave PEM como secreto de Actions `BOT_APP_PRIVATE_KEY`. Nunca la guardes en Git. Antes de activar la App, ejecuta [Comprobar GitHub App sin publicar](.github/workflows/probar-app.yml) desde Actions en `main` como propietario. Introduce el Client ID. El flujo solicita los permisos de publicación y solo consulta el commit y el estado de las releases inmutables. No usa el PAT. Si pasa, activa la App creando la variable `BOT_APP_CLIENT_ID` con su Client ID.
-4. Valida primero la gamificación y confirma una publicación real autorizada. Verifica la autoría del push antes de retirar y revocar `GH_BOT_PAT`. Hasta entonces el PAT se usa únicamente cuando falta la variable. Si la App está configurada y falla, el trabajo se detiene. Para volver al PAT mientras siga vigente, elimina la variable.
+4. Ejecuta la gamificación y comprueba que el paso de autenticación genera un token temporal. Si hay cambios, verifica en Actions que la App realizó el push. Una sincronización sin cambios no genera un commit.
 
-Para cargar la clave desde tu equipo, usa `gh secret set BOT_APP_PRIVATE_KEY < /ruta/privada/app.pem`. Tras verificar la instalación y la excepción de la App, activa con `gh variable set BOT_APP_CLIENT_ID --body "CLIENT_ID"`. Si la publicación falla, usa `gh variable delete BOT_APP_CLIENT_ID` mientras el PAT siga vigente.
+Para cargar la clave desde tu equipo, usa `gh secret set BOT_APP_PRIVATE_KEY < /ruta/privada/app.pem`. Tras verificar la instalación y la excepción de la App, activa con `gh variable set BOT_APP_CLIENT_ID --body "CLIENT_ID"`.
+
+Los seis flujos de publicación dependen exclusivamente de la App. Si falla la autenticación, revisa el Client ID, la clave privada y los permisos de instalación. Repite el diagnóstico antes de reintentar la publicación. Eliminar la variable no activa ningún mecanismo alternativo.
 
 ## Revisión y actualizaciones
 

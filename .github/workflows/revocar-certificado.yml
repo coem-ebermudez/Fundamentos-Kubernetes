@@ -47,7 +47,6 @@ jobs:
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git commit -m "fix(certificados): revocar $CODIGO"
       - name: Obtener token temporal de publicación
-        if: vars.BOT_APP_CLIENT_ID != ''
         id: bot_app
         uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0
         with:
@@ -56,7 +55,8 @@ jobs:
           permission-contents: write
       - name: Publicar en main sin sobrescribir cambios concurrentes
         env:
-          GH_TOKEN: ${{ steps.bot_app.outputs.token || (vars.BOT_APP_CLIENT_ID == '' && secrets.GH_BOT_PAT) || '' }}
+          GH_TOKEN: ${{ steps.bot_app.outputs.token }}
         run: |
+          : "${GH_TOKEN:?Falta el token temporal de la GitHub App}"
           gh auth setup-git
           git push origin HEAD:main

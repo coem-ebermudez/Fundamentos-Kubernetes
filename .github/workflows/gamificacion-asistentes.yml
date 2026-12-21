@@ -223,7 +223,6 @@ jobs:
             core.setOutput('missing_bitacora_week', latestMissingBitacora);
 
       - name: Obtener token temporal de publicación
-        if: vars.BOT_APP_CLIENT_ID != ''
         id: bot_app
         uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0
         with:
@@ -232,7 +231,7 @@ jobs:
           permission-contents: write
       - name: 💾 Guardar cambios en el repositorio
         env:
-          GH_TOKEN: ${{ steps.bot_app.outputs.token || (vars.BOT_APP_CLIENT_ID == '' && secrets.GH_BOT_PAT) || '' }}
+          GH_TOKEN: ${{ steps.bot_app.outputs.token }}
           GH_USER: ${{ steps.calcular.outputs.user }}
           POINTS: ${{ steps.calcular.outputs.points }}
           NEW_RANK: ${{ steps.calcular.outputs.new_rank }}
@@ -243,7 +242,7 @@ jobs:
           git add .github/bonus-verificados.json aportes-comunidad/soluciones-retos/ asistentes.json ASISTENTES.md README.md recursos/insignias/
           if ! git diff --staged --quiet; then
             git commit -m "chore(gamificacion): actualizar puntaje y portafolio de @${GH_USER} (${POINTS:-10} XP - ${NEW_RANK}) [skip ci]"
-            : "${GH_TOKEN:?Configura la App o GH_BOT_PAT}"
+            : "${GH_TOKEN:?Falta el token temporal de la GitHub App}"
             gh auth setup-git
             git pull --rebase origin "${DEFAULT_BRANCH}"
             git push origin HEAD:"${DEFAULT_BRANCH}"
