@@ -15,6 +15,7 @@ permissions:
 
 jobs:
   laboratorio:
+    if: github.repository == 'edwinbermudez91/Fundamentos-Kubernetes' || github.event_name == 'workflow_dispatch'
     name: Kind · ${{ matrix.grupo }}
     runs-on: ubuntu-24.04
     timeout-minutes: 30

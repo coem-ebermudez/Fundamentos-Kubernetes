@@ -18,6 +18,7 @@ permissions:
 
 jobs:
   validar-proyecto-final:
+    if: github.repository == 'edwinbermudez91/Fundamentos-Kubernetes' || github.event_name != 'schedule'
     name: Helm Lint, Hardening y Pruebas de Seguridad
     runs-on: ubuntu-24.04
     steps:
@@ -120,6 +121,7 @@ jobs:
           EOF
 
   escanear-imagenes-trivy:
+    if: github.repository == 'edwinbermudez91/Fundamentos-Kubernetes' || github.event_name == 'workflow_dispatch'
     name: SBOM y Trivy · ${{ matrix.runner }}
     strategy:
       fail-fast: false

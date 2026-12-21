@@ -2,6 +2,14 @@
 
 > 🏠 [Inicio](README.md) · 🧭 [Matriz de competencias](recursos/competencias.md) · 🎓 [Certificados](certificados/README.md)
 
+## 1.0.1 · Publicada
+
+**21 de diciembre de 2026 · Colombia** · [Ver el temario de esta edición](https://github.com/edwinbermudez91/Fundamentos-Kubernetes/tree/programa-v1.0.1)
+
+- Puedes [sincronizar tu fork](recursos/como-sincronizar-tu-fork.md) sin configurar credenciales de la comunidad.
+- Los controles de ejercicios y manifiestos siguen disponibles. En tu fork puedes ejecutar Kind y el análisis de imágenes desde Actions cuando los necesites.
+- Se mantienen los 32 retos, la puntuación y los requisitos de las insignias.
+
 ## 1.0.0 · Publicada
 
 **20 de diciembre de 2026 · Colombia** · [Ver el temario de esta edición](https://github.com/edwinbermudez91/Fundamentos-Kubernetes/tree/programa-v1.0.0)

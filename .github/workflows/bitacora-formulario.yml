@@ -16,7 +16,9 @@ jobs:
       contents: read
       issues: write
     name: Generar Bitácora, Actualizar Portafolio y Responder con Badges
-    if: contains(github.event.issue.labels.*.name, 'bitacora-semanal')
+    if: >-
+      github.repository == 'edwinbermudez91/Fundamentos-Kubernetes' &&
+      contains(github.event.issue.labels.*.name, 'bitacora-semanal')
     runs-on: ubuntu-24.04
     steps:
       - name: 📥 Clonar repositorio

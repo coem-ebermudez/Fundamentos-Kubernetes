@@ -17,7 +17,9 @@ jobs:
       issues: write
       pull-requests: read
     name: Validar URLs y Actualizar comunidad-bonus.json
-    if: contains(github.event.issue.labels.*.name, 'bonus-comunidad')
+    if: >-
+      github.repository == 'edwinbermudez91/Fundamentos-Kubernetes' &&
+      contains(github.event.issue.labels.*.name, 'bonus-comunidad')
     runs-on: ubuntu-24.04
     steps:
       - name: Checkout del repositorio

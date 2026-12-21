@@ -27,6 +27,7 @@ lint:
 test:
 	node --test scripts/test-bonus.js scripts/test-avisos.js scripts/test-fuzz.js scripts/test-metricas.js
 	"$(ENV_DIR)/bin/python" scripts/ci/test_flujos_pr.py
+	"$(ENV_DIR)/bin/python" scripts/ci/test_forks.py
 
 test-certificados:
 	node scripts/test-validadores.js --trayectoria

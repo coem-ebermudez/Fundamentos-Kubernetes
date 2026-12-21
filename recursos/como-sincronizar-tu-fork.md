@@ -13,6 +13,20 @@ Si hiciste **Fork** en la Semana 00 o 01, tu copia personal no recibe los archiv
 
 ---
 
+## 🟢 ¿Qué verás en Actions después de sincronizar?
+
+A partir de la versión **1.0.1**, usa **Sync fork → Update branch** sin instalar una GitHub App ni copiar secretos. Puedes sincronizar aunque Actions esté desactivado en tu fork.
+
+| En tu fork | Qué esperar |
+| :--- | :--- |
+| 🧩 Ejercicios, YAML, enlaces y Helm | Si habilitas Actions, las comprobaciones se ejecutan según el evento y los archivos modificados. |
+| ⏭️ Ranking, formularios y certificados | Los trabajos quedan omitidos (`Skipped`). Es normal. El repositorio oficial procesa tus entregas. |
+| ☸️ Kind, Kubernetes avanzado y análisis de imágenes | En **Actions**, elige **KubeCafé en Kind**, **Kubernetes avanzado** o **Validar Proyecto Final (Helm y Seguridad)** y pulsa **Run workflow** para ejecutarlos en tu copia. |
+
+Si ves un fallo de `client-id` en una ejecución anterior, sincroniza con la versión actual y revisa la nueva ejecución. Reintentar la antigua conserva el código que falló. Para sumar XP, envía tu [Pull Request al repositorio oficial](../CONTRIBUTING.md).
+
+---
+
 ## 🗺️ Entendiendo el Mapa: `upstream` vs `origin` vs `Tu Computador`
 
 Piensa en esto como **3 copias del mismo proyecto**:

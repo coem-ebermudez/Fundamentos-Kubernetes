@@ -75,6 +75,7 @@ jobs:
       - name: ⚙️ Validar scripts y validadores del repositorio
         run: |
           python scripts/ci/test_flujos_pr.py
+          python scripts/ci/test_forks.py
           node --check scripts/generar-asistentes.js
           node scripts/test-validadores.js --trayectoria
           node --test scripts/test-bonus.js scripts/test-avisos.js scripts/test-fuzz.js scripts/test-metricas.js

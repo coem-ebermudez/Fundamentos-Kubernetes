@@ -16,7 +16,9 @@ jobs:
       contents: read
       issues: write
     name: Procesar Formulario y Actualizar Ranking
-    if: contains(github.event.issue.labels.*.name, 'registro-asistente')
+    if: >-
+      github.repository == 'edwinbermudez91/Fundamentos-Kubernetes' &&
+      contains(github.event.issue.labels.*.name, 'registro-asistente')
     runs-on: ubuntu-24.04
     steps:
       - name: 📥 Clonar repositorio

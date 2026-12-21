@@ -10,6 +10,10 @@
 
 Prepara el [entorno local](entorno.md) antes de ejecutar las pruebas.
 
+## Pruebas en forks
+
+En los forks, Kind, Kubernetes avanzado, Scorecard y el análisis de imágenes con Trivy se ejecutan solo mediante **Run workflow**. Las validaciones de los PR dirigidos al repositorio oficial conservan sus controles completos. Ejecuta `make test` para comprobar los filtros con eventos simulados.
+
 ## Pruebas de integración de KubeCafé
 
 En **Actions → KubeCafé en Kind → Run workflow** puedes probar una rama.

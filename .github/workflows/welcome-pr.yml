@@ -12,7 +12,9 @@ jobs:
     permissions:
       pull-requests: write
     name: Saludar al contribuyente
-    if: github.event.workflow_run.event == 'pull_request' && github.event.workflow_run.actor.login != 'dependabot[bot]'
+    if: >-
+      github.repository == 'edwinbermudez91/Fundamentos-Kubernetes' &&
+      github.event.workflow_run.event == 'pull_request' && github.event.workflow_run.actor.login != 'dependabot[bot]'
     concurrency:
       group: welcome-${{ github.event.workflow_run.head_repository.id }}-${{ github.event.workflow_run.head_branch }}
     runs-on: ubuntu-24.04

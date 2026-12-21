@@ -10,6 +10,7 @@ permissions:
 jobs:
   # El repositorio usa CodeQL predeterminado para Actions, JavaScript/TypeScript y Python.
   scorecard:
+    if: github.repository == 'edwinbermudez91/Fundamentos-Kubernetes' || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     permissions:
