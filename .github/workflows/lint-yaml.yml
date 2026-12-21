@@ -26,7 +26,7 @@ jobs:
           python-version: '3.12'
 
       - name: 📦 Instalar yamllint
-        run: python -m pip install --require-hashes --only-binary=':all:' -r scripts/ci/python/requirements.txt
+        run: python -m pip install --require-hashes --only-binary=':all:' -r scripts/ci/python/requirements.txt -r scripts/ci/python/portal.txt
 
       - name: 🧪 Validar sintaxis YAML
         run: |
@@ -76,7 +76,7 @@ jobs:
         run: |
           python scripts/ci/test_flujos_pr.py
           node --check scripts/generar-asistentes.js
-          node scripts/test-validadores.js
+          node scripts/test-validadores.js --trayectoria
           node --test scripts/test-bonus.js scripts/test-avisos.js scripts/test-fuzz.js
           python scripts/test_certificados.py
           python scripts/test_aprobaciones.py

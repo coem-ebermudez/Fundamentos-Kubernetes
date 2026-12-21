@@ -10,16 +10,18 @@
     "ghcr.io/devcontainers/features/docker-in-docker:2": {
       "moby": true
     },
-    "ghcr.io/devcontainers/features/kubectl-helm-minikube:1": {
-      "version": "latest",
-      "helm": "latest",
-      "minikube": "none"
-    },
     "ghcr.io/devcontainers/features/node:1": {
       "version": "20"
-    }
+    },
+    "ghcr.io/devcontainers/features/python:1": {
+      "version": "3.12"
+    },
+    "ghcr.io/devcontainers/features/go:1": {
+      "version": "1.27"
+    },
+    "ghcr.io/devcontainers/features/github-cli:1": {}
   },
-  "postCreateCommand": "bash -c 'ARCH=$(dpkg --print-architecture); curl -fsSLo /tmp/kind https://kind.sigs.k8s.io/dl/latest/kind-linux-${ARCH} && chmod +x /tmp/kind && sudo mv /tmp/kind /usr/local/bin/kind && K9S_ARCH=$([ \"$ARCH\" = \"amd64\" ] && echo \"amd64\" || echo \"arm64\"); curl -fsSL https://github.com/derailed/k9s/releases/latest/download/k9s_Linux_${K9S_ARCH}.tar.gz | sudo tar -xz -C /usr/local/bin k9s && chmod +x scripts/verificar-reto.sh'",
+  "postCreateCommand": "bash .devcontainer/setup.sh",
   "customizations": {
     "vscode": {
       "extensions": [

@@ -43,14 +43,14 @@ for f in mi-sucursal.yaml argocd-application.yaml README.md bitacora.md; do
 done
 
 PYTHON_BIN=""
-for py in "$REPO_ROOT/.venv/bin/python" python3 python; do
+for py in "${VIRTUAL_ENV:-$REPO_ROOT/.venv}/bin/python" python3 python; do
   if command -v "$py" >/dev/null 2>&1 && "$py" -c "import yaml" >/dev/null 2>&1; then
     PYTHON_BIN="$py"
     break
   fi
 done
 if [[ -z "$PYTHON_BIN" ]]; then
-  for py in "$REPO_ROOT/.venv/bin/python" python3 python; do
+  for py in "${VIRTUAL_ENV:-$REPO_ROOT/.venv}/bin/python" python3 python; do
     if command -v "$py" >/dev/null 2>&1 && "$py" -c "import sys" >/dev/null 2>&1; then
       PYTHON_BIN="$py"
       break

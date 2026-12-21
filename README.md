@@ -5,9 +5,9 @@
 <br>
 
 <p align="center">
-  <a href="https://github.com/edwinbermudez91/Fundamentos-Kubernetes/actions/workflows/integration-kind.yml"><img src="https://github.com/edwinbermudez91/Fundamentos-Kubernetes/actions/workflows/integration-kind.yml/badge.svg?branch=main" alt="KubeCafé en Kind" /></a>
-  <a href="https://github.com/edwinbermudez91/Fundamentos-Kubernetes/actions/workflows/lint-yaml.yml"><img src="https://github.com/edwinbermudez91/Fundamentos-Kubernetes/actions/workflows/lint-yaml.yml/badge.svg" alt="Validar YAML" /></a>
-  <a href="https://github.com/edwinbermudez91/Fundamentos-Kubernetes/actions/workflows/check-links.yml"><img src="https://github.com/edwinbermudez91/Fundamentos-Kubernetes/actions/workflows/check-links.yml/badge.svg" alt="Validar Enlaces" /></a>
+    <a href="#paso-0-prepara-tu-laboratorio"><img src="./recursos/insignias/botones/badge-kubernetes.svg" height="20" alt="Kubernetes y Cloud Native" /></a>
+  <a href="./CONTRIBUTING.md"><img src="./recursos/insignias/botones/badge-prs.svg" height="20" alt="Cómo enviar tus retos" /></a>
+  <a href="https://github.com/edwinbermudez91/Fundamentos-Kubernetes"><img src="./recursos/insignias/botones/badge-estrella.svg" height="20" alt="Dar una estrella en GitHub" /></a>
   <a href="https://opensource.org/licenses/MIT"><img src="./recursos/insignias/botones/badge-mit.svg" height="20" alt="Licencia MIT" /></a>
 </p>
 
@@ -19,7 +19,7 @@
 </p>
 
 <p align="center">
-  <b>Aprende Docker y Kubernetes desde cero con laboratorios prácticos en español, retos rotos con validación automática y un proyecto final listo para producción.</b><br>
+  <b>Aprende Docker y Kubernetes desde cero con laboratorios prácticos en español, retos rotos con validación automática y un proyecto final que simula un entorno de producción.</b><br>
   <sub>⭐ <b>¿Te sirve este workshop?</b> ¡Regálanos una estrella arriba a la derecha para que más personas descubran este material gratuito!</sub>
 </p>
 

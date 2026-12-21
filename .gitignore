@@ -243,3 +243,9 @@ tags
 .agents/
 
 # End of https://www.toptal.com/developers/gitignore/api/python,vim,visualstudiocode
+
+# Entorno aislado de validación
+.venv-ci/
+
+# Guías administrativas locales
+/docs/administracion/

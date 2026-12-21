@@ -166,7 +166,8 @@ const bonusRegistry = path.join(solutionsDir, 'bonus.json');
 const validatorsByWeek = {};
 const progress = () => evaluateUserProgress(testUser, official, { solutionsDir, validatorsByWeek, bonusRegistry });
 try {
-  assert.strictEqual(progress().points, 10);
+  const registroInicial = progress();
+  assert.strictEqual(registroInicial.points, 10);
   for (const [week, ids] of Object.entries(official)) {
     const dir = path.join(testBase, week);
     fs.mkdirSync(dir, { recursive: true });
@@ -202,7 +203,7 @@ try {
   execFileSync(prepare, [testUser, pfDir]);
   const evidence = name => path.join(pfDir, 'evidencias', name + '.png');
   const reference = name => path.join(solutionsDir, name + '.png');
-  const python = path.join(ROOT, '.venv/bin/python');
+  const python = path.join(process.env.VIRTUAL_ENV || path.join(ROOT, '.venv'), 'bin/python');
   execFileSync(fs.existsSync(python) ? python : 'python3', ['-c', `
 from PIL import Image
 from pathlib import Path
@@ -224,7 +225,8 @@ for i, name in enumerate(['sello-capitan-k8s', 'argocd-synced', 'bonus', 'tiny']
     [1, 2, 3, 4].map(n => n + '. *Tu respuesta:* ' + 'Explicación de arquitectura con ejemplos concretos. '.repeat(2)).join('\n'));
   fs.writeFileSync(path.join(pfDir, 'bitacora.md'), 'Detalle de las misiones completadas. '.repeat(8));
 
-  assert.strictEqual(progress().points, 650, 'Las capturas obligatorias no acreditan el bonus');
+  const arquitecto = progress();
+  assert.strictEqual(arquitecto.points, 650, 'Las capturas obligatorias no acreditan el bonus');
   fs.writeFileSync(evidence('bonus-hpa'), 'png');
   assert.strictEqual(progress().points, 650, 'Rechazar texto con extensión de imagen');
   fs.copyFileSync(reference('tiny'), evidence('bonus-hpa'));
@@ -301,6 +303,12 @@ for i, name in enumerate(['sello-capitan-k8s', 'argocd-synced', 'bonus', 'tiny']
   assert.strictEqual(almirante.hasProyectoFinal, true, 'Debe detectar proyecto-final completo');
   assert.strictEqual(almirante.points, 1000, `Se esperaban 1000 XP para Almirante, obtuvo ${almirante.points}`);
   assert(almirante.rango.includes('Almirante'), `Se esperaba rango Almirante, obtuvo ${almirante.rango}`);
+  if (process.argv.includes('--trayectoria')) {
+    execFileSync('python3', [path.join(ROOT, 'scripts/ensayar_trayectoria.py')], {
+      input: JSON.stringify([registroInicial, completo, arquitecto, almirante]),
+      stdio: ['pipe', 'inherit', 'inherit']
+    });
+  }
 } finally {
   fs.rmSync(solutionsDir, { recursive: true, force: true });
 }

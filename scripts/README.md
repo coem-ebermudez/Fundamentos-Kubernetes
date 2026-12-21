@@ -40,19 +40,8 @@ Esta carpeta reúne los scripts que validan los retos semanales, calculan el ran
 
 ## 🧪 Cómo ejecutar las pruebas
 
-```bash
-# Gamificación y validadores de retos (Node.js)
-node scripts/test-validadores.js
-node scripts/test-bonus.js
-
-# Certificados y aprobaciones (requiere reportlab)
-python3 -m pip install reportlab==5.1.3
-python3 -m unittest scripts/test_certificados.py scripts/test_aprobaciones.py
-
-# Regenerar ASISTENTES.md, portafolios y podio del README principal
-node scripts/generar-asistentes.js
-```
+Consulta el [entorno de desarrollo](../docs/desarrollo/entorno.md) y ejecuta `make setup` y `make validate` desde la raíz.
 
 ---
 
-⬅️ [Volver al repositorio principal](../README.md)
+⬅️ [Volver al inicio](../README.md) · 🧭 [Documentación de desarrollo](../docs/README.md)

@@ -175,9 +175,9 @@ El formulario y el ranking muestran tres estados. Solo **verificado** suma punto
 Si cambias el enlace se vuelve a evaluar. Una publicación no puntúa dos veces.
 
 - Para una contribución enlaza tu PR en este repositorio. Debe cambiar algún archivo fuera de las entregas de estudiantes.
-- Para ayuda entre pares enlaza un PR o issue de otra persona donde hayas comentado o enviado una revisión. La API acredita participación. El equipo revisa la calidad del aporte.
+- Para ayuda entre pares enlaza un PR o issue de otra persona donde hayas comentado o enviado una revisión. Incluye una explicación que ayude a resolver el problema.
 - Para videos y redes usa el enlace HTTPS directo y público. El equipo comprueba autoría, contenido y, en redes, el hashtag antes de acreditar los puntos.
-- La verificación en GitHub se ejecuta con el formulario y al sincronizar el ranking. Durante un PR nuevo el bonus puede aparecer pendiente hasta la sincronización. [Guía para revisores](../CONTRIBUTING.md#revisión-de-bonus).
+- Si tu aporte figura como **pendiente**, espera a que se actualice el ranking. Si aparece **corregir**, revisa los requisitos y vuelve a enviar el enlace.
 
 ---
 
@@ -412,8 +412,7 @@ Ejecuta las **3 pruebas prácticas** y anota lo observado en tu `bitacora.md`:
 Para practicar el escalado manual, deja `hpa.enabled` en `false`.
 Con el HPA activo, el controlador decide las réplicas de Barista a partir del consumo
 de CPU y Helm omite `spec.replicas`. Observa el comportamiento con
-`kubectl get hpa -n kubecafe-express -w`. La [suite avanzada](../CONTRIBUTING.md#kubernetes-avanzado)
-genera carga de CPU controlada para comprobarlo durante una actualización y un rollback.
+`kubectl get hpa -n kubecafe-express -w`. Compara el consumo de CPU y el número de réplicas antes y después de simular la hora pico.
 
 1. En la web del Mostrador haz clic en **`⚡ Simular Hora Pico (5 pedidos)`** (puedes pulsarlo 2 veces para generar 10 pedidos).
 2. Escala los Baristas de `1` a `3` réplicas en caliente:
